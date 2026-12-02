@@ -1,102 +1,161 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Campus Notices</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSAE 104 | My Activities</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff5f8;
+            color: #44313b;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #c76b91;
+            color: white;
+            padding: 35px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 30px;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            margin: 8px 0 0;
+            color: #ffeaf2;
+            font-size: 15px;
+        }
+
+        main {
+            max-width: 760px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .activities {
+            background: #ffffff;
+            padding: 30px;
+            border: 1px solid #f0d4df;
+            border-radius: 14px;
+            box-shadow: 0 5px 15px rgba(180, 91, 126, 0.08);
+        }
+
+        h2 {
+            color: #b34f78;
+            margin-top: 0;
+            border-bottom: 2px solid #f5dce6;
+            padding-bottom: 12px;
+        }
+
+        .description {
+            color: #806b75;
+            margin-bottom: 25px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        li {
+            margin: 16px 0;
+        }
+
+        a {
+            display: block;
+            background: #fff0f5;
+            color: #a8446e;
+            padding: 17px 20px;
+            border: 1px solid #f3d4e0;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s ease;
+        }
+
+        a:hover {
+            background: #f5d5e2;
+            border-color: #d98aaa;
+            transform: translateX(5px);
+        }
+
+        footer {
+            background: #f7e2eb;
+            color: #866477;
+            text-align: center;
+            padding: 20px;
+            margin-top: 60px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 24px;
+            }
+
+            main {
+                margin: 25px auto;
+            }
+
+            .activities {
+                padding: 20px;
+            }
+        }
+    </style>
 </head>
+
 <body>
+
     <header>
-        <h1>Campus Notices</h1>
+        <h1>CSAE 104 | My Activities</h1>
+        <p>My Collection of Weekly Learning Tasks</p>
     </header>
-    <nav aria-label="Main">
-        <ul>
-            <li><a href="#notices">Notices</a></li>
-            <li><a href="#deadlines">Deadlines</a></li>
-            <li><a href="#submit">Post a notice</a></li>
-        </ul>
-    </nav>
 
-    <section id="submit">
-        <h2>Post a notice</h2>
-        <form action="#" method="post">
-            <p>
-                <label for="title">Title</label><br>
-                <input type="text" id="title" name="title" required maxlength="100">
+    <main>
+        <section class="activities">
+
+            <h2>Weekly Activities</h2>
+
+            <p class="description">
+                Welcome to my activity page! Here you can find
+                my weekly exercises and outputs for CSAE 104.
             </p>
-            <p>
-                <label for="category">Category</label><br>
-                <select id="category" name="category">
-                    <option value="academic">Academic</option>
-                    <option value="event">Event</option>
-                    <option value="general">General</option>
-                </select>
-            </p>
-            <p>
-                <label for="date">Date</label><br>
-                <input type="date" id="date" name="date">
-            </p>
-            <p>
-                <label for="message">Message</label><br>
-                <textarea id="message" name="message" rows="4" required></textarea>
-            </p>
-            <p>
-                <label for="email">Your email</label><br>
-                <input type="email" id="email" name="email" required>
-            </p>
-            <button type="submit">Post notice</button>
-        </form>
-    </section>
 
-    <section id="deadlines">
-        <h2>Upcoming deadlines</h2>
-        <table>
-            <caption>Deadlines this month</caption>
-            <thead>
-                <tr><th scope="col">Activity</th><th scope="col">Date</th></tr>
-            </thead>
-            <tbody>
-                <tr><td>Enrolment ends</td><td>20 January</td></tr>
-                <tr><td>Programming contest registration</td><td>25 January</td></tr>
-            </tbody>
-        </table>
-    </section>
+            <ul>
+                <li>
+                    <a href="week1/">
+                        Week 1 - Introduction to HTML
+                    </a>
+                </li>
 
-    <article class="notice">
-        <h2>Library hours extended</h2>
-        <p class="meta">
-            <time datetime="2026-10-12">12 October 2026</time> · <span class="tag">Academic</span>
-        </p>
-        <p>The library stays open until 9 PM during midterm week.</p>
-    </article>
+                <li>
+                    <a href="week2/">
+                        Week 2 - Introduction to CSS
+                    </a>
+                </li>
+            </ul>
 
-    <!-- LIBRARY CLOSING TIME -->
-    <h2>📚 Library Closing Time</h2>
-
-    <p>During midterm examination week, the library stays open until:</p>
-
-    <h3>9:00 PM</h3>
-
-    <p>Students are encouraged to use the extended library hours for studying and research.</p>
-
-    <!-- LIBRARY RULES -->
-    <h2>📖 Library Rules and Regulations</h2>
-
-    <ul>
-        <li>Maintain silence and avoid unnecessary noise.</li>
-        <li>Set mobile phones to silent mode.</li>
-        <li>Keep the library clean and organized.</li>
-        <li>Handle books and computers with care.</li>
-        <li>Return borrowed books on or before the due date.</li>
-        <li>Do not write or highlight library materials.</li>
-        <li>Avoid eating inside designated reading areas.</li>
-        <li>Keep drinks away from books and computers.</li>
-        <li>Respect library staff and fellow students.</li>
-        <li>Follow instructions given by library personnel.</li>
-    </ul>
+        </section>
+    </main>
 
     <footer>
-        <p>College of Computer Science, DMMMSU-SLUC</p>
+        <p>CSAE 104 | Weekly Learning Activities</p>
+        <p>My Personal Activity Collection © 2026</p>
     </footer>
+
 </body>
 </html>
+
