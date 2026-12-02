@@ -4,161 +4,124 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CSAE 104 | My Activities</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #fff5f8;
-            color: #44313b;
-            margin: 0;
-            line-height: 1.6;
-        }
-
-        header {
-            background: #c76b91;
-            color: white;
-            padding: 35px 20px;
-            text-align: center;
-        }
-
-        header h1 {
-            margin: 0;
-            font-size: 30px;
-            letter-spacing: 1px;
-        }
-
-        header p {
-            margin: 8px 0 0;
-            color: #ffeaf2;
-            font-size: 15px;
-        }
-
-        main {
-            max-width: 760px;
-            margin: 45px auto;
-            padding: 0 20px;
-        }
-
-        .activities {
-            background: #ffffff;
-            padding: 30px;
-            border: 1px solid #f0d4df;
-            border-radius: 14px;
-            box-shadow: 0 5px 15px rgba(180, 91, 126, 0.08);
-        }
-
-        h2 {
-            color: #b34f78;
-            margin-top: 0;
-            border-bottom: 2px solid #f5dce6;
-            padding-bottom: 12px;
-        }
-
-        .description {
-            color: #806b75;
-            margin-bottom: 25px;
-        }
-
-        ul {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        li {
-            margin: 16px 0;
-        }
-
-        a {
-            display: block;
-            background: #fff0f5;
-            color: #a8446e;
-            padding: 17px 20px;
-            border: 1px solid #f3d4e0;
-            border-radius: 9px;
-            text-decoration: none;
-            font-weight: bold;
-            transition: 0.3s ease;
-        }
-
-        a:hover {
-            background: #f5d5e2;
-            border-color: #d98aaa;
-            transform: translateX(5px);
-        }
-
-        footer {
-            background: #f7e2eb;
-            color: #866477;
-            text-align: center;
-            padding: 20px;
-            margin-top: 60px;
-            font-size: 14px;
-        }
-
-        footer p {
-            margin: 5px 0;
-        }
-
-        @media (max-width: 600px) {
-            header h1 {
-                font-size: 24px;
-            }
-
-            main {
-                margin: 25px auto;
-            }
-
-            .activities {
-                padding: 20px;
-            }
-        }
-    </style>
+    <title>Campus Notices - Leones National High School</title>
+    <link rel="stylesheet" href="Week2/style.css">
 </head>
 
 <body>
 
     <header>
-        <h1>CSAE 104 | My Activities</h1>
-        <p>My Collection of Weekly Learning Tasks</p>
+        <h1>📢 Campus Notices</h1>
+        <p>Leones National High School</p>
     </header>
 
+    <nav>
+        <a href="#notices">Notices</a>
+        <a href="#deadlines">Deadlines</a>
+        <a href="#submit">Post a Notice</a>
+    </nav>
+
     <main>
-        <section class="activities">
 
-            <h2>Weekly Activities</h2>
+        <section id="notices">
+            <h2>Latest Campus Notices</h2>
 
-            <p class="description">
-                Welcome to my activity page! Here you can find
-                my weekly exercises and outputs for CSAE 104.
-            </p>
+            <div class="notice">
+                <h3>Extended Library Hours</h3>
+                <p class="meta">Posted by: School Administration</p>
+                <span class="tag">Announcement</span>
 
-            <ul>
-                <li>
-                    <a href="./Week1/index.html">
-                        Week 1
-                    </a>
-                </li>
+                <p>
+                    The school library will have extended operating
+                    hours to give students more time to study and
+                    complete their school activities.
+                </p>
 
-                <li>
-                    <a href="./Week2/index.html">
-                        Week 2
-                    </a>
-                </li>
-            </ul>
+                <p class="closing-time">
+                    New Closing Time: 9:00 PM
+                </p>
 
+                <h4>Library Rules:</h4>
+                <ul class="rules">
+                    <li>Maintain silence inside the library.</li>
+                    <li>Keep the library clean and organized.</li>
+                    <li>Return borrowed books on time.</li>
+                    <li>Respect other students and library staff.</li>
+                </ul>
+            </div>
         </section>
+
+        <section id="deadlines">
+            <h2>Upcoming Deadlines</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Activity</th>
+                        <th>Deadline</th>
+                        <th>Reminder</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>School Activities</td>
+                        <td>December 5, 2026</td>
+                        <td>Submit on time</td>
+                    </tr>
+
+                    <tr>
+                        <td>Project Submission</td>
+                        <td>December 10, 2026</td>
+                        <td>Prepare your output</td>
+                    </tr>
+
+                    <tr>
+                        <td>Class Requirements</td>
+                        <td>December 15, 2026</td>
+                        <td>Complete all requirements</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="submit">
+            <h2>Post a Notice</h2>
+
+            <form action="#" method="post">
+
+                <label for="name">Your Name:</label>
+                <input type="text" id="name" name="name"
+                    placeholder="Enter your name" required>
+
+                <label for="title">Notice Title:</label>
+                <input type="text" id="title" name="title"
+                    placeholder="Enter notice title" required>
+
+                <label for="category">Category:</label>
+                <select id="category" name="category">
+                    <option>Announcement</option>
+                    <option>Event</option>
+                    <option>Reminder</option>
+                </select>
+
+                <label for="message">Notice Details:</label>
+                <textarea id="message" name="message"
+                    rows="5" placeholder="Write your notice here..."
+                    required></textarea>
+
+                <button type="submit">Submit Notice</button>
+
+            </form>
+        </section>
+
     </main>
 
     <footer>
-        <p>CSAE 104 | Weekly Learning Activities</p>
-        <p>My Personal Activity Collection © 2026</p>
+        <p>Leones National High School</p>
+        <p>Campus Notices | Stay Updated, Stay Informed</p>
     </footer>
 
 </body>
-</html>
+    </html>
+    
