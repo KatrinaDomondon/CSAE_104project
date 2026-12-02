@@ -5,7 +5,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Campus Notices - Leones National High School</title>
+
     <link rel="stylesheet" href="Week2/style.css">
+
+    <style>
+        [hidden] {
+            display: none !important;
+        }
+
+        nav a {
+            display: inline-block;
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+
+        nav a.active {
+            background-color: #bd5680;
+            border-radius: 6px;
+        }
+    </style>
 </head>
 
 <body>
@@ -16,19 +34,24 @@
     </header>
 
     <nav>
-        <a href="#notices">Notices</a>
-        <a href="#deadlines">Deadlines</a>
-        <a href="#submit">Post a Notice</a>
+        <a href="#notices" class="active" data-page="notices">Notices</a>
+        <a href="#deadlines" data-page="deadlines">Deadlines</a>
+        <a href="#submit" data-page="submit">Post a Notice</a>
     </nav>
 
     <main>
 
-        <section id="notices">
+        <!-- NOTICES PAGE -->
+        <section id="notices" class="page">
             <h2>Latest Campus Notices</h2>
 
             <div class="notice">
                 <h3>Extended Library Hours</h3>
-                <p class="meta">Posted by: School Administration</p>
+
+                <p class="meta">
+                    Posted by: School Administration
+                </p>
+
                 <span class="tag">Announcement</span>
 
                 <p>
@@ -42,6 +65,7 @@
                 </p>
 
                 <h4>Library Rules:</h4>
+
                 <ul class="rules">
                     <li>Maintain silence inside the library.</li>
                     <li>Keep the library clean and organized.</li>
@@ -51,7 +75,8 @@
             </div>
         </section>
 
-        <section id="deadlines">
+        <!-- DEADLINES PAGE -->
+        <section id="deadlines" class="page" hidden>
             <h2>Upcoming Deadlines</h2>
 
             <table>
@@ -85,7 +110,8 @@
             </table>
         </section>
 
-        <section id="submit">
+        <!-- POST A NOTICE PAGE -->
+        <section id="submit" class="page" hidden>
             <h2>Post a Notice</h2>
 
             <form action="#" method="post">
@@ -107,7 +133,8 @@
 
                 <label for="message">Notice Details:</label>
                 <textarea id="message" name="message"
-                    rows="5" placeholder="Write your notice here..."
+                    rows="5"
+                    placeholder="Write your notice here..."
                     required></textarea>
 
                 <button type="submit">Submit Notice</button>
@@ -122,6 +149,28 @@
         <p>Campus Notices | Stay Updated, Stay Informed</p>
     </footer>
 
+    <script>
+        const links = document.querySelectorAll("nav a");
+        const pages = document.querySelectorAll(".page");
+
+        links.forEach(link => {
+            link.addEventListener("click", function(event) {
+                event.preventDefault();
+
+                const selectedPage = this.dataset.page;
+
+                pages.forEach(page => {
+                    page.hidden = page.id !== selectedPage;
+                });
+
+                links.forEach(item => {
+                    item.classList.remove("active");
+                });
+
+                this.classList.add("active");
+            });
+        });
+    </script>
+
 </body>
-    </html>
-    
+</html>
