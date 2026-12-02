@@ -1,0 +1,256 @@
+
+:root {
+    --brand: #1d4e89;
+    --brand-dark: #163b69;
+    --brand-soft: #e0ecf8;
+    --surface: #ffffff;
+    --page: #f2f6fb;
+    --text: #263445;
+    --muted: #64748b;
+    --border: #d9e2ec;
+    --radius: 10px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: system-ui, Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: 0;
+    background: var(--page);
+    color: var(--text);
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(135deg, #1d4e89, #3275b9);
+    color: white;
+    padding: 28px 24px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2rem;
+}
+
+header p {
+    color: #e0ecf8;
+    margin: 5px 0 0;
+}
+
+/* NAVIGATION */
+nav {
+    background: var(--brand-dark);
+    padding: 12px 20px;
+    text-align: center;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav li {
+    display: inline-block;
+    margin: 0 12px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+nav a:hover {
+    color: #b9d9fa;
+    text-decoration: underline;
+}
+
+/* MAIN CONTENT */
+main {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 0 18px;
+}
+
+section {
+    margin-bottom: 24px;
+}
+
+h2 {
+    color: var(--brand);
+    margin-top: 0;
+}
+
+/* NOTICE CARDS */
+.notice {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--brand);
+    border-radius: var(--radius);
+    padding: 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 10px rgba(31, 41, 55, 0.05);
+}
+
+.notice p {
+    color: var(--text);
+}
+
+.meta {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.tag {
+    display: inline-block;
+    background: var(--brand-soft);
+    color: var(--brand);
+    border-radius: 20px;
+    padding: 3px 12px;
+    margin-left: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* LIBRARY TIME */
+.closing-time {
+    background: var(--brand-soft);
+    color: var(--brand);
+    text-align: center;
+    padding: 18px;
+    border-radius: var(--radius);
+    font-size: 2rem;
+    margin: 15px 0;
+}
+
+/* LIBRARY RULES */
+.rules {
+    padding-left: 25px;
+}
+
+.rules li {
+    padding: 5px 0;
+}
+
+/* FORM */
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font: inherit;
+    background: white;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid var(--brand);
+    border-color: var(--brand);
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* BUTTON */
+button {
+    background: var(--brand);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 11px 22px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background: var(--brand-dark);
+}
+
+/* TABLE */
+table {
+    border-collapse: collapse;
+    width: 100%;
+    background: var(--surface);
+    margin-top: 15px;
+}
+
+caption {
+    font-weight: 600;
+    padding: 10px;
+    color: var(--muted);
+}
+
+th,
+td {
+    border: 1px solid var(--border);
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background: var(--brand-soft);
+    color: var(--brand);
+}
+
+/* FOOTER */
+footer {
+    background: var(--brand-dark);
+    color: white;
+    text-align: center;
+    padding: 18px;
+    margin-top: 35px;
+}
+
+footer p {
+    color: white;
+    margin: 4px 0;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 1.6rem;
+    }
+
+    nav li {
+        margin: 5px 8px;
+    }
+
+    main {
+        margin: 20px auto;
+    }
+
+    .notice {
+        padding: 16px;
+    }
+
+    th,
+    td {
+        padding: 8px;
+        font-size: 0.9rem;
+    }
+      }
+  
