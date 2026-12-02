@@ -4,24 +4,64 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Campus Notices</title>
-
-    <link rel="stylesheet" href="Week2/style.css">
+    <title>My Activities</title>
 
     <style>
-        [hidden] {
-            display: none !important;
+        * {
+            box-sizing: border-box;
         }
 
-        nav a {
-            display: inline-block;
-            padding: 8px 12px;
-            cursor: pointer;
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fff5f8;
+            color: #493541;
         }
 
-        nav a.active {
-            background-color: #bd5680;
-            border-radius: 6px;
+        header {
+            background: #bd5680;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        main {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        h2 {
+            color: #923b61;
+        }
+
+        .activity {
+            display: block;
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #f0d1df;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #493541;
+            transition: 0.3s;
+        }
+
+        .activity:hover {
+            background: #fbe4ed;
+            transform: translateY(-3px);
+        }
+
+        .activity h3 {
+            color: #bd5680;
+            margin-top: 0;
+        }
+
+        footer {
+            background: #923b61;
+            color: white;
+            text-align: center;
+            padding: 15px;
         }
     </style>
 </head>
@@ -29,159 +69,28 @@
 <body>
 
     <header>
-        <h1>📢 Campus Notices</h1>
+        <h1>My Activities</h1>
+        <p>CSAE 104 Project</p>
     </header>
 
-    <nav>
-        <a href="#notices" class="active" data-page="notices">Notices</a>
-        <a href="#deadlines" data-page="deadlines">Deadlines</a>
-        <a href="#submit" data-page="submit">Post a Notice</a>
-    </nav>
-
     <main>
+        <h2>Activity List</h2>
 
-        <!-- NOTICES PAGE -->
-        <section id="notices" class="page">
-            <h2>Latest Campus Notices</h2>
+        <a href="./Week1/index.html" class="activity">
+            <h3>Week 1</h3>
+            <p>Campus Notices - HTML Activity</p>
+        </a>
 
-            <div class="notice">
-                <h3>Extended Library Hours</h3>
-
-                <p class="meta">
-                    Posted by: School Administration
-                </p>
-
-                <span class="tag">Announcement</span>
-
-                <p>
-                    The school library will have extended operating
-                    hours to give students more time to study and
-                    complete their school activities.
-                </p>
-
-                <p class="closing-time">
-                    New Closing Time: 9:00 PM
-                </p>
-
-                <h4>Library Rules:</h4>
-
-                <ul class="rules">
-                    <li>Maintain silence inside the library.</li>
-                    <li>Keep the library clean and organized.</li>
-                    <li>Return borrowed books on time.</li>
-                    <li>Respect other students and library staff.</li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- DEADLINES PAGE -->
-        <section id="deadlines" class="page" hidden>
-            <h2>Upcoming Deadlines</h2>
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>Activity</th>
-                        <th>Deadline</th>
-                        <th>Reminder</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    <tr>
-                        <td>School Activities</td>
-                        <td>December 5, 2026</td>
-                        <td>Submit on time</td>
-                    </tr>
-
-                    <tr>
-                        <td>Project Submission</td>
-                        <td>December 10, 2026</td>
-                        <td>Prepare your output</td>
-                    </tr>
-
-                    <tr>
-                        <td>Class Requirements</td>
-                        <td>December 15, 2026</td>
-                        <td>Complete all requirements</td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
-
-        <!-- POST A NOTICE PAGE -->
-        <section id="submit" class="page" hidden>
-            <h2>Post a Notice</h2>
-
-            <form action="#" method="post">
-
-                <label for="name">Your Name:</label>
-                <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    placeholder="Enter your name"
-                    required
-                >
-
-                <label for="title">Notice Title:</label>
-                <input
-                    type="text"
-                    id="title"
-                    name="title"
-                    placeholder="Enter notice title"
-                    required
-                >
-
-                <label for="category">Category:</label>
-                <select id="category" name="category">
-                    <option>Announcement</option>
-                    <option>Event</option>
-                    <option>Reminder</option>
-                </select>
-
-                <label for="message">Notice Details:</label>
-                <textarea
-                    id="message"
-                    name="message"
-                    rows="5"
-                    placeholder="Write your notice here..."
-                    required
-                ></textarea>
-
-                <button type="submit">Submit Notice</button>
-
-            </form>
-        </section>
+        <a href="./Week2/index.html" class="activity">
+            <h3>Week 2</h3>
+            <p>Campus Notices - HTML and CSS Activity</p>
+        </a>
 
     </main>
 
     <footer>
-        <p>Campus Notices | Stay Updated, Stay Informed</p>
+        <p>CSAE 104 Project</p>
     </footer>
-
-    <script>
-        const links = document.querySelectorAll("nav a");
-        const pages = document.querySelectorAll(".page");
-
-        links.forEach(link => {
-            link.addEventListener("click", function(event) {
-                event.preventDefault();
-
-                const selectedPage = this.dataset.page;
-
-                pages.forEach(page => {
-                    page.hidden = page.id !== selectedPage;
-                });
-
-                links.forEach(item => {
-                    item.classList.remove("active");
-                });
-
-                this.classList.add("active");
-            });
-        });
-    </script>
 
 </body>
 </html>
