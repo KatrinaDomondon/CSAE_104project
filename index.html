@@ -4,103 +4,340 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My CSAE 104 Project</title>
+    <title>Leones National High School</title>
 
     <style>
         * {
             box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
 
         body {
-            margin: 0;
             font-family: Arial, sans-serif;
             background: #fff5f8;
             color: #493541;
         }
 
-        header {
+        /* Navigation */
+        nav {
             background: #bd5680;
             color: white;
+            padding: 15px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-area img {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: white;
+        }
+
+        .logo-area h2 {
+            font-size: 18px;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #ffe0ec;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 430px;
+            background: linear-gradient(
+                rgba(125, 42, 83, 0.75),
+                rgba(189, 86, 128, 0.75)
+            ),
+            url("logo.jpg") center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             text-align: center;
+            color: white;
             padding: 40px 20px;
         }
 
-        header h1 {
-            margin: 0;
+        .hero-content h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
         }
 
-        header p {
-            margin-top: 10px;
+        .hero-content p {
+            font-size: 18px;
+            margin-bottom: 25px;
         }
 
-        main {
-            max-width: 700px;
-            margin: 40px auto;
-            padding: 20px;
-        }
-
-        h2 {
-            color: #923b61;
-        }
-
-        .activity {
-            display: block;
+        .hero button {
             background: white;
-            padding: 20px;
+            color: #bd5680;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 25px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .hero button:hover {
+            background: #ffe0ec;
+        }
+
+        /* About Section */
+        .about {
+            padding: 60px 10%;
+            text-align: center;
+        }
+
+        .about h2,
+        .section-title {
+            color: #923b61;
             margin-bottom: 20px;
-            border: 1px solid #f0d1df;
-            border-radius: 10px;
-            text-decoration: none;
-            color: #493541;
+            font-size: 28px;
+        }
+
+        .about p {
+            line-height: 1.8;
+            max-width: 750px;
+            margin: auto;
+        }
+
+        /* Cards */
+        .features {
+            padding: 50px 8%;
+            background: #ffe5ee;
+            text-align: center;
+        }
+
+        .card-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: white;
+            width: 260px;
+            padding: 30px 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px #d9a4b8;
             transition: 0.3s;
         }
 
-        .activity:hover {
-            background: #fbe4ed;
-            transform: translateY(-3px);
+        .card:hover {
+            transform: translateY(-7px);
         }
 
-        .activity h3 {
+        .card h3 {
             color: #bd5680;
-            margin-top: 0;
+            margin-bottom: 15px;
         }
 
+        .card p {
+            line-height: 1.6;
+        }
+
+        /* Announcement */
+        .announcement {
+            padding: 60px 10%;
+            text-align: center;
+        }
+
+        .announcement-box {
+            background: white;
+            padding: 25px;
+            border-left: 5px solid #bd5680;
+            border-radius: 10px;
+            max-width: 700px;
+            margin: 20px auto;
+            text-align: left;
+        }
+
+        .announcement-box h3 {
+            color: #bd5680;
+            margin-bottom: 10px;
+        }
+
+        /* Contact */
+        .contact {
+            background: #f5c5d8;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .contact p {
+            margin: 10px;
+        }
+
+        /* Footer */
         footer {
             background: #923b61;
             color: white;
+            padding: 20px;
             text-align: center;
-            padding: 15px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 650px) {
+            nav {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            nav ul {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .hero-content h1 {
+                font-size: 30px;
+            }
+
+            .hero-content p {
+                font-size: 15px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <header>
-        <h1>Welcome to My CSAE 104 Project!</h1>
-        <p>Explore my activities and outputs for the course.</p>
-    </header>
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="logo-area">
+            <img src="logo.jpg" alt="School Logo">
+            <h2>Leones National High School</h2>
+        </div>
 
-    <main>
-        <h2>My Activity List</h2>
-        <p>Select a week below to view my activities.</p>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#programs">Programs</a></li>
+            <li><a href="#news">News</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
 
-        <a href="./Week1/index.html" class="activity">
-            <h3>Week 1</h3>
-        </a>
+    <!-- Home Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Welcome to Leones NHS!</h1>
+            <p>Learning Today, Leading Tomorrow.</p>
 
-        <a href="./Week2/index.html" class="activity">
-            <h3>Week 2</h3>
-        </a>
+            <button onclick="document.getElementById('about').scrollIntoView()">
+                Explore Our School
+            </button>
+        </div>
+    </section>
 
-        <a href="./Week3/index.html" class="activity">
-            <h3>Week 3</h3>
-        </a>
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2>About Our School</h2>
 
-    </main>
+        <p>
+            Welcome to Leones National High School, a place where
+            students learn, grow, and discover their potential.
+            We aim to provide quality education and encourage
+            every learner to achieve their dreams.
+        </p>
+    </section>
 
+    <!-- Programs Section -->
+    <section class="features" id="programs">
+        <h2 class="section-title">Explore Our School</h2>
+
+        <div class="card-container">
+
+            <div class="card">
+                <h3>📚 Academics</h3>
+                <p>
+                    Discover learning opportunities and
+                    educational programs for students.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>🎨 School Activities</h3>
+                <p>
+                    Explore school events, student activities,
+                    and extracurricular experiences.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>🏆 Achievements</h3>
+                <p>
+                    Celebrate the talents, achievements,
+                    and accomplishments of our students.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section class="announcement" id="news">
+        <h2 class="section-title">School Announcements</h2>
+
+        <div class="announcement-box">
+            <h3>📢 Welcome, Students!</h3>
+            <p>
+                Welcome to our school website prototype!
+                Stay updated with school activities and announcements.
+            </p>
+        </div>
+
+        <div class="announcement-box">
+            <h3>📌 Stay Connected</h3>
+            <p>
+                Visit this page for future school updates,
+                activities, and important information.
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">Contact Us</h2>
+
+        <p><strong>School:</strong> Leones National High School</p>
+        <p><strong>Location:</strong> Tubao, La Union</p>
+        <p><strong>Website:</strong> School Website Prototype</p>
+    </section>
+
+    <!-- Footer -->
     <footer>
-        <p>CSAE 104 Project | My Activities</p>
+        <p>© 2026 Leones National High School</p>
+        <p>Designed by a Student | CSAE 104 Project</p>
     </footer>
 
 </body>
