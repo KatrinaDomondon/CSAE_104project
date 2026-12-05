@@ -1,21 +1,35 @@
 
+
+
 * {
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
+    padding: 0;
     font-family: Arial, sans-serif;
-    background: #fff5f8;
-    color: #493541;
+    background-color: #f4f7fb;
+    color: #333;
     display: grid;
     gap: 16px;
 }
 
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* HEADER WITH FLEXBOX */
+
 header {
-    background: #bd5680;
+    background-color: #1d4e89;
     color: white;
-    padding: 24px 16px;
+    padding: 16px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -23,14 +37,28 @@ header {
     gap: 8px 24px;
 }
 
+.header-content {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
 .header-content h1 {
-    margin: 0;
-    font-size: 26px;
+    font-size: 24px;
+    margin: 0 0 5px;
 }
 
 .header-content p {
-    margin-bottom: 0;
+    margin: 0;
 }
+
+.school-logo {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+}
+
+/* NAVIGATION */
 
 nav ul {
     display: flex;
@@ -45,11 +73,15 @@ nav a {
     color: white;
     text-decoration: none;
     font-weight: bold;
+    padding: 8px 4px;
+    display: inline-block;
 }
 
 nav a:hover {
-    text-decoration: underline;
+    color: #ffd966;
 }
+
+/* MAIN CONTENT */
 
 main {
     width: 100%;
@@ -58,33 +90,31 @@ main {
     padding: 0 16px;
 }
 
-h2 {
-    color: #923b61;
+#notices h2 {
+    color: #1d4e89;
 }
+
+/* NOTICES WITH CSS GRID */
 
 .notices {
     display: grid;
     gap: 16px;
     grid-template-columns: 1fr;
+    margin-top: 20px;
 }
 
 .notice {
-    background: white;
+    background-color: white;
     padding: 20px;
-    border: 1px solid #f0d1df;
     border-radius: 10px;
-    box-shadow: 0 3px 8px rgba(73, 53, 65, 0.12);
+    border-left: 5px solid #1d4e89;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     margin-bottom: 0;
-    transition: 0.3s;
-}
-
-.notice:hover {
-    background: #fbe4ed;
-    transform: translateY(-3px);
+    min-width: 0;
 }
 
 .notice h3 {
-    color: #bd5680;
+    color: #1d4e89;
     margin-top: 0;
 }
 
@@ -93,16 +123,23 @@ h2 {
 }
 
 .notice span {
-    color: #923b61;
     font-size: 13px;
+    color: #777;
 }
 
+/* DEADLINES SIDEBAR */
+
 aside {
-    background: white;
+    background-color: white;
     padding: 20px;
-    margin: 0 16px 24px;
-    border: 1px solid #f0d1df;
+    margin: 0 16px;
     border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    min-width: 0;
+}
+
+aside h2 {
+    color: #1d4e89;
 }
 
 .table-container {
@@ -117,38 +154,39 @@ table {
 
 th, td {
     padding: 12px;
-    border: 1px solid #f0d1df;
+    border: 1px solid #ddd;
     text-align: left;
 }
 
 th {
-    background: #bd5680;
+    background-color: #1d4e89;
     color: white;
 }
 
+/* FOOTER */
+
 footer {
-    background: #923b61;
+    background-color: #1d4e89;
     color: white;
     text-align: center;
     padding: 20px;
+    font-size: 14px;
 }
 
-img {
-    max-width: 100%;
-    height: auto;
-}
+/* TABLET VIEW */
 
-/* Tablet layout */
 @media (min-width: 600px) {
     .notices {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
-/* Desktop layout */
+/* DESKTOP VIEW */
+
 @media (min-width: 960px) {
+
     body {
-        grid-template-columns: 1fr 300px;
+        grid-template-columns: minmax(0, 1fr) 300px;
         grid-template-areas:
             "header header"
             "main aside"
@@ -177,4 +215,4 @@ img {
     .notices {
         grid-template-columns: repeat(3, 1fr);
     }
-  }
+}
