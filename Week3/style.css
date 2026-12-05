@@ -28,7 +28,6 @@ img {
     background-color: #d94f87;
     color: white;
     padding: 15px 20px;
-
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -77,7 +76,7 @@ img {
 }
 
 
-/* DASHBOARD LAYOUT */
+/* DASHBOARD */
 
 .dashboard {
     display: grid;
@@ -134,7 +133,7 @@ img {
 }
 
 
-/* MAIN CONTENT */
+/* CONTENT LAYOUT */
 
 .content-layout {
     display: grid;
@@ -155,7 +154,6 @@ main {
     color: white;
     padding: 25px 20px;
     border-radius: 16px;
-
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -219,7 +217,6 @@ main {
     padding: 15px;
     border-radius: 12px;
     border: 1px solid #f5d5e1;
-
     display: flex;
     align-items: center;
     gap: 10px;
@@ -231,7 +228,6 @@ main {
     height: 40px;
     border-radius: 10px;
     background-color: #ffe5ef;
-
     display: flex;
     align-items: center;
     justify-content: center;
@@ -265,22 +261,20 @@ main {
     letter-spacing: 1.5px;
 }
 
-.section-header h2,
-.deadline-heading h2 {
+.section-header h2 {
     color: #c93675;
     font-size: 22px;
     margin: 7px 0;
 }
 
-.section-header p,
-.deadline-heading p {
+.section-header p {
     color: #777;
     font-size: 13px;
     line-height: 1.5;
 }
 
 
-/* NOTICE CARDS */
+/* NOTICE GRID */
 
 .notices {
     display: grid;
@@ -308,11 +302,9 @@ main {
     height: 45px;
     background-color: #fff0f5;
     border-radius: 11px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     font-size: 23px;
     margin-bottom: 13px;
 }
@@ -345,11 +337,6 @@ main {
     border-radius: 14px;
     border: 1px solid #f5d5e1;
     min-width: 0;
-    align-self: start;
-}
-
-.deadline-heading h2 {
-    font-size: 20px;
 }
 
 .table-container {
@@ -380,6 +367,122 @@ td {
 }
 
 
+/* POST A NOTICE FORM */
+
+.submit-section {
+    background-color: white;
+    padding: 22px;
+    margin-top: 25px;
+    border-radius: 14px;
+    border: 1px solid #f5d5e1;
+    min-width: 0;
+}
+
+.notice-form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.form-group label {
+    color: #c93675;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #f0bfd2;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    background-color: #fff9fb;
+    color: #444;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: 2px solid #e879a5;
+    border-color: #d94f87;
+}
+
+.post-button {
+    background-color: #d94f87;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 13px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.post-button:hover {
+    background-color: #c93675;
+}
+
+
+/* SCHOOL INFORMATION CARD */
+
+.school-info-card {
+    background-color: white;
+    padding: 22px;
+    border-radius: 14px;
+    border: 1px solid #f5d5e1;
+    text-align: center;
+    min-width: 0;
+    align-self: start;
+}
+
+.school-logo-box {
+    background-color: #fff5f8;
+    border-radius: 12px;
+    padding: 12px;
+}
+
+.school-logo-box img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+}
+
+.school-info-card h2 {
+    color: #c93675;
+    font-size: 18px;
+}
+
+.school-info-card p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #777;
+}
+
+.school-info-detail {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #9b5271;
+    margin-top: 12px;
+}
+
+
 /* FOOTER */
 
 footer {
@@ -405,7 +508,7 @@ footer p {
 }
 
 
-/* TABLET */
+/* TABLET VIEW */
 
 @media (min-width: 600px) {
 
@@ -429,10 +532,22 @@ footer p {
         padding: 30px;
     }
 
+    .notice-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .form-group:nth-child(4) {
+        grid-column: 1 / -1;
+    }
+
+    .post-button {
+        grid-column: 1 / -1;
+    }
+
 }
 
 
-/* DESKTOP */
+/* DESKTOP VIEW */
 
 @media (min-width: 960px) {
 
@@ -492,10 +607,6 @@ footer p {
 
     .summary-section {
         gap: 15px;
-    }
-
-    .deadline-section {
-        margin-top: 0;
     }
 
     .welcome-banner h2 {
