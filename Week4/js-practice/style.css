@@ -1,0 +1,147 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff5fa;
+    color: #493342;
+    line-height: 1.6;
+}
+
+header {
+    background: #e88ab5;
+    color: white;
+    padding: 18px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.school-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.school-header img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: white;
+}
+
+.school-header h2 {
+    font-size: 20px;
+}
+
+.school-header p {
+    font-size: 13px;
+}
+
+button {
+    background: white;
+    color: #d45d91;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+nav {
+    background: #f9d5e6;
+    padding: 20px;
+}
+
+nav h3 {
+    margin-bottom: 10px;
+    color: #a83e70;
+}
+
+nav a {
+    display: inline-block;
+    color: #783451;
+    text-decoration: none;
+    margin: 5px 15px 5px 0;
+    font-weight: bold;
+}
+
+main {
+    max-width: 1000px;
+    margin: auto;
+    padding: 25px;
+}
+
+section {
+    background: white;
+    padding: 22px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px #ead3df;
+}
+
+h1, h2 {
+    color: #c65387;
+    margin-bottom: 10px;
+}
+
+.welcome {
+    background: #fce0ed;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 15px 0;
+    border: 1px solid #e6a8c5;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+#noticeList {
+    display: grid;
+    gap: 12px;
+}
+
+.notice-card {
+    background: #fff1f7;
+    padding: 15px;
+    border-left: 5px solid #e88ab5;
+    border-radius: 8px;
+}
+
+ul {
+    padding-left: 22px;
+}
+
+footer {
+    background: #e88ab5;
+    color: white;
+    text-align: center;
+    padding: 18px;
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 15px;
+    }
+
+    .school-header h2 {
+        font-size: 16px;
+    }
+
+    main {
+        padding: 15px;
+    }
+
+    nav a {
+        display: block;
+        margin: 8px 0;
+    }
+}
