@@ -21,7 +21,13 @@ export const notices = [
     {
         title: "📢🏫Upcoming School Program",
         category: "Activities",
-        date: "December 15, 2026",
+        date: "December 20, 2026",
         description: "Stay updated for announcements about the upcoming school program."
+    },
+    {
+    title: "🏥 Health and Safety Reminder",
+    category: "Reminders",
+    date: "December 18, 2026",
+    description: "Students are reminded to practice proper hygiene, wash their hands regularly, keep their surroundings clean, and follow health and safety guidelines. Always be responsible for your health and the safety of others. If you feel unwell, inform your teacher or school personnel."
     }
 ];
