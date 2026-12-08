@@ -134,3 +134,4 @@ if (notices.length > 0) {
 
 const copiedNotices = [...notices];
 console.log("Copied Notices:", copiedNotices);
+    
