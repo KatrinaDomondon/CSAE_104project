@@ -1,6 +1,9 @@
 
 import { notices } from "./notices.js";
 
+console.log("Number of notices:", notices.length);
+console.log("All notices:", notices);
+
 const menuLinks = document.querySelectorAll(".menu-link");
 const sections = document.querySelectorAll("[data-section]");
 
@@ -38,7 +41,7 @@ function displayNotices(items) {
         card.className = "notice-card";
 
         const title = document.createElement("h3");
-title.innerHTML = notice.title;
+        title.textContent = notice.title;
 
         const category = document.createElement("p");
         category.textContent = "Category: " + notice.category;
@@ -134,4 +137,3 @@ if (notices.length > 0) {
 
 const copiedNotices = [...notices];
 console.log("Copied Notices:", copiedNotices);
-    
