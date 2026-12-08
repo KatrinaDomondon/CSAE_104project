@@ -4,291 +4,82 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Leones National High School | Campus Notices Board</title>
-
-    <link rel="stylesheet" href="./style.css">
+    <title>LNHS | Study Hub</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- DARK MODE BUTTON -->
-    <button id="darkModeBtn" class="dark-mode-btn">
-        🌙 Dark Mode
-    </button>
-
-    <!-- WELCOME PAGE -->
-    <main id="welcomePage" class="welcome-page">
-
-        <div class="welcome-card">
-
-            <img src="./LNHS.jpg" alt="Leones National High School Logo">
-
-            <h2>Leones National High School</h2>
-
-            <h3>Campus Notices Board</h3>
-
-            <p>Your school information portal</p>
-
-            <!-- LOADING ANIMATION -->
-            <div class="loading-spinner" id="loadingSpinner"></div>
-
-            <p id="welcomeMessage" class="ready-text">
-                Your school portal is ready!
-            </p>
-
-            <button id="continueBtn" class="continue-btn">
-                Continue to Campus Notices
-            </button>
-
+    <header class="header">
+        <div class="school-info">
+            <img src="LNHS.jpg" alt="LNHS Logo">
+            <div>
+                <h2>LNHS Study Hub</h2>
+                <p>Leones National High School</p>
+            </div>
         </div>
+
+        <button id="logoutBtn">Logout</button>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <h1>Welcome to Study Hub!</h1>
+            <p>Your school information and learning resource center.</p>
+        </section>
+
+        <section class="dashboard">
+            <h2>Dashboard</h2>
+
+            <div class="cards">
+                <div class="card">
+                    <h3>📢 Announcements</h3>
+                    <p>Stay updated with school announcements.</p>
+                </div>
+
+                <div class="card">
+                    <h3>📚 Learning Modules</h3>
+                    <p>Access your learning materials.</p>
+                </div>
+
+                <div class="card">
+                    <h3>📅 School Activities</h3>
+                    <p>Check upcoming school activities.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="notices">
+            <h2>Latest Notices</h2>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search notices..."
+            >
+
+            <div id="noticeList">
+                <!-- Notices will appear here using JavaScript -->
+            </div>
+        </section>
+
+        <section class="deadlines">
+            <h2>Important Reminders</h2>
+            <ul>
+                <li>Check your learning modules regularly.</li>
+                <li>Stay updated with school announcements.</li>
+                <li>Submit your activities on time.</li>
+            </ul>
+        </section>
 
     </main>
 
-    <!-- DASHBOARD PAGE -->
-    <div id="dashboardPage" hidden>
-
-        <!-- HEADER -->
-        <header class="header">
-
-            <div class="school-header">
-
-                <img src="./LNHS.jpg" alt="LNHS Logo">
-
-                <div class="school-title">
-
-                    <h2>Leones National High School</h2>
-
-                    <p>Campus Notices Board</p>
-
-                </div>
-
-            </div>
-
-            <div class="header-buttons">
-
-                <span id="userGreeting">Welcome to LNHS!</span>
-
-                <button id="dashboardDarkModeBtn">
-                    🌙 Dark Mode
-                </button>
-
-                <button id="logoutBtn">
-                    Logout
-                </button>
-
-            </div>
-
-        </header>
-
-        <!-- DASHBOARD CONTENT -->
-        <div class="dashboard">
-
-            <!-- SIDEBAR -->
-            <aside class="sidebar">
-
-                <h3>MENU</h3>
-
-                <a href="#" class="menu-link active" data-view="overview">
-                    🏠 Overview
-                </a>
-
-                <a href="#" class="menu-link" data-view="notices">
-                    📢 Notices
-                </a>
-
-                <a href="#" class="menu-link" data-view="activities">
-                    📅 Activities
-                </a>
-
-                <a href="#" class="menu-link" data-view="reminders">
-                    📝 Reminders
-                </a>
-
-                <div class="sidebar-footer">
-
-                    <p>LEONES NATIONAL</p>
-
-                    <p>HIGH SCHOOL</p>
-
-                    <small>Learning • Excellence • Service</small>
-
-                </div>
-
-            </aside>
-
-            <!-- MAIN CONTENT -->
-            <main class="main-content">
-
-                <!-- OVERVIEW -->
-                <section data-section="overview">
-
-                    <div class="welcome-banner">
-
-                        <p>WELCOME TO LNHS</p>
-
-                        <h1>Stay Informed, Stay Connected!</h1>
-
-                        <p>
-                            Your school announcements and important
-                            updates, all in one place.
-                        </p>
-
-                        <button id="exploreBtn">
-                            Explore Notices
-                        </button>
-
-                    </div>
-
-                    <div class="overview-cards">
-
-                        <div class="card">
-
-                            <h2 id="totalNotices">0</h2>
-
-                            <p>Latest Notices</p>
-
-                        </div>
-
-                        <div class="card">
-
-                            <h2>04</h2>
-
-                            <p>Important Reminders</p>
-
-                        </div>
-
-                        <div class="card">
-
-                            <h2>LNHS</h2>
-
-                            <p>School Updates</p>
-
-                        </div>
-
-                    </div>
-
-                    <div class="content-card">
-
-                        <h2>Welcome to Our School Portal!</h2>
-
-                        <p>
-                            Stay updated with school announcements,
-                            activities, and important information.
-                        </p>
-
-                    </div>
-
-                </section>
-
-                <!-- NOTICES -->
-                <section data-section="notices" hidden>
-
-                    <h1>Latest Announcements</h1>
-
-                    <p>
-                        Read the latest announcements from our school.
-                    </p>
-
-                    <input
-                        type="text"
-                        id="searchInput"
-                        placeholder="Search announcements..."
-                    >
-
-                    <div id="noticeList"></div>
-
-                </section>
-
-                <!-- ACTIVITIES -->
-                <section data-section="activities" hidden>
-
-                    <h1>School Activities</h1>
-
-                    <p>
-                        Discover the activities happening in our school.
-                    </p>
-
-                    <div class="content-card">
-
-                        <h3>📚 School Enrollment</h3>
-
-                        <p>
-                            Students are reminded to complete
-                            their enrollment requirements.
-                        </p>
-
-                    </div>
-
-                    <div class="content-card">
-
-                        <h3>🧹 Campus Clean-Up Drive</h3>
-
-                        <p>
-                            Let us maintain a clean and safe
-                            school environment.
-                        </p>
-
-                    </div>
-
-                    <div class="content-card">
-
-                        <h3>🏆 School Sports Activities</h3>
-
-                        <p>
-                            Students are encouraged to participate
-                            in school sports activities.
-                        </p>
-
-                    </div>
-
-                </section>
-
-                <!-- REMINDERS -->
-                <section data-section="reminders" hidden>
-
-                    <h1>Important Reminders</h1>
-
-                    <p>
-                        Remember these important school reminders.
-                    </p>
-
-                    <div class="content-card">
-
-                        <h3>📌 Student Reminders</h3>
-
-                        <ul>
-
-                            <li>Check school announcements regularly.</li>
-
-                            <li>Submit your activities on time.</li>
-
-                            <li>Follow school rules and regulations.</li>
-
-                            <li>Participate in school activities.</li>
-
-                        </ul>
-
-                    </div>
-
-                </section>
-
-            </main>
-
-        </div>
-
-        <!-- FOOTER -->
-        <footer>
-
-            <p>© 2026 Leones National High School</p>
-
-            <p>Campus Notices Board</p>
-
-        </footer>
-
-    </div>
-
-    <script type="module" src="./main.js"></script>
+    <footer>
+        <p>© 2026 Leones National High School | Study Hub</p>
+    </footer>
+
+    <script type="module" src="main.js"></script>
 
 </body>
 </html>
