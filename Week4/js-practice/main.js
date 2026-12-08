@@ -1,6 +1,9 @@
 
 import { notices } from "./notices.js";
 
+console.log("MAIN JS IS RUNNING!");
+console.log("Notices loaded:", notices);
+
 const menuLinks = document.querySelectorAll(".menu-link");
 const sections = document.querySelectorAll("[data-section]");
 
@@ -47,6 +50,8 @@ function createNoticeCard(notice) {
 function displayNotices(items) {
     const noticeList = document.getElementById("noticeList");
 
+    if (!noticeList) return;
+
     noticeList.innerHTML = "";
 
     if (items.length === 0) {
@@ -62,10 +67,12 @@ function displayNotices(items) {
 function displayActivities() {
     const activityList = document.getElementById("activityList");
 
+    if (!activityList) return;
+
     activityList.innerHTML = "";
 
     const activities = notices.filter(notice =>
-        notice.category === "Activities"
+        notice.category.trim().toLowerCase() === "activities"
     );
 
     if (activities.length === 0) {
@@ -81,10 +88,12 @@ function displayActivities() {
 function displayReminders() {
     const reminderList = document.getElementById("reminderList");
 
+    if (!reminderList) return;
+
     reminderList.innerHTML = "";
 
     const reminders = notices.filter(notice =>
-        notice.category === "Reminders"
+        notice.category.trim().toLowerCase() === "reminders"
     );
 
     if (reminders.length === 0) {
@@ -104,34 +113,56 @@ displayReminders();
 const totalNotices = notices.length;
 
 const totalActivities = notices.filter(notice =>
-    notice.category === "Activities"
+    notice.category.trim().toLowerCase() === "activities"
 ).length;
 
 const totalReminders = notices.filter(notice =>
-    notice.category === "Reminders"
+    notice.category.trim().toLowerCase() === "reminders"
 ).length;
 
-document.getElementById("totalNotices").textContent = totalNotices;
-document.getElementById("totalActivities").textContent = totalActivities;
-document.getElementById("totalReminders").textContent = totalReminders;
+const noticeCount = document.getElementById("totalNotices");
+const activityCount = document.getElementById("totalActivities");
+const reminderCount = document.getElementById("totalReminders");
+
+if (noticeCount) {
+    noticeCount.textContent = totalNotices;
+}
+
+if (activityCount) {
+    activityCount.textContent = totalActivities;
+}
+
+if (reminderCount) {
+    reminderCount.textContent = totalReminders;
+}
+
+console.log("Total Notices:", totalNotices);
+console.log("Total Activities:", totalActivities);
+console.log("Total Reminders:", totalReminders);
 
 const searchInput = document.getElementById("searchInput");
 
-searchInput.addEventListener("input", function() {
-    const searchText = this.value.toLowerCase();
+if (searchInput) {
+    searchInput.addEventListener("input", function() {
+        const searchText = this.value.toLowerCase();
 
-    const filteredNotices = notices.filter(notice =>
-        notice.title.toLowerCase().includes(searchText) ||
-        notice.category.toLowerCase().includes(searchText) ||
-        notice.description.toLowerCase().includes(searchText)
-    );
+        const filteredNotices = notices.filter(notice =>
+            notice.title.toLowerCase().includes(searchText) ||
+            notice.category.toLowerCase().includes(searchText) ||
+            notice.description.toLowerCase().includes(searchText)
+        );
 
-    displayNotices(filteredNotices);
-});
+        displayNotices(filteredNotices);
+    });
+}
 
-document.getElementById("exploreBtn").addEventListener("click", function() {
-    showSection("notices");
-});
+const exploreBtn = document.getElementById("exploreBtn");
+
+if (exploreBtn) {
+    exploreBtn.addEventListener("click", function() {
+        showSection("notices");
+    });
+}
 
 const campusDarkModeBtn = document.getElementById("campusDarkModeBtn");
 
@@ -140,37 +171,45 @@ function updateCampusTheme() {
 
     document.body.classList.toggle("dark-mode", savedMode === "enabled");
 
-    campusDarkModeBtn.textContent =
-        savedMode === "enabled" ? "☀️ Light Mode" : "🌙 Dark Mode";
+    if (campusDarkModeBtn) {
+        campusDarkModeBtn.textContent =
+            savedMode === "enabled" ? "☀️ Light Mode" : "🌙 Dark Mode";
+    }
 }
 
 updateCampusTheme();
 
-campusDarkModeBtn.addEventListener("click", function() {
-    const enabled = !document.body.classList.contains("dark-mode");
+if (campusDarkModeBtn) {
+    campusDarkModeBtn.addEventListener("click", function() {
+        const enabled = !document.body.classList.contains("dark-mode");
 
-    document.body.classList.toggle("dark-mode", enabled);
+        document.body.classList.toggle("dark-mode", enabled);
 
-    localStorage.setItem(
-        "lnhs-dark-mode",
-        enabled ? "enabled" : "disabled"
-    );
+        localStorage.setItem(
+            "lnhs-dark-mode",
+            enabled ? "enabled" : "disabled"
+        );
 
-    campusDarkModeBtn.textContent =
-        enabled ? "☀️ Light Mode" : "🌙 Dark Mode";
-});
+        campusDarkModeBtn.textContent =
+            enabled ? "☀️ Light Mode" : "🌙 Dark Mode";
+    });
+}
 
-document.getElementById("logoutBtn").addEventListener("click", function() {
-    const confirmLogout = confirm("Are you sure you want to log out?");
+const logoutBtn = document.getElementById("logoutBtn");
 
-    if (confirmLogout) {
-        localStorage.removeItem("lnhs-logged-in");
-        localStorage.removeItem("lnhs-current-user");
-        sessionStorage.clear();
+if (logoutBtn) {
+    logoutBtn.addEventListener("click", function() {
+        const confirmLogout = confirm("Are you sure you want to log out?");
 
-        window.location.href = "./splash.html";
-    }
-});
+        if (confirmLogout) {
+            localStorage.removeItem("lnhs-logged-in");
+            localStorage.removeItem("lnhs-current-user");
+            sessionStorage.clear();
+
+            window.location.href = "./splash.html";
+        }
+    });
+}
 
 const welcomeMessage = () => {
     console.log("Welcome to LNHS Campus Notices Board!");
@@ -182,7 +221,7 @@ const noticeTitles = notices.map(notice => notice.title);
 console.log("Notice Titles:", noticeTitles);
 
 const activities = notices.filter(notice =>
-    notice.category === "Activities"
+    notice.category.trim().toLowerCase() === "activities"
 );
 console.log("School Activities:", activities);
 
@@ -201,4 +240,3 @@ console.log("Number of notices:", notices.length);
 console.log("Number of activities:", totalActivities);
 console.log("Number of reminders:", totalReminders);
 console.log("All notices:", notices);
-    
