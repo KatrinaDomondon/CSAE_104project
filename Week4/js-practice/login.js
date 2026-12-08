@@ -1,29 +1,28 @@
 
 const loginForm = document.getElementById("loginForm");
-const message = document.getElementById("message");
+const loginMessage = document.getElementById("loginMessage");
 
 loginForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
+    const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+    const password = document.getElementById("loginPassword").value;
 
-    const savedEmail = localStorage.getItem("studentEmail");
+    const users = JSON.parse(localStorage.getItem("lnhs-users") || "[]");
 
-    if (email === "" || password === "") {
-        message.textContent = "Please enter your email and password.";
+    const matchedUser = users.find(user =>
+        user.email === email && user.password === password
+    );
+
+    if (!matchedUser) {
+        loginMessage.textContent = "Incorrect email or password. Please try again.";
         return;
     }
 
-    if (email === savedEmail && password.length >= 8) {
-        sessionStorage.setItem("loggedIn", "true");
+    localStorage.setItem("lnhs-logged-in", "enabled");
+    localStorage.setItem("lnhs-current-user", matchedUser.name);
 
-        message.textContent = "Login successful!";
+    loginMessage.textContent = "Login successful! Redirecting...";
 
-        alert("Welcome to LNHS Campus Notices Board!");
-
-        window.location.href = "index.html";
-    } else {
-        message.textContent = "Invalid email or password.";
-    }
+    window.location.href = "./index.html";
 });
