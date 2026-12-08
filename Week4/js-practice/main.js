@@ -26,6 +26,27 @@ menuLinks.forEach(link => {
 
 showSection("overview");
 
+function createNoticeCard(notice) {
+    const card = document.createElement("div");
+    card.className = "notice-card";
+
+    const title = document.createElement("h3");
+    title.textContent = notice.title;
+
+    const category = document.createElement("p");
+    category.textContent = "Category: " + notice.category;
+
+    const date = document.createElement("p");
+    date.textContent = "Date: " + notice.date;
+
+    const description = document.createElement("p");
+    description.textContent = notice.description;
+
+    card.append(title, category, date, description);
+
+    return card;
+}
+
 function displayNotices(items) {
     const noticeList = document.getElementById("noticeList");
 
@@ -37,29 +58,48 @@ function displayNotices(items) {
     }
 
     items.forEach(notice => {
-        const card = document.createElement("div");
-        card.className = "notice-card";
+        noticeList.appendChild(createNoticeCard(notice));
+    });
+}
 
-        const title = document.createElement("h3");
-        title.textContent = notice.title;
+function displayActivities() {
+    const activityList = document.getElementById("activityList");
 
-        const category = document.createElement("p");
-        category.textContent = "Category: " + notice.category;
+    const activities = notices.filter(notice =>
+        notice.category === "Activities"
+    );
 
-        const date = document.createElement("p");
-        date.textContent = "Date: " + notice.date;
+    activityList.innerHTML = "";
 
-        const description = document.createElement("p");
-        description.textContent = notice.description;
+    activities.forEach(activity => {
+        activityList.appendChild(createNoticeCard(activity));
+    });
+}
 
-        card.append(title, category, date, description);
-        noticeList.appendChild(card);
+function displayReminders() {
+    const reminderList = document.getElementById("reminderList");
+
+    const reminders = notices.filter(notice =>
+        notice.category === "Reminders"
+    );
+
+    reminderList.innerHTML = "";
+
+    reminders.forEach(reminder => {
+        reminderList.appendChild(createNoticeCard(reminder));
     });
 }
 
 displayNotices(notices);
+displayActivities();
+displayReminders();
+
+const activities = notices.filter(notice => notice.category === "Activities");
+const reminders = notices.filter(notice => notice.category === "Reminders");
 
 document.getElementById("totalNotices").textContent = notices.length;
+document.getElementById("totalActivities").textContent = activities.length;
+document.getElementById("totalReminders").textContent = reminders.length;
 
 const searchInput = document.getElementById("searchInput");
 
@@ -124,8 +164,8 @@ welcomeMessage();
 const noticeTitles = notices.map(notice => notice.title);
 console.log("Notice Titles:", noticeTitles);
 
-const activities = notices.filter(notice => notice.category === "Activities");
 console.log("School Activities:", activities);
+console.log("School Reminders:", reminders);
 
 const total = notices.reduce((count, notice) => count + 1, 0);
 console.log("Total Notices:", total);
@@ -137,3 +177,4 @@ if (notices.length > 0) {
 
 const copiedNotices = [...notices];
 console.log("Copied Notices:", copiedNotices);
+                             
