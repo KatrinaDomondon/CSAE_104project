@@ -1,29 +1,12 @@
 
 // ELEMENTS
+
 const welcomePage = document.getElementById("welcomePage");
 const dashboardPage = document.getElementById("dashboardPage");
-const authModal = document.getElementById("authModal");
-const authForm = document.getElementById("authForm");
 
-const showSignupBtn = document.getElementById("showSignupBtn");
-const showLoginBtn = document.getElementById("showLoginBtn");
 const continueBtn = document.getElementById("continueBtn");
-const closeModalBtn = document.getElementById("closeModalBtn");
-
-const authTitle = document.getElementById("authTitle");
-const authDescription = document.getElementById("authDescription");
-const authSubmitBtn = document.getElementById("authSubmitBtn");
-const authMessage = document.getElementById("authMessage");
-
-const nameGroup = document.getElementById("nameGroup");
-const accountName = document.getElementById("accountName");
-const accountEmail = document.getElementById("accountEmail");
-const accountPassword = document.getElementById("accountPassword");
-
-const switchAuthBtn = document.getElementById("switchAuthBtn");
-const switchText = document.getElementById("switchText");
-
 const welcomeMessage = document.getElementById("welcomeMessage");
+const loadingSpinner = document.getElementById("loadingSpinner");
 
 const darkModeBtn = document.getElementById("darkModeBtn");
 const dashboardDarkModeBtn = document.getElementById("dashboardDarkModeBtn");
@@ -33,9 +16,12 @@ const userGreeting = document.getElementById("userGreeting");
 
 const exploreBtn = document.getElementById("exploreBtn");
 
-let authMode = "signup";
+const searchInput = document.getElementById("searchInput");
+const noticeList = document.getElementById("noticeList");
+const totalNotices = document.getElementById("totalNotices");
 
-// DEMO NOTICES
+// SAMPLE SCHOOL NOTICES
+
 const notices = [
     {
         title: "📢 School Enrollment",
@@ -54,241 +40,149 @@ const notices = [
     }
 ];
 
-// SHOW WELCOME PAGE OR DASHBOARD
-function showCurrentPage() {
-    const user = sessionStorage.getItem("lnhsLoggedInUser");
+// INITIALIZE WEBSITE
 
-    if (user) {
-        welcomePage.hidden = true;
-        dashboardPage.hidden = false;
-        userGreeting.textContent = "Welcome, " + user;
-        renderNotices(notices);
-    } else {
-        welcomePage.hidden = false;
-        dashboardPage.hidden = true;
-    }
-}
+welcomePage.hidden = false;
+dashboardPage.hidden = true;
 
-// OPEN SIGN UP
-function openSignup() {
-    authMode = "signup";
+// LOADING ANIMATION
 
-    authTitle.textContent = "Create an Account";
-    authDescription.textContent = "Register to access the school portal.";
-    authSubmitBtn.textContent = "Create Account";
-
-    nameGroup.hidden = false;
-    accountName.required = true;
-
-    switchText.textContent = "Already have an account?";
-    switchAuthBtn.textContent = "Log In";
-
-    authMessage.textContent = "";
-    authForm.reset();
-
-    authModal.hidden = false;
-}
-
-// OPEN LOGIN
-function openLogin() {
-    authMode = "login";
-
-    authTitle.textContent = "Welcome Back!";
-    authDescription.textContent = "Log in to access Campus Notices.";
-    authSubmitBtn.textContent = "Log In";
-
-    nameGroup.hidden = true;
-    accountName.required = false;
-
-    switchText.textContent = "Don't have an account?";
-    switchAuthBtn.textContent = "Sign Up";
-
-    authMessage.textContent = "";
-    authForm.reset();
-
-    authModal.hidden = false;
-}
-
-// CLOSE MODAL
-function closeModal() {
-    authModal.hidden = true;
-    authMessage.textContent = "";
-    authForm.reset();
-}
-
-// BUTTON EVENTS
-showSignupBtn.addEventListener("click", openSignup);
-showLoginBtn.addEventListener("click", openLogin);
-closeModalBtn.addEventListener("click", closeModal);
-
-authModal.addEventListener("click", function(event) {
-    if (event.target === authModal) {
-        closeModal();
-    }
-});
-
-// SWITCH BETWEEN SIGN UP AND LOGIN
-switchAuthBtn.addEventListener("click", function() {
-    if (authMode === "signup") {
-        openLogin();
-    } else {
-        openSignup();
-    }
-});
-
-// SIGN UP AND LOGIN
-authForm.addEventListener("submit", function(event) {
-    event.preventDefault();
-
-    const email = accountEmail.value.trim().toLowerCase();
-    const password = accountPassword.value;
-    const name = accountName.value.trim();
-
-    if (authMode === "signup") {
-
-        if (!name) {
-            authMessage.textContent = "Please enter your full name.";
-            return;
-        }
-
-        if (password.length < 6) {
-            authMessage.textContent = "Password must have at least 6 characters.";
-            return;
-        }
-
-        let accounts = JSON.parse(
-            localStorage.getItem("lnhsDemoAccounts") || "[]"
-        );
-
-        const existingAccount = accounts.find(
-            account => account.email === email
-        );
-
-        if (existingAccount) {
-            authMessage.textContent = "This email is already registered.";
-            return;
-        }
-
-        accounts.push({
-            name: name,
-            email: email,
-            password: password
-        });
-
-        localStorage.setItem(
-            "lnhsDemoAccounts",
-            JSON.stringify(accounts)
-        );
-
-        sessionStorage.setItem("lnhsLoggedInUser", name);
-
-        closeModal();
-        showCurrentPage();
-
-    } else {
-
-        const accounts = JSON.parse(
-            localStorage.getItem("lnhsDemoAccounts") || "[]"
-        );
-
-        const account = accounts.find(
-            item =>
-                item.email === email &&
-                item.password === password
-        );
-
-        if (!account) {
-            authMessage.textContent = "Incorrect email or password.";
-            return;
-        }
-
-        sessionStorage.setItem(
-            "lnhsLoggedInUser",
-            account.name
-        );
-
-        closeModal();
-        showCurrentPage();
-    }
-});
+loadingSpinner.style.display = "block";
 
 // CONTINUE TO CAMPUS NOTICES
+
 continueBtn.addEventListener("click", function() {
 
-    const user = sessionStorage.getItem("lnhsLoggedInUser");
-
-    if (user) {
-        showCurrentPage();
-    } else {
-        welcomeMessage.textContent =
-            "Please Sign Up or Log In before continuing.";
+    if (continueBtn.disabled) {
+        return;
     }
-});
 
-// LOGOUT
-logoutBtn.addEventListener("click", function() {
+    continueBtn.disabled = true;
 
-    sessionStorage.removeItem("lnhsLoggedInUser");
+    continueBtn.textContent = "Loading...";
 
-    showCurrentPage();
+    welcomeMessage.textContent =
+        "Please wait, opening your school portal...";
 
-    welcomeMessage.textContent = "You have successfully logged out.";
+    loadingSpinner.style.display = "block";
+
+    setTimeout(function() {
+
+        welcomePage.hidden = true;
+
+        dashboardPage.hidden = false;
+
+        userGreeting.textContent = "Welcome to LNHS!";
+
+        continueBtn.disabled = false;
+
+        continueBtn.textContent = "Continue to Campus Notices";
+
+        welcomeMessage.textContent = "Your school portal is ready!";
+
+        showSection("overview");
+
+        renderNotices(notices);
+
+    }, 1800);
+
 });
 
 // DARK MODE
+
 function toggleDarkMode() {
 
     document.body.classList.toggle("dark-mode");
 
-    const isDark = document.body.classList.contains("dark-mode");
+    const isDark =
+        document.body.classList.contains("dark-mode");
 
     localStorage.setItem("lnhsDarkMode", isDark);
 
     updateDarkModeButtons();
+
 }
 
-// UPDATE DARK MODE BUTTON TEXT
+// UPDATE DARK MODE BUTTONS
+
 function updateDarkModeButtons() {
 
-    const isDark = document.body.classList.contains("dark-mode");
+    const isDark =
+        document.body.classList.contains("dark-mode");
 
     const buttonText = isDark
         ? "☀️ Light Mode"
         : "🌙 Dark Mode";
 
     darkModeBtn.textContent = buttonText;
+
     dashboardDarkModeBtn.textContent = buttonText;
+
 }
 
-// RESTORE DARK MODE
+// RESTORE SAVED THEME
+
 if (localStorage.getItem("lnhsDarkMode") === "true") {
+
     document.body.classList.add("dark-mode");
+
 }
 
 updateDarkModeButtons();
+
+// DARK MODE BUTTON EVENTS
 
 darkModeBtn.addEventListener("click", toggleDarkMode);
 
 dashboardDarkModeBtn.addEventListener("click", toggleDarkMode);
 
+// LOGOUT
+
+logoutBtn.addEventListener("click", function() {
+
+    dashboardPage.hidden = true;
+
+    welcomePage.hidden = false;
+
+    welcomeMessage.textContent =
+        "Your school portal is ready!";
+
+    continueBtn.disabled = false;
+
+    continueBtn.textContent =
+        "Continue to Campus Notices";
+
+    loadingSpinner.style.display = "block";
+
+});
+
 // DASHBOARD NAVIGATION
+
 const menuLinks = document.querySelectorAll(".menu-link");
+
 const sections = document.querySelectorAll("[data-section]");
 
 function showSection(sectionName) {
 
     sections.forEach(section => {
+
         section.hidden =
             section.dataset.section !== sectionName;
+
     });
 
     menuLinks.forEach(link => {
+
         link.classList.toggle(
             "active",
             link.dataset.view === sectionName
         );
+
     });
+
 }
+
+// MENU CLICK EVENTS
 
 menuLinks.forEach(link => {
 
@@ -305,6 +199,7 @@ menuLinks.forEach(link => {
 });
 
 // EXPLORE NOTICES BUTTON
+
 exploreBtn.addEventListener("click", function() {
 
     showSection("notices");
@@ -312,22 +207,24 @@ exploreBtn.addEventListener("click", function() {
 });
 
 // DISPLAY NOTICES
+
 function renderNotices(noticeData) {
-
-    const noticeList = document.getElementById("noticeList");
-
-    const totalNotices = document.getElementById("totalNotices");
 
     noticeList.innerHTML = "";
 
-    totalNotices.textContent = noticeData.length;
+    totalNotices.textContent = notices.length;
 
     if (noticeData.length === 0) {
 
-        noticeList.innerHTML =
-            "<p>No announcements found.</p>";
+        const emptyMessage = document.createElement("p");
+
+        emptyMessage.textContent =
+            "No announcements found.";
+
+        noticeList.appendChild(emptyMessage);
 
         return;
+
     }
 
     noticeData.forEach(notice => {
@@ -337,25 +234,30 @@ function renderNotices(noticeData) {
         card.className = "notice-card";
 
         const title = document.createElement("h3");
+
         title.textContent = notice.title;
 
         const description = document.createElement("p");
+
         description.textContent = notice.description;
 
         const date = document.createElement("small");
+
         date.textContent = notice.date;
 
         card.appendChild(title);
+
         card.appendChild(description);
+
         card.appendChild(date);
 
         noticeList.appendChild(card);
 
     });
+
 }
 
 // SEARCH NOTICES
-const searchInput = document.getElementById("searchInput");
 
 searchInput.addEventListener("input", function() {
 
@@ -364,9 +266,13 @@ searchInput.addEventListener("input", function() {
     const filteredNotices = notices.filter(notice => {
 
         return (
+
             notice.title.toLowerCase().includes(searchValue) ||
+
             notice.description.toLowerCase().includes(searchValue) ||
+
             notice.date.toLowerCase().includes(searchValue)
+
         );
 
     });
@@ -374,6 +280,3 @@ searchInput.addEventListener("input", function() {
     renderNotices(filteredNotices);
 
 });
-
-// INITIALIZE WEBSITE
-showCurrentPage();
