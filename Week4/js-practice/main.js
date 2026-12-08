@@ -38,7 +38,7 @@ function displayNotices(items) {
         card.className = "notice-card";
 
         const title = document.createElement("h3");
-        title.textContent = notice.title;
+title.innerHTML = notice.title;
 
         const category = document.createElement("p");
         category.textContent = "Category: " + notice.category;
