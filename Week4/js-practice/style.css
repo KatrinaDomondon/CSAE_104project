@@ -1,4 +1,6 @@
 
+/* GENERAL SETTINGS */
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -7,24 +9,29 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #fff1f6;
+    background: #fff3f8;
     color: #573b4a;
     line-height: 1.6;
+}
+
+[hidden] {
+    display: none !important;
 }
 
 /* DARK MODE BUTTON */
 
 .dark-mode-btn {
     position: fixed;
-    top: 15px;
-    right: 15px;
+    top: 12px;
+    left: 12px;
     z-index: 20;
     background: white;
     color: #c65387;
     border: 1px solid #e9b4cd;
-    padding: 9px 14px;
+    padding: 8px 12px;
     border-radius: 20px;
     cursor: pointer;
+    font-size: 12px;
     font-weight: bold;
 }
 
@@ -32,199 +39,95 @@ body {
 
 .welcome-page {
     min-height: 100vh;
+    width: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 70px 20px 30px;
-    background: linear-gradient(135deg, #fff7fa, #ffeaf2);
+    padding: 65px 15px 25px;
+    background: linear-gradient(135deg, #fff5f8, #ffedf4);
 }
 
 .welcome-card {
     width: 100%;
-    max-width: 380px;
+    max-width: 300px;
     background: white;
-    padding: 30px 25px;
-    border-radius: 15px;
+    padding: 24px 20px;
+    border-radius: 12px;
     text-align: center;
-    box-shadow: 0 5px 25px rgba(145, 70, 105, 0.15);
+    box-shadow: 0 5px 20px rgba(180, 100, 140, 0.15);
 }
 
 .welcome-card img {
-    width: 75px;
-    height: 75px;
+    width: 60px;
+    height: 60px;
     object-fit: contain;
-    margin-bottom: 12px;
+    margin-bottom: 8px;
 }
 
 .welcome-card h2 {
     color: #c65387;
-    font-size: 21px;
+    font-size: 17px;
     line-height: 1.3;
+    margin-bottom: 5px;
 }
 
 .welcome-card h3 {
     color: #bd648b;
-    font-size: 15px;
-    margin-top: 5px;
+    font-size: 14px;
+    margin-bottom: 5px;
 }
 
 .welcome-card > p {
-    font-size: 13px;
     color: #806273;
-    margin-top: 8px;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.loading-spinner {
+    width: 25px;
+    height: 25px;
+    border: 3px solid #f5d4e3;
+    border-top: 3px solid #d94f91;
+    border-radius: 50%;
+    margin: 17px auto;
+    animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
 }
 
 .welcome-card .ready-text {
-    margin-top: 15px;
-    font-size: 12px;
-}
-
-.auth-buttons {
-    display: flex;
-    gap: 10px;
-    margin-top: 22px;
-}
-
-.auth-buttons button {
-    flex: 1;
-}
-
-.primary-btn,
-.secondary-btn,
-.continue-btn {
-    padding: 11px 15px;
-    border-radius: 7px;
-    border: none;
-    cursor: pointer;
-    font-weight: bold;
-    transition: 0.2s;
-}
-
-.primary-btn {
-    background: #d94f91;
-    color: white;
-}
-
-.primary-btn:hover {
-    background: #bd3678;
-}
-
-.secondary-btn {
-    background: #ffe4ef;
-    color: #bd3678;
-}
-
-.secondary-btn:hover {
-    background: #f8c8dd;
+    font-size: 11px;
+    margin: 8px 0 17px;
 }
 
 .continue-btn {
     width: 100%;
-    margin-top: 12px;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
     background: #d94f91;
     color: white;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
 }
 
 .continue-btn:hover {
     background: #bd3678;
 }
 
-.message {
-    min-height: 20px;
-    font-size: 12px;
-    margin-top: 10px;
-    color: #bd3678;
-}
-
-/* SIGN UP AND LOGIN MODAL */
-
-.modal {
-    position: fixed;
-    inset: 0;
-    z-index: 30;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-    background: rgba(0, 0, 0, 0.5);
-}
-
-.modal[hidden] {
-    display: none !important;
-}
-
-.modal-card {
-    position: relative;
-    width: 100%;
-    max-width: 380px;
-    padding: 30px;
-    background: white;
-    border-radius: 13px;
-    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
-}
-
-.modal-card h2 {
-    color: #c65387;
-    margin-bottom: 5px;
-}
-
-.modal-card > p {
-    font-size: 13px;
-    color: #806273;
-}
-
-.close-btn {
-    position: absolute;
-    top: 10px;
-    right: 15px;
-    border: none;
-    background: transparent;
-    color: #c65387;
-    font-size: 26px;
-    cursor: pointer;
-}
-
-.modal-card form {
-    margin-top: 18px;
-}
-
-.modal-card label {
-    display: block;
-    margin-top: 12px;
-    font-size: 13px;
-    font-weight: bold;
-}
-
-.modal-card input {
-    width: 100%;
-    padding: 11px;
-    border: 1px solid #e6a8c5;
-    border-radius: 7px;
-    margin-top: 5px;
-    outline: none;
-}
-
-.modal-card input:focus {
-    border-color: #d94f91;
-}
-
-.modal-card form button {
-    width: 100%;
-    margin-top: 20px;
-}
-
-.switch-auth {
-    text-align: center;
-    margin-top: 15px;
-    font-size: 12px;
-}
-
-.switch-auth button {
-    border: none;
-    background: transparent;
-    color: #c65387;
-    font-weight: bold;
-    cursor: pointer;
+.continue-btn:disabled {
+    opacity: 0.7;
+    cursor: wait;
 }
 
 /* DASHBOARD HEADER */
@@ -291,7 +194,7 @@ body {
     font-weight: bold;
 }
 
-/* DASHBOARD */
+/* DASHBOARD LAYOUT */
 
 .dashboard {
     display: flex;
@@ -301,6 +204,8 @@ body {
     max-width: 1300px;
     margin: auto;
 }
+
+/* SIDEBAR */
 
 .sidebar {
     width: 220px;
@@ -354,6 +259,8 @@ body {
     font-size: 11px;
 }
 
+/* MAIN CONTENT */
+
 .main-content {
     flex: 1;
     min-width: 0;
@@ -367,11 +274,7 @@ section {
     box-shadow: 0 3px 12px #ead3df;
 }
 
-[hidden] {
-    display: none !important;
-}
-
-h1,
+section h1,
 section h2 {
     color: #c65387;
     margin-bottom: 12px;
@@ -445,10 +348,7 @@ section h2 {
     color: #c65387;
 }
 
-input {
-    font-family: Arial, sans-serif;
-    font-size: 15px;
-}
+/* SEARCH */
 
 #searchInput {
     width: 100%;
@@ -456,6 +356,7 @@ input {
     margin: 15px 0;
     border: 1px solid #e6a8c5;
     border-radius: 8px;
+    font-size: 15px;
     outline: none;
 }
 
@@ -494,26 +395,32 @@ body.dark-mode {
     color: #eeeeee;
 }
 
+/* WELCOME SCREEN DARK MODE */
+
 body.dark-mode .welcome-page {
-    background: linear-gradient(135deg, #17131b, #302333);
+    background: linear-gradient(135deg, #211923, #352333);
 }
 
-body.dark-mode .welcome-card,
-body.dark-mode .modal-card {
+body.dark-mode .welcome-card {
     background: #292330;
     color: white;
 }
 
 body.dark-mode .welcome-card h2,
-body.dark-mode .welcome-card h3,
-body.dark-mode .modal-card h2 {
+body.dark-mode .welcome-card h3 {
     color: #f39ac3;
 }
 
-body.dark-mode .welcome-card > p,
-body.dark-mode .modal-card > p {
+body.dark-mode .welcome-card > p {
     color: #e4cbd8;
 }
+
+body.dark-mode .loading-spinner {
+    border-color: #594050;
+    border-top-color: #f39ac3;
+}
+
+/* DASHBOARD DARK MODE */
 
 body.dark-mode .header,
 body.dark-mode footer {
@@ -557,13 +464,13 @@ body.dark-mode .content-card {
     color: white;
 }
 
-body.dark-mode input {
+body.dark-mode #searchInput {
     background: #352c3b;
     color: white;
     border-color: #bd6590;
 }
 
-body.dark-mode input::placeholder {
+body.dark-mode #searchInput::placeholder {
     color: #cccccc;
 }
 
@@ -581,27 +488,18 @@ body.dark-mode .welcome-banner {
     background: linear-gradient(120deg, #703653, #a34e78);
 }
 
-body.dark-mode .modal-card label {
-    color: #f4d9e7;
-}
-
-body.dark-mode .switch-auth button {
-    color: #f39ac3;
-}
-
-body.dark-mode .close-btn {
-    color: #f39ac3;
-}
-
 /* RESPONSIVE DESIGN */
 
 @media (max-width: 900px) {
+
     .overview-cards {
         grid-template-columns: repeat(2, 1fr);
     }
+
 }
 
 @media (max-width: 650px) {
+
     .header {
         padding: 12px;
         flex-wrap: wrap;
@@ -674,9 +572,11 @@ body.dark-mode .close-btn {
     footer {
         font-size: 11px;
     }
+
 }
 
 @media (max-width: 360px) {
+
     .school-title h2 {
         font-size: 12px;
     }
@@ -691,6 +591,9 @@ body.dark-mode .close-btn {
     }
 
     .welcome-card {
+        max-width: 280px;
         padding: 22px 16px;
     }
-}
+
+        }
+    
