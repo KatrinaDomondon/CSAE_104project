@@ -306,3 +306,7 @@ body.dark-mode .welcome {
         grid-template-columns: 1fr;
     }
 }
+.notice-card h3 {
+    font-family: Arial, "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+    font-size: 18px;
+}
