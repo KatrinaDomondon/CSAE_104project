@@ -7,19 +7,18 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #fff5fa;
-    color: #493342;
+    background: #fff3f8;
+    color: #573b4a;
     line-height: 1.6;
 }
 
-header {
-    background: #e88ab5;
+.header {
+    background: #d94f91;
     color: white;
-    padding: 18px 25px;
+    padding: 15px 25px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
     gap: 15px;
 }
 
@@ -30,69 +29,137 @@ header {
 }
 
 .school-header img {
-    width: 60px;
-    height: 60px;
+    width: 55px;
+    height: 55px;
     object-fit: contain;
-    border-radius: 50%;
     background: white;
+    border-radius: 50%;
 }
 
 .school-header h2 {
-    font-size: 20px;
+    font-size: 18px;
 }
 
 .school-header p {
-    font-size: 13px;
+    font-size: 12px;
 }
 
 button {
     background: white;
-    color: #d45d91;
+    color: #c43f7c;
     border: none;
-    padding: 10px 18px;
+    padding: 10px 16px;
     border-radius: 8px;
     cursor: pointer;
-}
-
-nav {
-    background: #f9d5e6;
-    padding: 20px;
-}
-
-nav h3 {
-    margin-bottom: 10px;
-    color: #a83e70;
-}
-
-nav a {
-    display: inline-block;
-    color: #783451;
-    text-decoration: none;
-    margin: 5px 15px 5px 0;
     font-weight: bold;
 }
 
-main {
-    max-width: 1000px;
+.dashboard {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 20px;
+    max-width: 1300px;
     margin: auto;
-    padding: 25px;
+}
+
+.sidebar {
+    width: 220px;
+    min-width: 220px;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    min-height: 400px;
+    box-shadow: 0 3px 12px #ead3df;
+    position: sticky;
+    top: 15px;
+}
+
+.sidebar h3 {
+    color: #c65387;
+    margin-bottom: 15px;
+}
+
+.menu-link {
+    display: block;
+    text-decoration: none;
+    color: #70465a;
+    background: #fff1f7;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.menu-link:hover,
+.menu-link.active {
+    background: #d94f91;
+    color: white;
+}
+
+.sidebar-footer {
+    text-align: center;
+    margin-top: 100px;
+    color: #bd648b;
+    font-size: 11px;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
 }
 
 section {
     background: white;
-    padding: 22px;
-    margin-bottom: 20px;
+    padding: 25px;
     border-radius: 12px;
-    box-shadow: 0 3px 10px #ead3df;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 12px #ead3df;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.welcome {
+    background: linear-gradient(120deg, #df6ca5, #f1a2c6);
+    color: white;
+    padding: 35px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.welcome h1 {
+    color: white;
+    margin: 10px 0;
+}
+
+.welcome button {
+    margin-top: 15px;
 }
 
 h1, h2 {
     color: #c65387;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
 }
 
-.welcome {
-    background: #fce0ed;
+.overview-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.card {
+    background: white;
+    text-align: center;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px #ead3df;
+}
+
+.card h2 {
+    color: #d94f91;
 }
 
 input {
@@ -106,14 +173,22 @@ input {
 
 #noticeList {
     display: grid;
-    gap: 12px;
+    gap: 15px;
 }
 
-.notice-card {
+.notice-card,
+.content-card {
     background: #fff1f7;
-    padding: 15px;
+    padding: 18px;
     border-left: 5px solid #e88ab5;
     border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.notice-card h3,
+.content-card h3 {
+    color: #c65387;
+    margin-bottom: 8px;
 }
 
 ul {
@@ -121,27 +196,65 @@ ul {
 }
 
 footer {
-    background: #e88ab5;
+    background: #d94f91;
     color: white;
     text-align: center;
     padding: 18px;
 }
 
-@media (max-width: 600px) {
-    header {
-        padding: 15px;
+@media (max-width: 650px) {
+
+    .header {
+        padding: 12px;
     }
 
     .school-header h2 {
-        font-size: 16px;
+        font-size: 14px;
     }
 
-    main {
+    .school-header img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .dashboard {
+        padding: 12px;
+        gap: 12px;
+    }
+
+    .sidebar {
+        width: 115px;
+        min-width: 115px;
+        padding: 10px;
+    }
+
+    .menu-link {
+        font-size: 11px;
+        padding: 10px 6px;
+    }
+
+    .sidebar-footer {
+        margin-top: 50px;
+        font-size: 9px;
+    }
+
+    section {
         padding: 15px;
     }
 
-    nav a {
-        display: block;
-        margin: 8px 0;
+    .welcome {
+        padding: 18px;
+    }
+
+    .welcome h1 {
+        font-size: 20px;
+    }
+
+    .overview-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .main-content {
+        min-width: 0;
     }
 }
