@@ -71,6 +71,11 @@ function displayActivities() {
 
     activityList.innerHTML = "";
 
+    if (activities.length === 0) {
+        activityList.textContent = "No activities found.";
+        return;
+    }
+
     activities.forEach(activity => {
         activityList.appendChild(createNoticeCard(activity));
     });
@@ -85,6 +90,11 @@ function displayReminders() {
 
     reminderList.innerHTML = "";
 
+    if (reminders.length === 0) {
+        reminderList.textContent = "No reminders found.";
+        return;
+    }
+
     reminders.forEach(reminder => {
         reminderList.appendChild(createNoticeCard(reminder));
     });
@@ -94,12 +104,7 @@ displayNotices(notices);
 displayActivities();
 displayReminders();
 
-const activities = notices.filter(notice => notice.category === "Activities");
-const reminders = notices.filter(notice => notice.category === "Reminders");
-
 document.getElementById("totalNotices").textContent = notices.length;
-document.getElementById("totalActivities").textContent = activities.length;
-document.getElementById("totalReminders").textContent = reminders.length;
 
 const searchInput = document.getElementById("searchInput");
 
@@ -164,8 +169,8 @@ welcomeMessage();
 const noticeTitles = notices.map(notice => notice.title);
 console.log("Notice Titles:", noticeTitles);
 
+const activities = notices.filter(notice => notice.category === "Activities");
 console.log("School Activities:", activities);
-console.log("School Reminders:", reminders);
 
 const total = notices.reduce((count, notice) => count + 1, 0);
 console.log("Total Notices:", total);
@@ -177,4 +182,3 @@ if (notices.length > 0) {
 
 const copiedNotices = [...notices];
 console.log("Copied Notices:", copiedNotices);
-                             
