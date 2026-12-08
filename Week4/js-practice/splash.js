@@ -1,7 +1,7 @@
 
 const darkModeBtn = document.getElementById("darkModeBtn");
 
-function applyDarkMode() {
+function updateSplashTheme() {
     const savedMode = localStorage.getItem("lnhs-dark-mode");
 
     if (savedMode === "enabled") {
@@ -13,32 +13,16 @@ function applyDarkMode() {
     }
 }
 
-applyDarkMode();
+updateSplashTheme();
 
-darkModeBtn.addEventListener("click", function () {
-    document.body.classList.toggle("dark-mode");
+darkModeBtn.addEventListener("click", function() {
+    const darkModeEnabled = document.body.classList.toggle("dark-mode");
 
-    if (document.body.classList.contains("dark-mode")) {
+    if (darkModeEnabled) {
         localStorage.setItem("lnhs-dark-mode", "enabled");
         darkModeBtn.textContent = "☀️ Light Mode";
     } else {
         localStorage.setItem("lnhs-dark-mode", "disabled");
         darkModeBtn.textContent = "🌙 Dark Mode";
     }
-});
-
-const signupBtn = document.querySelector(".signup-btn");
-const loginBtn = document.querySelector(".login-btn");
-const continueBtn = document.querySelector(".continue-btn");
-
-signupBtn.addEventListener("click", function () {
-    window.location.href = "./register.html";
-});
-
-loginBtn.addEventListener("click", function () {
-    window.location.href = "./login.html";
-});
-
-continueBtn.addEventListener("click", function () {
-    window.location.href = "./index.html";
 });
