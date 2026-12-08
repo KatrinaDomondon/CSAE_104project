@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | LNHS Campus Notices Board</title>
+
+    <link rel="stylesheet" href="auth.css">
+</head>
+
+<body>
+
+    <div class="auth-container">
+
+        <img src="LNHS.jpg" alt="LNHS Logo">
+
+        <h1>Welcome Back!</h1>
+        <p>Leones National High School</p>
+        <p>Campus Notices Board</p>
+
+        <form id="loginForm">
+
+            <label for="email">Email Address</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <button type="submit">Login</button>
+
+            <p id="message"></p>
+
+        </form>
+
+        <p>Don't have an account?</p>
+        <a href="register.html">Register here</a>
+
+    </div>
+
+    <script src="login.js"></script>
+
+</body>
+</html>
