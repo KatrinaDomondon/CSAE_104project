@@ -1,160 +1,122 @@
 
-import { notices } from "./notices.js";
-
-// SELECT PAGE ELEMENTS
 const menuLinks = document.querySelectorAll(".menu-link");
 const sections = document.querySelectorAll("[data-section]");
+const campusDarkModeBtn = document.getElementById("campusDarkModeBtn");
+const logoutBtn = document.getElementById("logoutBtn");
+const exploreBtn = document.getElementById("exploreBtn");
+const searchInput = document.getElementById("searchInput");
+const noticeList = document.getElementById("noticeList");
+const totalNotices = document.getElementById("totalNotices");
 
-// SHOW ONLY THE SELECTED SECTION
-function showSection(viewName) {
+const notices = [
+    {
+        title: "School Enrollment",
+        description: "Students are reminded to complete their enrollment requirements."
+    },
+    {
+        title: "Campus Clean-Up Drive",
+        description: "Let us maintain a clean and safe school environment."
+    },
+    {
+        title: "School Activities",
+        description: "Students are encouraged to participate in school activities."
+    }
+];
 
-    sections.forEach(section => {
-        section.hidden = section.dataset.section !== viewName;
+function showSection(sectionName) {
+    sections.forEach(function(section) {
+        section.hidden = section.dataset.section !== sectionName;
     });
 
-    menuLinks.forEach(link => {
+    menuLinks.forEach(function(link) {
         link.classList.toggle(
             "active",
-            link.dataset.view === viewName
+            link.dataset.view === sectionName
         );
     });
 }
 
-// MENU CLICK EVENTS
-menuLinks.forEach(link => {
-
+menuLinks.forEach(function(link) {
     link.addEventListener("click", function(event) {
-
         event.preventDefault();
-
-        const selectedView = this.dataset.view;
-
-        showSection(selectedView);
-
+        showSection(link.dataset.view);
     });
-
 });
 
-// SHOW OVERVIEW BY DEFAULT
-showSection("overview");
-
-// DISPLAY NOTICES
-function displayNotices(items) {
-
-    const noticeList = document.getElementById("noticeList");
-
+function displayNotices(searchText = "") {
     noticeList.innerHTML = "";
 
-    if (items.length === 0) {
-        noticeList.textContent = "No notices found.";
+    const filteredNotices = notices.filter(function(notice) {
+        return (
+            notice.title.toLowerCase().includes(searchText.toLowerCase()) ||
+            notice.description.toLowerCase().includes(searchText.toLowerCase())
+        );
+    });
+
+    if (filteredNotices.length === 0) {
+        noticeList.textContent = "No announcements found.";
         return;
     }
 
-    items.forEach(notice => {
-
+    filteredNotices.forEach(function(notice) {
         const card = document.createElement("div");
-
         card.className = "notice-card";
 
         const title = document.createElement("h3");
         title.textContent = notice.title;
 
-        const category = document.createElement("p");
-        category.textContent = "Category: " + notice.category;
-
-        const date = document.createElement("p");
-        date.textContent = "Date: " + notice.date;
-
         const description = document.createElement("p");
         description.textContent = notice.description;
 
-        card.append(title, category, date, description);
+        card.appendChild(title);
+        card.appendChild(description);
 
         noticeList.appendChild(card);
-
     });
-
 }
 
-// DISPLAY ALL NOTICES
-displayNotices(notices);
+displayNotices();
 
-// TOTAL NOTICE COUNT
-document.getElementById("totalNotices").textContent = notices.length;
+totalNotices.textContent = notices.length;
 
-// SEARCH NOTICES
-const searchInput = document.getElementById("searchInput");
-
-searchInput.addEventListener("input", function() {
-
-    const searchText = this.value.toLowerCase();
-
-    const filteredNotices = notices.filter(notice => {
-
-        return (
-            notice.title.toLowerCase().includes(searchText) ||
-            notice.category.toLowerCase().includes(searchText) ||
-            notice.description.toLowerCase().includes(searchText)
-        );
-
+if (searchInput) {
+    searchInput.addEventListener("input", function() {
+        displayNotices(searchInput.value);
     });
+}
 
-    displayNotices(filteredNotices);
+if (exploreBtn) {
+    exploreBtn.addEventListener("click", function() {
+        showSection("notices");
+    });
+}
 
+function updateCampusTheme() {
+    const savedMode = localStorage.getItem("lnhs-dark-mode");
+
+    if (savedMode === "enabled") {
+        document.body.classList.add("dark-mode");
+        campusDarkModeBtn.textContent = "☀️ Light Mode";
+    } else {
+        document.body.classList.remove("dark-mode");
+        campusDarkModeBtn.textContent = "🌙 Dark Mode";
+    }
+}
+
+updateCampusTheme();
+
+campusDarkModeBtn.addEventListener("click", function() {
+    const darkModeEnabled = document.body.classList.toggle("dark-mode");
+
+    if (darkModeEnabled) {
+        localStorage.setItem("lnhs-dark-mode", "enabled");
+        campusDarkModeBtn.textContent = "☀️ Light Mode";
+    } else {
+        localStorage.setItem("lnhs-dark-mode", "disabled");
+        campusDarkModeBtn.textContent = "🌙 Dark Mode";
+    }
 });
 
-// EXPLORE NOTICES BUTTON
-document.getElementById("exploreBtn").addEventListener("click", function() {
-
-    showSection("notices");
-
+logoutBtn.addEventListener("click", function() {
+    window.location.href = "./splash.html";
 });
-
-// ARROW FUNCTION
-const welcomeMessage = () => {
-    console.log("Welcome to LNHS Campus Notices Board!");
-};
-
-welcomeMessage();
-
-// MAP EXAMPLE
-const noticeTitles = notices.map(notice => notice.title);
-
-console.log("Notice Titles:", noticeTitles);
-
-// FILTER EXAMPLE
-const activities = notices.filter(
-    notice => notice.category === "Activities"
-);
-
-console.log("School Activities:", activities);
-
-// REDUCE EXAMPLE
-const total = notices.reduce(
-    (count, notice) => count + 1,
-    0
-);
-
-console.log("Total Notices:", total);
-
-// DESTRUCTURING EXAMPLE
-const { title, category } = notices[0];
-
-console.log("First Notice:", title, category);
-
-// SPREAD EXAMPLE
-const copiedNotices = [...notices];
-
-console.log("Copied Notices:", copiedNotices);
-
-// LOGOUT BUTTON
-document.getElementById("logoutBtn").addEventListener("click", function() {
-
-    sessionStorage.clear();
-
-    alert("You have logged out.");
-
-    window.location.href = "login.html";
-
-});
-                  
