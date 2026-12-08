@@ -4,79 +4,75 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LNHS | Study Hub</title>
+
+    <title>Leones National High School | Campus Notices Board</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <header class="header">
-        <div class="school-info">
+    <header>
+        <div class="school-header">
             <img src="LNHS.jpg" alt="LNHS Logo">
+
             <div>
-                <h2>LNHS Study Hub</h2>
-                <p>Leones National High School</p>
+                <h2>Leones National High School</h2>
+                <p>School Information Portal</p>
             </div>
         </div>
 
         <button id="logoutBtn">Logout</button>
     </header>
 
-    <main class="container">
+    <nav>
+        <h3>MENU</h3>
+        <a href="index.html">Overview</a>
+        <a href="#notices">Notices</a>
+        <a href="#activities">Activities</a>
+        <a href="#reminders">Reminders</a>
+    </nav>
+
+    <main>
 
         <section class="welcome">
-            <h1>Welcome to Study Hub!</h1>
-            <p>Your school information and learning resource center.</p>
+            <h1>Campus Notices Board</h1>
+            <p>Welcome! Stay updated with the latest school announcements.</p>
         </section>
 
-        <section class="dashboard">
-            <h2>Dashboard</h2>
-
-            <div class="cards">
-                <div class="card">
-                    <h3>📢 Announcements</h3>
-                    <p>Stay updated with school announcements.</p>
-                </div>
-
-                <div class="card">
-                    <h3>📚 Learning Modules</h3>
-                    <p>Access your learning materials.</p>
-                </div>
-
-                <div class="card">
-                    <h3>📅 School Activities</h3>
-                    <p>Check upcoming school activities.</p>
-                </div>
-            </div>
-        </section>
-
-        <section class="notices">
+        <section id="notices">
             <h2>Latest Notices</h2>
 
             <input
                 type="text"
                 id="searchInput"
-                placeholder="Search notices..."
+                placeholder="Search announcements..."
             >
 
             <div id="noticeList">
-                <!-- Notices will appear here using JavaScript -->
+                <p>Loading announcements...</p>
             </div>
         </section>
 
-        <section class="deadlines">
+        <section id="activities">
+            <h2>School Activities</h2>
+            <p>Check this section for upcoming school activities.</p>
+        </section>
+
+        <section id="reminders">
             <h2>Important Reminders</h2>
             <ul>
-                <li>Check your learning modules regularly.</li>
-                <li>Stay updated with school announcements.</li>
-                <li>Submit your activities on time.</li>
+                <li>Check school announcements regularly.</li>
+                <li>Submit your school activities on time.</li>
+                <li>Stay informed about upcoming events.</li>
             </ul>
         </section>
 
     </main>
 
     <footer>
-        <p>© 2026 Leones National High School | Study Hub</p>
+        <p>© 2026 Leones National High School</p>
+        <p>Campus Notices Board</p>
     </footer>
 
     <script type="module" src="main.js"></script>
