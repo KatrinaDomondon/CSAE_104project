@@ -317,3 +317,33 @@ footer {
     }
 }
 
+
+/* FIX SCHOOL NAME IN HEADER */
+
+.header .school-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header .school-header h2 {
+    color: white !important;
+    font-size: 18px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.header .school-header p {
+    color: white !important;
+    font-size: 12px;
+    margin: 0;
+}
+
+.header .school-header img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+
