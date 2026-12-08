@@ -1,73 +1,68 @@
 
 import { notices } from "./notices.js";
 
-const menuLinks = document.querySelectorAll(".menu-link");
-const sections = document.querySelectorAll("[data-section]");
+if (localStorage.getItem("lnhs-logged-in") !== "enabled") {
+    window.location.replace("./login.html");
+} else {
 
-function showSection(viewName) {
-    sections.forEach(section => {
-        section.hidden = section.dataset.section !== viewName;
-    });
+    const menuLinks = document.querySelectorAll(".menu-link");
+    const sections = document.querySelectorAll("[data-section]");
 
-    menuLinks.forEach(link => {
-        link.classList.toggle("active", link.dataset.view === viewName);
-    });
-}
+    function showSection(viewName) {
+        sections.forEach(section => {
+            section.hidden = section.dataset.section !== viewName;
+        });
 
-menuLinks.forEach(link => {
-    link.addEventListener("click", function(event) {
-        event.preventDefault();
-        showSection(this.dataset.view);
-    });
-});
-
-showSection("overview");
-
-function displayNotices(items) {
-    const noticeList = document.getElementById("noticeList");
-
-    if (!noticeList) return;
-
-    noticeList.innerHTML = "";
-
-    if (items.length === 0) {
-        noticeList.textContent = "No notices found.";
-        return;
+        menuLinks.forEach(link => {
+            link.classList.toggle("active", link.dataset.view === viewName);
+        });
     }
 
-    items.forEach(notice => {
-        const card = document.createElement("div");
-        card.className = "notice-card";
-
-        const title = document.createElement("h3");
-        title.textContent = notice.title;
-
-        const category = document.createElement("p");
-        category.textContent = "Category: " + notice.category;
-
-        const date = document.createElement("p");
-        date.textContent = "Date: " + notice.date;
-
-        const description = document.createElement("p");
-        description.textContent = notice.description;
-
-        card.append(title, category, date, description);
-        noticeList.appendChild(card);
+    menuLinks.forEach(link => {
+        link.addEventListener("click", function(event) {
+            event.preventDefault();
+            showSection(this.dataset.view);
+        });
     });
-}
 
-displayNotices(notices);
+    showSection("overview");
 
-const totalNotices = document.getElementById("totalNotices");
+    function displayNotices(items) {
+        const noticeList = document.getElementById("noticeList");
 
-if (totalNotices) {
-    totalNotices.textContent = notices.length;
-}
+        noticeList.innerHTML = "";
 
-const searchInput = document.getElementById("searchInput");
+        if (items.length === 0) {
+            noticeList.textContent = "No notices found.";
+            return;
+        }
 
-if (searchInput) {
-    searchInput.addEventListener("input", function() {
+        items.forEach(notice => {
+            const card = document.createElement("div");
+            card.className = "notice-card";
+
+            const title = document.createElement("h3");
+            title.textContent = notice.title;
+
+            const category = document.createElement("p");
+            category.textContent = "Category: " + notice.category;
+
+            const date = document.createElement("p");
+            date.textContent = "Date: " + notice.date;
+
+            const description = document.createElement("p");
+            description.textContent = notice.description;
+
+            card.append(title, category, date, description);
+            noticeList.appendChild(card);
+        });
+    }
+
+    displayNotices(notices);
+
+    document.getElementById("totalNotices").textContent = notices.length;
+
+    document.getElementById("searchInput").addEventListener("input", function() {
         const searchText = this.value.toLowerCase();
 
         const filteredNotices = notices.filter(notice =>
@@ -78,87 +73,66 @@ if (searchInput) {
 
         displayNotices(filteredNotices);
     });
-}
 
-const exploreBtn = document.getElementById("exploreBtn");
-
-if (exploreBtn) {
-    exploreBtn.addEventListener("click", function() {
+    document.getElementById("exploreBtn").addEventListener("click", function() {
         showSection("notices");
     });
-}
 
-const welcomeMessage = () => {
-    console.log("Welcome to LNHS Campus Notices Board!");
-};
+    const campusDarkModeBtn = document.getElementById("campusDarkModeBtn");
 
-welcomeMessage();
+    function updateCampusTheme() {
+        const savedMode = localStorage.getItem("lnhs-dark-mode");
 
-const noticeTitles = notices.map(notice => notice.title);
-console.log("Notice Titles:", noticeTitles);
+        document.body.classList.toggle("dark-mode", savedMode === "enabled");
 
-const activities = notices.filter(notice => notice.category === "Activities");
-console.log("School Activities:", activities);
-
-const total = notices.reduce((count, notice) => count + 1, 0);
-console.log("Total Notices:", total);
-
-if (notices.length > 0) {
-    const { title, category } = notices[0];
-    console.log("First Notice:", title, category);
-}
-
-const copiedNotices = [...notices];
-console.log("Copied Notices:", copiedNotices);
-
-const campusDarkModeBtn = document.getElementById("campusDarkModeBtn");
-
-function updateCampusTheme() {
-    const savedMode = localStorage.getItem("lnhs-dark-mode");
-
-    if (savedMode === "enabled") {
-        document.body.classList.add("dark-mode");
-
-        if (campusDarkModeBtn) {
-            campusDarkModeBtn.textContent = "☀️ Light Mode";
-        }
-    } else {
-        document.body.classList.remove("dark-mode");
-
-        if (campusDarkModeBtn) {
-            campusDarkModeBtn.textContent = "🌙 Dark Mode";
-        }
+        campusDarkModeBtn.textContent =
+            savedMode === "enabled" ? "☀️ Light Mode" : "🌙 Dark Mode";
     }
-}
 
-updateCampusTheme();
+    updateCampusTheme();
 
-if (campusDarkModeBtn) {
     campusDarkModeBtn.addEventListener("click", function() {
-        const darkModeEnabled = document.body.classList.toggle("dark-mode");
+        const enabled = !document.body.classList.contains("dark-mode");
 
-        if (darkModeEnabled) {
-            localStorage.setItem("lnhs-dark-mode", "enabled");
-            campusDarkModeBtn.textContent = "☀️ Light Mode";
-        } else {
-            localStorage.setItem("lnhs-dark-mode", "disabled");
-            campusDarkModeBtn.textContent = "🌙 Dark Mode";
-        }
+        document.body.classList.toggle("dark-mode", enabled);
+        localStorage.setItem("lnhs-dark-mode", enabled ? "enabled" : "disabled");
+
+        campusDarkModeBtn.textContent =
+            enabled ? "☀️ Light Mode" : "🌙 Dark Mode";
     });
-}
 
-const logoutBtn = document.getElementById("logoutBtn");
-
-if (logoutBtn) {
-    logoutBtn.addEventListener("click", function() {
+    document.getElementById("logoutBtn").addEventListener("click", function() {
         const confirmLogout = confirm("Are you sure you want to log out?");
 
         if (confirmLogout) {
-            sessionStorage.clear();
-            localStorage.removeItem("lnhs-user");
             localStorage.removeItem("lnhs-logged-in");
+            localStorage.removeItem("lnhs-current-user");
+            sessionStorage.clear();
 
-            window.location.href = "./login.html";
+            window.location.replace("./login.html");
         }
     });
+
+    const welcomeMessage = () => {
+        console.log("Welcome to LNHS Campus Notices Board!");
+    };
+
+    welcomeMessage();
+
+    const noticeTitles = notices.map(notice => notice.title);
+    console.log("Notice Titles:", noticeTitles);
+
+    const activities = notices.filter(notice => notice.category === "Activities");
+    console.log("School Activities:", activities);
+
+    const total = notices.reduce((count, notice) => count + 1, 0);
+    console.log("Total Notices:", total);
+
+    if (notices.length > 0) {
+        const { title, category } = notices[0];
+        console.log("First Notice:", title, category);
+    }
+
+    const copiedNotices = [...notices];
+    console.log("Copied Notices:", copiedNotices);
 }
