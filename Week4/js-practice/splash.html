@@ -4,35 +4,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Welcome | LNHS Campus Notices Board</title>
-
-    <link rel="stylesheet" href="auth.css">
+    <title>Welcome to LNHS</title>
+    <link rel="stylesheet" href="./auth.css">
 </head>
+<body class="splash-page">
 
-<body>
+    <button id="darkModeBtn" class="dark-mode-btn">🌙 Dark Mode</button>
 
-    <div class="splash-container">
-
-        <img src="LNHS.jpg" alt="LNHS Logo">
+    <main class="splash-card">
+        <img src="./LNHS.jpg" alt="LNHS Logo" class="splash-logo">
 
         <h1>Leones National High School</h1>
-
         <h2>Campus Notices Board</h2>
 
         <p>Your school information portal</p>
 
-        <div class="loader"></div>
+        <div class="splash-loader"></div>
 
-        <p id="loadingText">Preparing your school portal...</p>
+        <p class="ready-message">Your school portal is ready!</p>
 
-        <button id="continueBtn" hidden>
-            Continue to Campus Notices
-        </button>
+        <div class="splash-buttons">
+            <a href="./register.html" class="signup-btn">Sign Up</a>
+            <a href="./login.html" class="login-btn">Log In</a>
+            <a href="./index.html" class="continue-btn">Continue to Campus Notices</a>
+        </div>
+    </main>
 
-    </div>
-
-    <script src="splash.js"></script>
-
+    <script src="./splash.js"></script>
 </body>
 </html>
