@@ -1,11 +1,21 @@
 
-const loadingText = document.getElementById("loadingText");
-const continueBtn = document.getElementById("continueBtn");
+const darkModeBtn = document.getElementById("darkModeBtn");
 
-loadingText.textContent = "Your school portal is ready!";
+if (localStorage.getItem("lnhs-dark-mode") === "enabled") {
+    document.body.classList.add("dark-mode");
+    darkModeBtn.textContent = "☀️ Light Mode";
+}
 
-continueBtn.hidden = false;
+darkModeBtn.addEventListener("click", function () {
 
-continueBtn.addEventListener("click", () => {
-    window.location.href = "index.html";
+    document.body.classList.toggle("dark-mode");
+
+    if (document.body.classList.contains("dark-mode")) {
+        localStorage.setItem("lnhs-dark-mode", "enabled");
+        darkModeBtn.textContent = "☀️ Light Mode";
+    } else {
+        localStorage.setItem("lnhs-dark-mode", "disabled");
+        darkModeBtn.textContent = "🌙 Dark Mode";
+    }
+
 });
