@@ -1,9 +1,6 @@
 
 import { notices } from "./notices.js";
 
-console.log("Number of notices:", notices.length);
-console.log("All notices:", notices);
-
 const menuLinks = document.querySelectorAll(".menu-link");
 const sections = document.querySelectorAll("[data-section]");
 
@@ -65,14 +62,14 @@ function displayNotices(items) {
 function displayActivities() {
     const activityList = document.getElementById("activityList");
 
+    activityList.innerHTML = "";
+
     const activities = notices.filter(notice =>
         notice.category === "Activities"
     );
 
-    activityList.innerHTML = "";
-
     if (activities.length === 0) {
-        activityList.textContent = "No activities found.";
+        activityList.textContent = "No activities available.";
         return;
     }
 
@@ -84,14 +81,14 @@ function displayActivities() {
 function displayReminders() {
     const reminderList = document.getElementById("reminderList");
 
+    reminderList.innerHTML = "";
+
     const reminders = notices.filter(notice =>
         notice.category === "Reminders"
     );
 
-    reminderList.innerHTML = "";
-
     if (reminders.length === 0) {
-        reminderList.textContent = "No reminders found.";
+        reminderList.textContent = "No reminders available.";
         return;
     }
 
@@ -104,7 +101,19 @@ displayNotices(notices);
 displayActivities();
 displayReminders();
 
-document.getElementById("totalNotices").textContent = notices.length;
+const totalNotices = notices.length;
+
+const totalActivities = notices.filter(notice =>
+    notice.category === "Activities"
+).length;
+
+const totalReminders = notices.filter(notice =>
+    notice.category === "Reminders"
+).length;
+
+document.getElementById("totalNotices").textContent = totalNotices;
+document.getElementById("totalActivities").textContent = totalActivities;
+document.getElementById("totalReminders").textContent = totalReminders;
 
 const searchInput = document.getElementById("searchInput");
 
@@ -142,7 +151,10 @@ campusDarkModeBtn.addEventListener("click", function() {
 
     document.body.classList.toggle("dark-mode", enabled);
 
-    localStorage.setItem("lnhs-dark-mode", enabled ? "enabled" : "disabled");
+    localStorage.setItem(
+        "lnhs-dark-mode",
+        enabled ? "enabled" : "disabled"
+    );
 
     campusDarkModeBtn.textContent =
         enabled ? "☀️ Light Mode" : "🌙 Dark Mode";
@@ -169,7 +181,9 @@ welcomeMessage();
 const noticeTitles = notices.map(notice => notice.title);
 console.log("Notice Titles:", noticeTitles);
 
-const activities = notices.filter(notice => notice.category === "Activities");
+const activities = notices.filter(notice =>
+    notice.category === "Activities"
+);
 console.log("School Activities:", activities);
 
 const total = notices.reduce((count, notice) => count + 1, 0);
@@ -182,3 +196,9 @@ if (notices.length > 0) {
 
 const copiedNotices = [...notices];
 console.log("Copied Notices:", copiedNotices);
+
+console.log("Number of notices:", notices.length);
+console.log("Number of activities:", totalActivities);
+console.log("Number of reminders:", totalReminders);
+console.log("All notices:", notices);
+    
