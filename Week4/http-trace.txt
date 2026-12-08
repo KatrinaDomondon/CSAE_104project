@@ -1,0 +1,32 @@
+
+CSAE 104 - WEEK 4
+HTTP TRACE
+
+1. FIRST REQUEST
+
+Request URL: https://example.com
+Request Method: GET
+Status Code: 200 OK
+Content-Type: To be checked in Network tab
+
+2. JSON REQUEST
+
+Request URL: https://jsonplaceholder.typicode.com/posts/1
+Request Method: GET
+Status Code: To be checked in Network tab
+
+3. NOT FOUND REQUEST
+
+Request URL: https://jsonplaceholder.typicode.com/posts/9999
+Request Method: GET
+Status Code: 404 Not Found
+
+Meaning:
+The requested resource could not be found on the server.
+
+4. WHY DOES A BROWSER MAKE SEVERAL REQUESTS FOR ONE PAGE?
+
+A browser makes several requests because a webpage
+contains different resources such as HTML, CSS,
+JavaScript, images, and fonts. Each resource may
+require a separate HTTP request.
