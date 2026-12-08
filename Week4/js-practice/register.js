@@ -1,36 +1,42 @@
 
 const registerForm = document.getElementById("registerForm");
-const message = document.getElementById("message");
+const registerMessage = document.getElementById("registerMessage");
 
 registerForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
-    const name = document.getElementById("name").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
+    const name = document.getElementById("registerName").value.trim();
+    const email = document.getElementById("registerEmail").value.trim().toLowerCase();
+    const password = document.getElementById("registerPassword").value;
     const confirmPassword = document.getElementById("confirmPassword").value;
 
-    if (name === "" || email === "" || password === "" || confirmPassword === "") {
-        message.textContent = "Please complete all fields.";
-        return;
-    }
-
-    if (password.length < 8) {
-        message.textContent = "Password must be at least 8 characters.";
-        return;
-    }
-
     if (password !== confirmPassword) {
-        message.textContent = "Passwords do not match.";
+        registerMessage.textContent = "Passwords do not match.";
         return;
     }
 
-    localStorage.setItem("studentName", name);
-    localStorage.setItem("studentEmail", email);
+    const users = JSON.parse(localStorage.getItem("lnhs-users") || "[]");
 
-    message.textContent = "Registration successful!";
+    const existingUser = users.find(user => user.email === email);
 
-    alert("Your account has been registered!");
+    if (existingUser) {
+        registerMessage.textContent = "This email is already registered.";
+        return;
+    }
 
-    window.location.href = "login.html";
+    users.push({
+        name: name,
+        email: email,
+        password: password
+    });
+
+    localStorage.setItem("lnhs-users", JSON.stringify(users));
+
+    registerMessage.textContent = "Account created successfully! Redirecting to login...";
+
+    registerForm.reset();
+
+    setTimeout(function() {
+        window.location.href = "./login.html";
+    }, 1200);
 });
