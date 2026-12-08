@@ -7,10 +7,227 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #fff3f8;
+    background: #fff1f6;
     color: #573b4a;
     line-height: 1.6;
 }
+
+/* DARK MODE BUTTON */
+
+.dark-mode-btn {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 20;
+    background: white;
+    color: #c65387;
+    border: 1px solid #e9b4cd;
+    padding: 9px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* WELCOME PAGE */
+
+.welcome-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 70px 20px 30px;
+    background: linear-gradient(135deg, #fff7fa, #ffeaf2);
+}
+
+.welcome-card {
+    width: 100%;
+    max-width: 380px;
+    background: white;
+    padding: 30px 25px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 25px rgba(145, 70, 105, 0.15);
+}
+
+.welcome-card img {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+    margin-bottom: 12px;
+}
+
+.welcome-card h2 {
+    color: #c65387;
+    font-size: 21px;
+    line-height: 1.3;
+}
+
+.welcome-card h3 {
+    color: #bd648b;
+    font-size: 15px;
+    margin-top: 5px;
+}
+
+.welcome-card > p {
+    font-size: 13px;
+    color: #806273;
+    margin-top: 8px;
+}
+
+.welcome-card .ready-text {
+    margin-top: 15px;
+    font-size: 12px;
+}
+
+.auth-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.auth-buttons button {
+    flex: 1;
+}
+
+.primary-btn,
+.secondary-btn,
+.continue-btn {
+    padding: 11px 15px;
+    border-radius: 7px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.primary-btn {
+    background: #d94f91;
+    color: white;
+}
+
+.primary-btn:hover {
+    background: #bd3678;
+}
+
+.secondary-btn {
+    background: #ffe4ef;
+    color: #bd3678;
+}
+
+.secondary-btn:hover {
+    background: #f8c8dd;
+}
+
+.continue-btn {
+    width: 100%;
+    margin-top: 12px;
+    background: #d94f91;
+    color: white;
+}
+
+.continue-btn:hover {
+    background: #bd3678;
+}
+
+.message {
+    min-height: 20px;
+    font-size: 12px;
+    margin-top: 10px;
+    color: #bd3678;
+}
+
+/* SIGN UP AND LOGIN MODAL */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.modal[hidden] {
+    display: none !important;
+}
+
+.modal-card {
+    position: relative;
+    width: 100%;
+    max-width: 380px;
+    padding: 30px;
+    background: white;
+    border-radius: 13px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+}
+
+.modal-card h2 {
+    color: #c65387;
+    margin-bottom: 5px;
+}
+
+.modal-card > p {
+    font-size: 13px;
+    color: #806273;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    border: none;
+    background: transparent;
+    color: #c65387;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.modal-card form {
+    margin-top: 18px;
+}
+
+.modal-card label {
+    display: block;
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.modal-card input {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #e6a8c5;
+    border-radius: 7px;
+    margin-top: 5px;
+    outline: none;
+}
+
+.modal-card input:focus {
+    border-color: #d94f91;
+}
+
+.modal-card form button {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.switch-auth {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 12px;
+}
+
+.switch-auth button {
+    border: none;
+    background: transparent;
+    color: #c65387;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* DASHBOARD HEADER */
 
 .header {
     width: 100%;
@@ -41,49 +258,40 @@ body {
     flex-shrink: 0;
 }
 
-.school-title {
-    display: block;
-    flex: 1;
-    min-width: 0;
-}
-
 .school-title h2 {
-    display: block;
-    visibility: visible;
     color: white;
     font-size: 19px;
-    font-weight: bold;
     line-height: 1.4;
-    margin: 0;
 }
 
 .school-title p {
-    display: block;
-    visibility: visible;
     color: white;
     font-size: 13px;
-    margin-top: 3px;
-}
-
-button {
-    background: white;
-    color: #c43f7c;
-    border: none;
-    padding: 10px 16px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-button:hover {
-    background: #ffe2ef;
 }
 
 .header-buttons {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 8px;
 }
+
+.header-buttons span {
+    font-size: 12px;
+    color: white;
+}
+
+.header-buttons button {
+    background: white;
+    color: #c43f7c;
+    border: none;
+    padding: 9px 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* DASHBOARD */
 
 .dashboard {
     display: flex;
@@ -132,13 +340,11 @@ button:hover {
 .menu-link:hover {
     background: #f7c5dc;
     color: #a92f6d;
-    text-decoration: none;
 }
 
 .menu-link.active {
     background: #d94f91;
     color: white;
-    text-decoration: none;
 }
 
 .sidebar-footer {
@@ -166,12 +372,14 @@ section {
 }
 
 h1,
-h2 {
+section h2 {
     color: #c65387;
     margin-bottom: 12px;
 }
 
-.welcome {
+/* OVERVIEW */
+
+.welcome-banner {
     background: linear-gradient(120deg, #df6ca5, #f1a2c6);
     color: white;
     padding: 35px;
@@ -179,16 +387,23 @@ h2 {
     margin-bottom: 20px;
 }
 
-.welcome p {
+.welcome-banner p {
     color: white;
 }
 
-.welcome h1 {
+.welcome-banner h1 {
     color: white;
     margin: 10px 0;
 }
 
-.welcome button {
+.welcome-banner button {
+    background: white;
+    color: #c43f7c;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
     margin-top: 15px;
 }
 
@@ -211,28 +426,8 @@ h2 {
     color: #d94f91;
 }
 
-input {
-    width: 100%;
-    padding: 12px;
-    margin: 15px 0;
-    border: 1px solid #e6a8c5;
-    border-radius: 8px;
-    font-size: 15px;
-    outline: none;
-}
-
-input:focus {
-    border-color: #d94f91;
-    box-shadow: 0 0 5px #e6a8c5;
-}
-
-#noticeList {
-    display: grid;
-    gap: 15px;
-}
-
-.notice-card,
-.content-card {
+.content-card,
+.notice-card {
     background: #fff1f7;
     padding: 18px;
     border-left: 5px solid #e88ab5;
@@ -240,14 +435,38 @@ input:focus {
     margin-bottom: 15px;
 }
 
-.notice-card h3,
-.content-card h3 {
+.content-card h3,
+.notice-card h3 {
     color: #c65387;
     margin-bottom: 8px;
 }
 
 .content-card h2 {
     color: #c65387;
+}
+
+input {
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+}
+
+#searchInput {
+    width: 100%;
+    padding: 12px;
+    margin: 15px 0;
+    border: 1px solid #e6a8c5;
+    border-radius: 8px;
+    outline: none;
+}
+
+#searchInput:focus {
+    border-color: #d94f91;
+    box-shadow: 0 0 5px #e6a8c5;
+}
+
+#noticeList {
+    display: grid;
+    gap: 15px;
 }
 
 ul {
@@ -258,6 +477,8 @@ li {
     margin-bottom: 8px;
 }
 
+/* FOOTER */
+
 footer {
     background: #d94f91;
     color: white;
@@ -266,9 +487,32 @@ footer {
     font-size: 13px;
 }
 
+/* DARK MODE */
+
 body.dark-mode {
     background: #17131b;
     color: #eeeeee;
+}
+
+body.dark-mode .welcome-page {
+    background: linear-gradient(135deg, #17131b, #302333);
+}
+
+body.dark-mode .welcome-card,
+body.dark-mode .modal-card {
+    background: #292330;
+    color: white;
+}
+
+body.dark-mode .welcome-card h2,
+body.dark-mode .welcome-card h3,
+body.dark-mode .modal-card h2 {
+    color: #f39ac3;
+}
+
+body.dark-mode .welcome-card > p,
+body.dark-mode .modal-card > p {
+    color: #e4cbd8;
 }
 
 body.dark-mode .header,
@@ -285,8 +529,8 @@ body.dark-mode .card {
 }
 
 body.dark-mode .sidebar h3,
-body.dark-mode h1,
-body.dark-mode h2,
+body.dark-mode section h1,
+body.dark-mode section h2,
 body.dark-mode .content-card h3,
 body.dark-mode .notice-card h3 {
     color: #f39ac3;
@@ -294,11 +538,11 @@ body.dark-mode .notice-card h3 {
 
 body.dark-mode .menu-link {
     background: #403044;
-    color: #ffffff;
+    color: white;
 }
 
 body.dark-mode .menu-link:visited {
-    color: #ffffff;
+    color: white;
 }
 
 body.dark-mode .menu-link:hover,
@@ -310,7 +554,7 @@ body.dark-mode .menu-link.active {
 body.dark-mode .notice-card,
 body.dark-mode .content-card {
     background: #403044;
-    color: #ffffff;
+    color: white;
 }
 
 body.dark-mode input {
@@ -327,14 +571,29 @@ body.dark-mode .sidebar-footer {
     color: #f39ac3;
 }
 
-body.dark-mode .header-buttons button {
+body.dark-mode .header-buttons button,
+body.dark-mode .dark-mode-btn {
     background: #f39ac3;
     color: #292330;
 }
 
-body.dark-mode .welcome {
+body.dark-mode .welcome-banner {
     background: linear-gradient(120deg, #703653, #a34e78);
 }
+
+body.dark-mode .modal-card label {
+    color: #f4d9e7;
+}
+
+body.dark-mode .switch-auth button {
+    color: #f39ac3;
+}
+
+body.dark-mode .close-btn {
+    color: #f39ac3;
+}
+
+/* RESPONSIVE DESIGN */
 
 @media (max-width: 900px) {
     .overview-cards {
@@ -345,6 +604,7 @@ body.dark-mode .welcome {
 @media (max-width: 650px) {
     .header {
         padding: 12px;
+        flex-wrap: wrap;
     }
 
     .school-header {
@@ -365,17 +625,11 @@ body.dark-mode .welcome {
     }
 
     .header-buttons {
-        flex-direction: column;
-        gap: 5px;
-    }
-
-    .header-buttons button {
-        padding: 8px 10px;
-        font-size: 11px;
+        width: 100%;
+        justify-content: flex-end;
     }
 
     .dashboard {
-        display: flex;
         flex-direction: column;
         padding: 12px;
         gap: 15px;
@@ -387,15 +641,6 @@ body.dark-mode .welcome {
         min-height: auto;
         position: static;
         padding: 15px;
-    }
-
-    .sidebar h3 {
-        margin-bottom: 10px;
-    }
-
-    .menu-link {
-        font-size: 13px;
-        padding: 10px;
     }
 
     .sidebar-footer {
@@ -410,11 +655,11 @@ body.dark-mode .welcome {
         padding: 18px;
     }
 
-    .welcome {
+    .welcome-banner {
         padding: 20px;
     }
 
-    .welcome h1 {
+    .welcome-banner h1 {
         font-size: 22px;
     }
 
@@ -444,4 +689,8 @@ body.dark-mode .welcome {
         width: 42px;
         height: 42px;
     }
-        }
+
+    .welcome-card {
+        padding: 22px 16px;
+    }
+}
