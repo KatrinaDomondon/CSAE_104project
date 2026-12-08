@@ -26,22 +26,39 @@ body {
     display: flex;
     align-items: center;
     gap: 12px;
+    flex: 1;
+    min-width: 0;
 }
 
 .school-header img {
-    width: 55px;
-    height: 55px;
+    width: 60px;
+    height: 60px;
     object-fit: contain;
     background: white;
     border-radius: 50%;
+    flex-shrink: 0;
 }
 
-.school-header h2 {
+.school-title {
+    display: block;
+    flex: 1;
+    min-width: 0;
+}
+
+.school-title h2 {
+    display: block;
+    color: white;
     font-size: 18px;
+    font-weight: bold;
+    line-height: 1.4;
+    margin: 0;
 }
 
-.school-header p {
+.school-title p {
+    display: block;
+    color: white;
     font-size: 12px;
+    margin-top: 3px;
 }
 
 button {
@@ -52,6 +69,10 @@ button {
     border-radius: 8px;
     cursor: pointer;
     font-weight: bold;
+}
+
+button:hover {
+    background: #ffe2ef;
 }
 
 .dashboard {
@@ -82,6 +103,7 @@ button {
 
 .menu-link {
     display: block;
+    width: 100%;
     text-decoration: none;
     color: #70465a;
     background: #fff1f7;
@@ -89,12 +111,24 @@ button {
     margin-bottom: 10px;
     border-radius: 8px;
     font-size: 14px;
+    font-weight: bold;
+    transition: 0.2s;
 }
 
-.menu-link:hover,
+.menu-link:visited {
+    color: #70465a;
+}
+
+.menu-link:hover {
+    background: #f7c5dc;
+    color: #a92f6d;
+    text-decoration: none;
+}
+
 .menu-link.active {
     background: #d94f91;
     color: white;
+    text-decoration: none;
 }
 
 .sidebar-footer {
@@ -121,12 +155,22 @@ section {
     display: none !important;
 }
 
+h1,
+h2 {
+    color: #c65387;
+    margin-bottom: 12px;
+}
+
 .welcome {
     background: linear-gradient(120deg, #df6ca5, #f1a2c6);
     color: white;
     padding: 35px;
     border-radius: 12px;
     margin-bottom: 20px;
+}
+
+.welcome p {
+    color: white;
 }
 
 .welcome h1 {
@@ -136,11 +180,6 @@ section {
 
 .welcome button {
     margin-top: 15px;
-}
-
-h1, h2 {
-    color: #c65387;
-    margin-bottom: 12px;
 }
 
 .overview-cards {
@@ -169,6 +208,12 @@ input {
     border: 1px solid #e6a8c5;
     border-radius: 8px;
     font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #d94f91;
+    box-shadow: 0 0 5px #e6a8c5;
 }
 
 #noticeList {
@@ -191,8 +236,16 @@ input {
     margin-bottom: 8px;
 }
 
+.content-card h2 {
+    color: #c65387;
+}
+
 ul {
     padding-left: 22px;
+}
+
+li {
+    margin-bottom: 8px;
 }
 
 footer {
@@ -200,105 +253,47 @@ footer {
     color: white;
     text-align: center;
     padding: 18px;
+    font-size: 13px;
+}
+
+@media (max-width: 900px) {
+    .overview-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
 @media (max-width: 650px) {
-
     .header {
         padding: 12px;
     }
 
-    .school-header h2 {
-        font-size: 14px;
+    .school-header {
+        gap: 8px;
     }
 
     .school-header img {
-        width: 45px;
-        height: 45px;
+        width: 48px;
+        height: 48px;
     }
 
-    .dashboard {
-        padding: 12px;
-        gap: 12px;
+    .school-title h2 {
+        font-size: 14px;
     }
 
-    .sidebar {
-        width: 115px;
-        min-width: 115px;
-        padding: 10px;
-    }
-
-    .menu-link {
+    .school-title p {
         font-size: 11px;
-        padding: 10px 6px;
     }
 
-    .sidebar-footer {
-        margin-top: 50px;
-        font-size: 9px;
+    .header button {
+        padding: 8px 10px;
+        font-size: 11px;
     }
 
-    section {
-        padding: 15px;
-    }
-
-    .welcome {
-        padding: 18px;
-    }
-
-    .welcome h1 {
-        font-size: 20px;
-    }
-
-    .overview-cards {
-        grid-template-columns: 1fr;
-    }
-
-    .main-content {
-        min-width: 0;
-    }
-}
-
-
-
-/* FIX SIDEBAR MENU */
-
-.sidebar {
-    display: flex;
-    flex-direction: column;
-}
-
-.menu-link {
-    display: block;
-    width: 100%;
-    text-decoration: none !important;
-    border: none;
-    margin-bottom: 10px;
-    padding: 12px;
-    border-radius: 8px;
-    color: #70465a;
-    background: #fff1f7;
-    font-size: 14px;
-    font-weight: bold;
-}
-
-.menu-link:visited {
-    color: #70465a;
-}
-
-.menu-link:hover,
-.menu-link.active {
-    background: #d94f91;
-    color: white;
-    text-decoration: none;
-}
-
-/* FIX MOBILE DASHBOARD */
-
-@media (max-width: 650px) {
     .dashboard {
         display: flex;
         flex-direction: column;
+        padding: 12px;
+        gap: 15px;
     }
 
     .sidebar {
@@ -306,6 +301,16 @@ footer {
         min-width: 0;
         min-height: auto;
         position: static;
+        padding: 15px;
+    }
+
+    .sidebar h3 {
+        margin-bottom: 10px;
+    }
+
+    .menu-link {
+        font-size: 13px;
+        padding: 10px;
     }
 
     .sidebar-footer {
@@ -315,35 +320,43 @@ footer {
     .main-content {
         width: 100%;
     }
+
+    section {
+        padding: 18px;
+    }
+
+    .welcome {
+        padding: 20px;
+    }
+
+    .welcome h1 {
+        font-size: 22px;
+    }
+
+    .overview-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    footer {
+        font-size: 11px;
+    }
 }
 
+@media (max-width: 360px) {
+    .school-title h2 {
+        font-size: 12px;
+    }
 
-/* FIX SCHOOL NAME IN HEADER */
+    .school-title p {
+        font-size: 10px;
+    }
 
-.header .school-header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+    .school-header img {
+        width: 42px;
+        height: 42px;
+    }
 }
-
-.header .school-header h2 {
-    color: white !important;
-    font-size: 18px;
-    font-weight: bold;
-    margin: 0;
-}
-
-.header .school-header p {
-    color: white !important;
-    font-size: 12px;
-    margin: 0;
-}
-
-.header .school-header img {
-    width: 55px;
-    height: 55px;
-    object-fit: contain;
-    flex-shrink: 0;
-}
-
-
