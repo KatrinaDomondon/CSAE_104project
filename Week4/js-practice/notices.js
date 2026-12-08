@@ -1,13 +1,13 @@
 
 export const notices = [
     {
-        title: "📚 School Enrollment Announcement",
+        title: "📚School Enrollment Announcement",
         category: "Announcements",
         date: "December 8, 2026",
         description: "Students are reminded to check the school's official announcements regarding enrollment schedules."
     },
     {
-        title: " 🧹School Clean-Up Drive",
+        title: "🧹School Clean-Up Drive",
         category: "Activities",
         date: "December 10, 2026",
         description: "Students are encouraged to participate in maintaining a clean and safe school environment."
