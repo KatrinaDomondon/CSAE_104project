@@ -10,6 +10,7 @@ body {
     background: #fff3f8;
     color: #573b4a;
     line-height: 1.6;
+    transition: background 0.3s, color 0.3s;
 }
 
 .header {
@@ -48,21 +49,22 @@ body {
 }
 
 .school-title h2 {
-    display: block;
-    visibility: visible;
     color: white;
     font-size: 19px;
-    font-weight: bold;
     line-height: 1.4;
     margin: 0;
 }
 
 .school-title p {
-    display: block;
-    visibility: visible;
     color: white;
     font-size: 13px;
     margin-top: 3px;
+}
+
+.header-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
 button {
@@ -132,14 +134,6 @@ button:hover {
 .menu-link.active {
     background: #d94f91;
     color: white;
-    text-decoration: none;
-}
-
-.sidebar-footer {
-    text-align: center;
-    margin-top: 100px;
-    color: #bd648b;
-    font-size: 11px;
 }
 
 .main-content {
@@ -173,12 +167,12 @@ h2 {
     margin-bottom: 20px;
 }
 
-.welcome p {
+.welcome p,
+.welcome h1 {
     color: white;
 }
 
 .welcome h1 {
-    color: white;
     margin: 10px 0;
 }
 
@@ -240,10 +234,6 @@ input:focus {
     margin-bottom: 8px;
 }
 
-.content-card h2 {
-    color: #c65387;
-}
-
 ul {
     padding-left: 22px;
 }
@@ -252,12 +242,91 @@ li {
     margin-bottom: 8px;
 }
 
+.sidebar-footer {
+    text-align: center;
+    margin-top: 100px;
+    color: #bd648b;
+    font-size: 11px;
+}
+
 footer {
     background: #d94f91;
     color: white;
     text-align: center;
     padding: 18px;
     font-size: 13px;
+}
+
+/* DARK MODE */
+
+body.dark-mode {
+    background: #17131b;
+    color: #eeeeee;
+}
+
+body.dark-mode .header,
+body.dark-mode footer {
+    background: #352333;
+}
+
+body.dark-mode .sidebar,
+body.dark-mode section,
+body.dark-mode .card {
+    background: #292330;
+    color: #eeeeee;
+    box-shadow: 0 3px 12px #100d13;
+}
+
+body.dark-mode .sidebar h3,
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode .notice-card h3,
+body.dark-mode .content-card h3 {
+    color: #f39ac3;
+}
+
+body.dark-mode .menu-link {
+    background: #403044;
+    color: white;
+}
+
+body.dark-mode .menu-link:visited {
+    color: white;
+}
+
+body.dark-mode .menu-link:hover,
+body.dark-mode .menu-link.active {
+    background: #c65387;
+    color: white;
+}
+
+body.dark-mode .notice-card,
+body.dark-mode .content-card {
+    background: #403044;
+    color: white;
+}
+
+body.dark-mode input {
+    background: #352c3b;
+    color: white;
+    border-color: #bd6590;
+}
+
+body.dark-mode input::placeholder {
+    color: #cccccc;
+}
+
+body.dark-mode .sidebar-footer {
+    color: #f39ac3;
+}
+
+body.dark-mode .header-buttons button {
+    background: #f39ac3;
+    color: #292330;
+}
+
+body.dark-mode .welcome {
+    background: linear-gradient(120deg, #703653, #a34e78);
 }
 
 @media (max-width: 900px) {
@@ -276,25 +345,29 @@ footer {
     }
 
     .school-header img {
-        width: 55px;
-        height: 55px;
+        width: 48px;
+        height: 48px;
     }
 
     .school-title h2 {
-        font-size: 15px;
+        font-size: 14px;
     }
 
     .school-title p {
         font-size: 11px;
     }
 
-    .header button {
+    .header-buttons {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .header-buttons button {
         padding: 8px 10px;
         font-size: 11px;
     }
 
     .dashboard {
-        display: flex;
         flex-direction: column;
         padding: 12px;
         gap: 15px;
@@ -363,4 +436,4 @@ footer {
         width: 42px;
         height: 42px;
     }
-    }
+}
