@@ -4,98 +4,129 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LNHS Campus Notices Board</title>
+    <title>Leones National High School | Campus Notices Board</title>
     <link rel="stylesheet" href="./style.css">
 </head>
 <body>
 
-<header class="header">
-    <div class="school-header">
-        <img src="./LNHS.jpg" alt="LNHS Logo">
-        <div class="school-title">
-            <h2>Leones National High School</h2>
-            <p>Campus Notices Board</p>
-        </div>
-    </div>
+    <header class="header">
+        <div class="school-header">
+            <img src="./LNHS.jpg" alt="LNHS Logo">
 
-    <div class="header-buttons">
-        <button id="campusDarkModeBtn">🌙 Dark Mode</button>
-        <button id="logoutBtn">Logout</button>
-    </div>
-</header>
-
-<div class="dashboard-container">
-
-    <aside class="sidebar">
-        <h3>MENU</h3>
-
-        <a href="#" class="menu-link active" data-view="overview">🏠 Overview</a>
-        <a href="#" class="menu-link" data-view="notices">📢 Notices</a>
-        <a href="#" class="menu-link" data-view="activities">🎯 Activities</a>
-        <a href="#" class="menu-link" data-view="reminders">📝 Reminders</a>
-    </aside>
-
-    <main class="main-content">
-
-        <section data-section="overview">
-            <h1>Welcome to LNHS Campus Notices Board!</h1>
-            <p>Stay updated with the latest school announcements, activities, and reminders.</p>
-
-            <div class="dashboard-cards">
-                <div class="dashboard-card">
-                    <h3>Total Notices</h3>
-                    <h2 id="totalNotices">0</h2>
-                </div>
-
-                <div class="dashboard-card">
-                    <h3>School Activities</h3>
-                    <h2 id="totalActivities">0</h2>
-                </div>
-
-                <div class="dashboard-card">
-                    <h3>Reminders</h3>
-                    <h2 id="totalReminders">0</h2>
-                </div>
+            <div class="school-title">
+                <h2>Leones National High School</h2>
+                <p>Campus Notices Board</p>
             </div>
+        </div>
 
-            <button id="exploreBtn">Explore Notices</button>
-        </section>
+        <div class="header-buttons">
+            <button id="campusDarkModeBtn">🌙 Dark Mode</button>
+            <button id="logoutBtn">Logout</button>
+        </div>
+    </header>
 
-        <section data-section="notices" hidden>
-            <h2>Campus Notices</h2>
-            <p>All school announcements, activities, and reminders.</p>
+    <div class="dashboard-container">
 
-            <input
-                type="text"
-                id="searchInput"
-                placeholder="Search notices..."
-            >
+        <aside class="sidebar">
+            <h3>MENU</h3>
 
-            <div id="noticeList" class="notice-list"></div>
-        </section>
+            <nav>
+                <a href="#" class="menu-link active" data-view="overview">🏠Overview</a>
+                <a href="#" class="menu-link" data-view="notices">📢Notices</a>
+                <a href="#" class="menu-link" data-view="activities">📆Activities</a>
+                <a href="#" class="menu-link" data-view="reminders">📝Reminders</a>
+            </nav>
 
-        <section data-section="activities" hidden>
-            <h2>School Activities</h2>
-            <p>Stay updated with school activities and events.</p>
+            <div class="sidebar-footer">
+                <p>School Information Portal</p>
+            </div>
+        </aside>
 
-            <div id="activityList" class="notice-list"></div>
-        </section>
+        <main class="main-content">
 
-        <section data-section="reminders" hidden>
-            <h2>School Reminders</h2>
-            <p>Important reminders for all students.</p>
+            <section data-section="overview">
+                <div class="welcome">
+                    <h1>Welcome to LNHS!</h1>
+                    <p>Stay updated with the latest school announcements and activities.</p>
+                    <button id="exploreBtn">Explore Notices</button>
+                </div>
 
-            <div id="reminderList" class="notice-list"></div>
-        </section>
+                <h2>Dashboard Overview</h2>
 
-    </main>
-</div>
+                <div class="dashboard-cards">
+                    <div class="card">
+                        <h3>Total Notices</h3>
+                        <p id="totalNotices">0</p>
+                    </div>
 
-<footer>
-    <p>© 2026 Leones National High School | Campus Notices Board</p>
-</footer>
+                    <div class="card">
+                        <h3>School Activities</h3>
+                        <p>Stay informed</p>
+                    </div>
 
-<script type="module" src="./main.js"></script>
+                    <div class="card">
+                        <h3>Reminders</h3>
+                        <p>Important updates</p>
+                    </div>
+                </div>
+            </section>
 
+            <section data-section="notices" hidden>
+                <h1>Campus Notices</h1>
+                <p>Read the latest announcements from our school.</p>
+
+                <input type="text" id="searchInput" placeholder="Search notices...">
+
+                <div id="noticeList"></div>
+            </section>
+
+            <section data-section="activities" hidden>
+                <h2>School Activities</h2>
+                <p>Stay updated with upcoming school activities and events.</p>
+
+                <div id="activityList" class="notice-list"></div>
+            </section>
+
+            <section data-section="reminders" hidden>
+
+                <h1>Important School Reminders</h1>
+
+                <p>
+                    Please follow these reminders to maintain
+                    discipline and a positive learning environment.
+                </p>
+
+                <div class="content-card">
+                    <h3>👩🏻‍💼📝Student Reminders</h3>
+
+                    <ul>
+                        <li>🪪Always wear your school ID inside the campus.</li>
+                        <li>👔Wear the proper school uniform.</li>
+                        <li>🕘Come to school on time.</li>
+                        <li>📚Bring your books and necessary school materials.</li>
+                        <li>🧹Keep your classrooms clean and organized.</li>
+                        <li>🚮Dispose of your trash properly.</li>
+                        <li>🤝Respect your teachers, classmates, and school personnel.</li>
+                        <li>📵Avoid using mobile phones during class without permission.</li>
+                        <li>📋Follow school rules and regulations.</li>
+                        <li>📢Check school announcements regularly.</li>
+                    </ul>
+                </div>
+
+                <h2>Additional School Reminders</h2>
+                <p>Important reminders from the campus notices.</p>
+
+                <div id="reminderList" class="notice-list"></div>
+
+            </section>
+
+        </main>
+    </div>
+
+    <footer>
+        <p>© 2026 Leones National High School | Campus Notices Board</p>
+    </footer>
+
+    <script type="module" src="./main.js"></script>
 </body>
 </html>
