@@ -127,6 +127,27 @@ button {
     color: white;
     margin-bottom: 30px;
 }
+.welcome {
+    position:relative;
+    overflow: hiddden;
+    isolation:isolate;
+}
+.welcome:before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image: url("./LNHS.jpg");
+    background-repeat:no-repeat;
+    background-position:right center;
+    background-sizer:contain;
+    opacity:0.22;
+    z-index:0;
+}
+
+.welcome > * {
+    position:relative;
+    z-index:1;
+}
 
 .welcome h1 {
     margin-bottom: 10px;
