@@ -1,4 +1,12 @@
+/* APPLY SAVED DARK MODE */
 
+function applySavedTheme() {
+    const isDark = localStorage.getItem("lnhs-dark-mode") === "enabled";
+
+    document.body.classList.toggle("dark-mode", isDark);
+}
+
+applySavedTheme();
 const loginForm = document.getElementById("loginForm");
 const loginMessage = document.getElementById("loginMessage");
 
@@ -75,11 +83,4 @@ function togglePassword(inputId, button) {
         button.setAttribute("aria-label", "Show password");
     }
 }
-/* APPLY SAVED DARK MODE */
 
-function applySavedTheme() {
-    const isDark = localStorage.getItem("lnhs-dark-mode") === "enabled";
-    document.body.classList.toggle("dark-mode", isDark);
-}
-
-applySavedTheme();
