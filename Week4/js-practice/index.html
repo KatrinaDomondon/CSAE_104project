@@ -13,244 +13,288 @@
 
     <header class="header">
         <div class="school-header">
-            <img src="./LNHS.jpg" alt="LNHS Logo">
-            <div class="school-title">
-                <h2>Leones National High School</h2>
+            <img src="./LNHS.jpg" alt="LNHS Logo" class="school-logo">
+            <div>
+                <h1>Leones National High School</h1>
                 <p>Campus Notices Board</p>
             </div>
         </div>
 
-        <div class="header-buttons">
-            <input type="text" id="globalSearch" placeholder="🔍 Search notices...">
+        <div class="header-actions">
+            <div class="global-search">
+                <span>🔍</span>
+                <input type="search" id="globalSearch"
+                    placeholder="Search campus notices..." autocomplete="off">
+            </div>
 
-            <div class="dropdown-container">
-                <button id="notificationBtn" type="button">🔔</button>
-                <div id="notificationDropdown" class="dropdown-menu" hidden>
+            <div class="dropdown-wrapper">
+                <button type="button" class="header-icon-btn"
+                    id="notificationBtn" aria-label="Notifications">🔔</button>
+
+                <div class="dropdown notification-dropdown"
+                    id="notificationDropdown" hidden>
                     <h3>Notifications</h3>
                     <div id="notificationList"></div>
                 </div>
             </div>
 
-            <button id="campusDarkModeBtn" type="button">🌙 Dark Mode</button>
+            <button type="button" id="campusDarkModeBtn" class="header-action-btn">
+                🌙 Dark Mode
+            </button>
 
-            <div class="dropdown-container">
-                <button id="profileMenuBtn" type="button">👤 Profile ▾</button>
-                <div id="profileDropdown" class="dropdown-menu" hidden>
-                    <button type="button" data-profile-view="profile">My Profile</button>
-                    <button type="button" data-profile-view="settings">Account Settings</button>
-                    <button type="button" id="dropdownLogoutBtn">Logout</button>
+            <div class="dropdown-wrapper">
+                <button type="button" id="profileMenuBtn" class="profile-menu-btn">
+                    <span id="headerAvatar">👤</span>
+                    <span id="headerProfileName">Profile</span>
+                    <span>⌄</span>
+                </button>
+
+                <div class="dropdown profile-dropdown" id="profileDropdown" hidden>
+                    <button type="button" data-profile-view="profile">👤 My Profile</button>
+                    <button type="button" data-profile-view="settings">⚙️ Account Settings</button>
+                    <button type="button" id="dropdownLogoutBtn">🚪 Logout</button>
                 </div>
             </div>
         </div>
     </header>
 
-    <div class="dashboard-container">
+    <div class="dashboard-layout">
 
         <aside class="sidebar">
-            <h3>MENU</h3>
+            <h3 class="sidebar-title">MENU</h3>
 
             <nav>
-                <a href="#" class="menu-link active" data-view="overview">🏠 Overview</a>
-                <a href="#" class="menu-link" data-view="notices">📢 Notices</a>
-                <a href="#" class="menu-link" data-view="activities">📆 Activities</a>
-                <a href="#" class="menu-link" data-view="reminders">📝 Reminders</a>
-                <a href="#" class="menu-link" data-view="calendar">🗓️ Calendar</a>
-                <a href="#" class="menu-link" data-view="why-choose">🎓 Why Choose LNHS?</a>
+                <button class="menu-link active" data-view="overview">🏠 Overview</button>
+                <button class="menu-link" data-view="notices">📢 Campus Notices</button>
+                <button class="menu-link" data-view="activities">🎉 Activities</button>
+                <button class="menu-link" data-view="reminders">📌 Reminders</button>
+                <button class="menu-link" data-view="calendar">📅 Calendar</button>
+                <button class="menu-link" data-view="profile">👤 My Profile</button>
+                <button class="menu-link" data-view="settings">⚙️ Account Settings</button>
+                <button class="menu-link" data-view="why-choose">💗 Why Choose LNHS?</button>
             </nav>
-
-            <div class="sidebar-footer">
-                <p>School Information Portal</p>
-            </div>
         </aside>
 
         <main class="main-content">
 
             <section data-section="overview">
-                <div class="welcome">
-                    <h1>Welcome to LNHS!</h1>
-                    <p>Stay updated with the latest school announcements and activities.</p>
-                    <button id="exploreBtn" type="button">Explore Notices</button>
+                <div class="welcome-box">
+                    <div>
+                        <p class="welcome-small">WELCOME TO</p>
+                        <h2>Leones National High School!</h2>
+                        <p>Stay informed and connected with our school community.</p>
+                        <button type="button" id="exploreBtn" class="primary-btn">
+                            Explore Notices
+                        </button>
+                    </div>
                 </div>
 
-                <h2>Dashboard Overview</h2>
+                <h2 class="section-heading">Dashboard Overview</h2>
 
-                <div class="dashboard-cards">
-                    <div class="card">
-                        <h3>Total Notices</h3>
-                        <p id="totalNotices">0</p>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span>📢</span>
+                        <div>
+                            <h3 id="totalNotices">0</h3>
+                            <p>Total Notices</p>
+                        </div>
                     </div>
-                    <div class="card">
-                        <h3>School Activities</h3>
-                        <p id="totalActivities">0</p>
+
+                    <div class="stat-card">
+                        <span>🎉</span>
+                        <div>
+                            <h3 id="totalActivities">0</h3>
+                            <p>Activities</p>
+                        </div>
                     </div>
-                    <div class="card">
-                        <h3>Reminders</h3>
-                        <p id="totalReminders">0</p>
+
+                    <div class="stat-card">
+                        <span>📌</span>
+                        <div>
+                            <h3 id="totalReminders">0</h3>
+                            <p>Reminders</p>
+                        </div>
                     </div>
+                </div>
+
+                <div class="content-card">
+                    <h2>Welcome, Students! 💗</h2>
+                    <p>
+                        Check this page regularly for school announcements,
+                        upcoming activities, and important reminders.
+                    </p>
                 </div>
             </section>
 
             <section data-section="notices" hidden>
-                <h1>Campus Notices</h1>
-                <p>Read the latest announcements from our school.</p>
+                <div class="section-header">
+                    <h2>📢 Campus Notices</h2>
+                    <p>Latest announcements and updates from LNHS.</p>
+                </div>
+
+                <div id="searchResultMessage" class="search-result-message" hidden></div>
                 <div id="noticeList" class="notice-list"></div>
             </section>
 
             <section data-section="activities" hidden>
-                <h2>📆 School Activities</h2>
-                <p>Stay updated with upcoming school activities and events.</p>
+                <h2 class="section-heading">🎉 School Activities</h2>
+                <p class="section-description">
+                    Stay updated with school events and activities.
+                </p>
                 <div id="activityList" class="notice-list"></div>
             </section>
 
             <section data-section="reminders" hidden>
-                <h2>📝 School Reminders</h2>
-                <p>Important reminders for all students.</p>
+                <h2 class="section-heading">📌 Student Reminders</h2>
+                <p class="section-description">
+                    Important things to remember as an LNHS student.
+                </p>
+
                 <div id="reminderList" class="notice-list"></div>
 
-                <h1>📢 Important School Reminders</h1>
-                <p>Please follow these reminders to maintain discipline and a positive learning environment.</p>
-
-                <div class="content-card">
-                    <h3>👩🏻‍💼📝 Student Reminders</h3>
-                    <ol>
-                        <li>🪪 Always wear your school ID inside the campus.</li>
-                        <li>👔 Wear the proper school uniform.</li>
-                        <li>🕘 Come to school on time.</li>
-                        <li>📚 Bring your books and necessary school materials.</li>
-                        <li>🧹 Keep your classrooms clean and organized.</li>
-                        <li>🚮 Dispose of your trash properly.</li>
-                        <li>🤝 Respect your teachers, classmates, and school personnel.</li>
-                        <li>📵 Avoid using mobile phones during class without permission.</li>
-                        <li>📋 Follow school rules and regulations.</li>
-                        <li>📢 Check school announcements regularly.</li>
-                    </ol>
+                <div class="content-card reminder-guide">
+                    <h3>Daily School Reminders</h3>
+                    <ul>
+                        <li>Wear your school ID at all times.</li>
+                        <li>Follow the proper school uniform policy.</li>
+                        <li>Keep the classrooms and school surroundings clean.</li>
+                        <li>Be respectful to teachers, staff, and fellow students.</li>
+                        <li>Come to school on time.</li>
+                    </ul>
                 </div>
             </section>
 
             <section data-section="calendar" hidden>
-                <h1>🗓️ School Calendar</h1>
-                <p>Check school announcements, activities, and important dates.</p>
+                <h2 class="section-heading">📅 School Calendar</h2>
+                <p class="section-description">
+                    Check today's date, upcoming programs, announcements, and reminders.
+                </p>
 
                 <div class="calendar-card">
                     <div class="calendar-header">
-                        <button id="prevMonth" type="button">❮</button>
-                        <h2 id="calendarMonth">Month Year</h2>
-                        <button id="nextMonth" type="button">❯</button>
+                        <button type="button" id="prevMonth" aria-label="Previous month">❮</button>
+                        <h2 id="calendarMonth"></h2>
+                        <button type="button" id="nextMonth" aria-label="Next month">❯</button>
                     </div>
 
                     <div class="calendar-grid calendar-weekdays">
-                        <div>Sun</div>
-                        <div>Mon</div>
-                        <div>Tue</div>
-                        <div>Wed</div>
-                        <div>Thu</div>
-                        <div>Fri</div>
-                        <div>Sat</div>
+                        <span>Sun</span>
+                        <span>Mon</span>
+                        <span>Tue</span>
+                        <span>Wed</span>
+                        <span>Thu</span>
+                        <span>Fri</span>
+                        <span>Sat</span>
                     </div>
 
                     <div id="calendarDays" class="calendar-grid"></div>
+
+                    <div class="calendar-legend">
+                        <span><i class="legend-today"></i> Today</span>
+                        <span><i class="legend-event"></i> Notice or Event</span>
+                    </div>
                 </div>
 
-                <div class="content-card">
-                    <h3>📌 Events for Selected Date</h3>
-                    <div id="selectedDateEvents">Select a date to view events.</div>
+                <div class="content-card selected-events">
+                    <h3 id="selectedDateTitle">Today's Notices</h3>
+                    <div id="selectedDateEvents"></div>
+                </div>
+
+                <div class="content-card upcoming-card">
+                    <h3>🗓️ Upcoming Programs and Notices</h3>
+                    <p class="upcoming-description">
+                        Upcoming school activities, announcements, and reminders.
+                    </p>
+                    <div id="upcomingNotices"></div>
                 </div>
             </section>
 
             <section data-section="profile" hidden>
-                <h1>👤 My Student Profile</h1>
+                <h2 class="section-heading">👤 My Profile</h2>
 
                 <div class="profile-card">
-                    <div class="profile-picture-area">
-                        <img id="profilePicture" src="" alt="Student Profile Picture">
-                        <h2 id="profileName">Student</h2>
-                        <p id="profileEmail">Email not available</p>
+                    <div class="profile-avatar-area">
+                        <img id="profilePicture" alt="Profile picture" hidden>
+                        <div id="profileEmoji" class="profile-emoji">👤</div>
                     </div>
 
-                    <div class="content-card">
-                        <h3>🌸 Choose Your Avatar</h3>
-                        <div class="avatar-options">
-                            <button type="button" class="avatar-choice">🌸</button>
-                            <button type="button" class="avatar-choice">🐰</button>
-                            <button type="button" class="avatar-choice">🐱</button>
-                            <button type="button" class="avatar-choice">🧸</button>
-                            <button type="button" class="avatar-choice">🦋</button>
-                            <button type="button" class="avatar-choice">🌷</button>
-                        </div>
+                    <h2 id="profileName">Student</h2>
+                    <p id="profileEmail">No email available</p>
 
-                        <label for="profileUpload" class="upload-label">Upload Profile Photo</label>
-                        <input type="file" id="profileUpload" accept="image/*">
-                        <p class="small-note">Choose an image from your device. Maximum file size: 500 KB.</p>
+                    <label for="profileUpload" class="upload-btn">
+                        Upload Profile Photo
+                    </label>
+                    <input type="file" id="profileUpload" accept="image/*" hidden>
+
+                    <h3>Choose an Avatar</h3>
+
+                    <div class="avatar-options">
+                        <button type="button" class="avatar-choice" data-avatar="👩‍🎓">👩‍🎓</button>
+                        <button type="button" class="avatar-choice" data-avatar="👨‍🎓">👨‍🎓</button>
+                        <button type="button" class="avatar-choice" data-avatar="🌸">🌸</button>
+                        <button type="button" class="avatar-choice" data-avatar="🐻">🐻</button>
+                        <button type="button" class="avatar-choice" data-avatar="🐰">🐰</button>
+                        <button type="button" class="avatar-choice" data-avatar="🦋">🦋</button>
+                        <button type="button" class="avatar-choice" data-avatar="💗">💗</button>
+                        <button type="button" class="avatar-choice" data-avatar="⭐">⭐</button>
                     </div>
                 </div>
             </section>
 
             <section data-section="settings" hidden>
-                <h1>⚙️ Account Settings</h1>
-                <div class="content-card">
-                    <h3>Student Account Information</h3>
-                    <p><strong>Name:</strong> <span id="settingsName">Student</span></p>
-                    <p><strong>Email:</strong> <span id="settingsEmail">Email not available</span></p>
-                    <p class="small-note">Your account information comes from your registered login account.</p>
-                    <button id="settingsProfileBtn" type="button" class="pink-button">View My Profile</button>
+                <h2 class="section-heading">⚙️ Account Settings</h2>
+
+                <div class="content-card settings-card">
+                    <h3>Personal Information</h3>
+
+                    <label for="settingsName">Name</label>
+                    <input type="text" id="settingsName" readonly>
+
+                    <label for="settingsEmail">Email Address</label>
+                    <input type="email" id="settingsEmail" readonly>
+
+                    <p class="settings-note">
+                        Your account information comes from your registered login.
+                    </p>
+
+                    <button type="button" id="settingsProfileBtn" class="primary-btn">
+                        View My Profile
+                    </button>
                 </div>
             </section>
 
             <section data-section="why-choose" hidden>
-                <h1>🎓 Why Choose Leones National High School?</h1>
-                <p>🌸 Discover the learning opportunities and experiences waiting for you at LNHS!</p>
+                <h2 class="section-heading">💗 Why Choose LNHS?</h2>
 
                 <div class="content-card">
-                    <h3>📚 Our Educational Programs</h3>
-                    <h4>🏫 Junior High School</h4>
-                    <p>📖 Grade 7</p>
-                    <p>📖 Grade 8</p>
-                    <p>📖 Grade 9</p>
-                    <p>📖 Grade 10</p>
-
-                    <h4>🎓 Senior High School</h4>
-                    <p>👥 HUMSS – Humanities and Social Sciences</p>
-                    <p>🛠️ TVL – Technical-Vocational-Livelihood</p>
+                    <h3>📚 Learning Opportunities</h3>
+                    <p>LNHS provides learning opportunities for students from Grade 7 to Grade 10.</p>
                 </div>
 
                 <div class="content-card">
-                    <h3>💡 Learning Opportunities</h3>
-                    <ul>
-                        <li>📖 Develop your knowledge and skills.</li>
-                        <li>🎨 Explore your interests and talents.</li>
-                        <li>🏆 Participate in educational and extracurricular activities.</li>
-                    </ul>
+                    <h3>🎓 Senior High School Options</h3>
+                    <p>Students can explore the HUMSS and TVL strands based on their interests and goals.</p>
                 </div>
 
                 <div class="content-card">
                     <h3>🌱 Student Development</h3>
-                    <ul>
-                        <li>💪 Build confidence and leadership.</li>
-                        <li>🤝 Improve teamwork and communication.</li>
-                        <li>🚀 Prepare for future education and career opportunities.</li>
-                    </ul>
+                    <p>Students are encouraged to develop their knowledge, skills, confidence, and talents.</p>
                 </div>
 
                 <div class="content-card">
-                    <h3>❤️ Our School Community</h3>
-                    <ul>
-                        <li>👩‍🎓 Learn with fellow students.</li>
-                        <li>🫂 Build friendships.</li>
-                        <li>🏫 Grow in a supportive learning environment.</li>
-                    </ul>
+                    <h3>🏫 Our School Community</h3>
+                    <p>Be part of a school community where students can learn, participate, and grow together.</p>
                 </div>
 
-                <div class="content-card">
-                    <h3>🌸 Be Part of the Leonesian Community!</h3>
-                    <p>✨ Your dreams deserve a place to grow. Start your journey, discover your potential, and become part of the Leones National High School community!</p>
-                    <h3>💗 Be a proud Leonesian. Your journey starts here!</h3>
+                <div class="quote-box">
+                    "Your dreams deserve a place to grow. Keep learning, keep believing, and keep moving forward!" 💗
                 </div>
             </section>
 
         </main>
     </div>
 
-    <footer>
+    <footer class="footer">
         <p>© 2026 Leones National High School | Campus Notices Board</p>
     </footer>
 
