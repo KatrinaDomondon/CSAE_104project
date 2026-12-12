@@ -1,24 +1,68 @@
 
+const loadingSection = document.getElementById("loadingSection");
+const splashButtons = document.getElementById("splashButtons");
+
 const loginForm = document.getElementById("loginForm");
 const signupForm = document.getElementById("signupForm");
 const authMessage = document.getElementById("authMessage");
 
-const showSignupBtn = document.getElementById("showSignup");
-const showLoginBtn = document.getElementById("showLogin");
+// SHOW LOADING FIRST
 
-// SWITCH FORMS
+window.addEventListener("load", function() {
+    loadingSection.hidden = false;
+    splashButtons.hidden = true;
+    loginForm.hidden = true;
+    signupForm.hidden = true;
 
-showSignupBtn.addEventListener("click", function() {
+    setTimeout(function() {
+        loadingSection.hidden = true;
+        splashButtons.hidden = false;
+    }, 2000);
+});
+
+// SHOW LOGIN
+
+document.getElementById("openLogin").addEventListener("click", function() {
+    splashButtons.hidden = true;
+    loginForm.hidden = false;
+    signupForm.hidden = true;
+    authMessage.textContent = "";
+});
+
+// SHOW SIGN UP
+
+document.getElementById("openSignup").addEventListener("click", function() {
+    splashButtons.hidden = true;
+    signupForm.hidden = false;
+    loginForm.hidden = true;
+    authMessage.textContent = "";
+});
+
+// SWITCH BETWEEN FORMS
+
+document.getElementById("showSignup").addEventListener("click", function() {
     loginForm.hidden = true;
     signupForm.hidden = false;
     authMessage.textContent = "";
 });
 
-showLoginBtn.addEventListener("click", function() {
+document.getElementById("showLogin").addEventListener("click", function() {
     signupForm.hidden = true;
     loginForm.hidden = false;
     authMessage.textContent = "";
 });
+
+// BACK TO OPTIONS
+
+function backToOptions() {
+    loginForm.hidden = true;
+    signupForm.hidden = true;
+    splashButtons.hidden = false;
+    authMessage.textContent = "";
+}
+
+document.getElementById("backToOptions").addEventListener("click", backToOptions);
+document.getElementById("backToOptions2").addEventListener("click", backToOptions);
 
 // SHOW OR HIDE PASSWORD
 
@@ -56,7 +100,7 @@ signupForm.addEventListener("submit", function(event) {
         return;
     }
 
-    let users = JSON.parse(localStorage.getItem("lnhs-users") || "[]");
+    const users = JSON.parse(localStorage.getItem("lnhs-users") || "[]");
 
     const existingUser = users.find(user => user.email === email);
 
@@ -106,3 +150,4 @@ loginForm.addEventListener("submit", function(event) {
 
     window.location.href = "./index.html";
 });
+        
