@@ -51,7 +51,7 @@ body {
     z-index: -1;
 }
 
-/* DARK MODE BUTTON - TOP RIGHT */
+/* DARK MODE BUTTON */
 
 .dark-mode-btn {
     position: fixed;
@@ -211,7 +211,52 @@ body {
     font-size: 15px;
 }
 
-.auth-form button {
+/* PASSWORD CONTAINER */
+
+.password-container {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.password-container input {
+    width: 100%;
+    padding: 12px 50px 12px 12px;
+    box-sizing: border-box;
+}
+
+/* SHOW / HIDE PASSWORD BUTTON */
+
+.auth-form .toggle-password {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: transparent;
+    color: #bd5d8b;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 19px;
+    padding: 0;
+    margin: 0;
+    z-index: 5;
+    pointer-events: auto;
+}
+
+.auth-form .toggle-password:hover {
+    background: #fff0f6;
+}
+
+/* MAIN FORM BUTTON */
+
+.auth-form button[type="submit"] {
     background: #e88bb5;
     color: white;
     font-size: 15px;
@@ -220,6 +265,10 @@ body {
     border-radius: 8px;
     cursor: pointer;
     margin-top: 8px;
+}
+
+.auth-form button[type="submit"]:hover {
+    background: #d94f87;
 }
 
 .auth-link {
@@ -280,6 +329,10 @@ body {
     color: #f39ac3;
 }
 
+.auth-page.dark-mode .auth-card p {
+    color: #eeeeee;
+}
+
 .auth-page.dark-mode .auth-form input {
     background: #352c3b;
     color: white;
@@ -288,6 +341,14 @@ body {
 
 .auth-page.dark-mode .auth-form input::placeholder {
     color: #cccccc;
+}
+
+.auth-page.dark-mode .auth-form .toggle-password {
+    color: #f39ac3;
+}
+
+.auth-page.dark-mode .auth-form .toggle-password:hover {
+    background: #403548;
 }
 
 /* MOBILE RESPONSIVE */
@@ -311,28 +372,5 @@ body {
     .auth-card {
         padding: 25px 20px;
     }
-
-        }
-.password-container {
-    position: relative;
-    width: 100%;
-}
-
-.password-container input {
-    width: 100%;
-    padding-right: 45px;
-    box-sizing: border-box;
-}
-
-.toggle-password {
-    position: absolute;
-    right: 10px;
-    top: 50%;
-    transform: translateY(-50%);
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    padding: 5px;
-    font-size: 18px;
-}
-
+    }
+    
