@@ -2,30 +2,50 @@
 const loginForm = document.getElementById("loginForm");
 const loginMessage = document.getElementById("loginMessage");
 
+// LOGIN FUNCTION
+
 loginForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
     const email = document.getElementById("loginEmail").value.trim().toLowerCase();
     const password = document.getElementById("loginPassword").value;
 
-    const users = JSON.parse(localStorage.getItem("lnhs-users") || "[]");
+    let users = [];
+
+    try {
+        users = JSON.parse(localStorage.getItem("lnhs-users") || "[]");
+
+        if (!Array.isArray(users)) {
+            users = [];
+        }
+    } catch (error) {
+        users = [];
+    }
 
     const matchedUser = users.find(user =>
         user.email === email && user.password === password
     );
 
     if (!matchedUser) {
-        loginMessage.textContent = "Incorrect email or password. Please try again.";
+        loginMessage.textContent =
+            "Incorrect email or password. Please try again.";
         return;
     }
+
+    // SAVE LOGIN STATUS
 
     localStorage.setItem("lnhs-logged-in", "enabled");
     localStorage.setItem("lnhs-current-user", matchedUser.name);
 
-    loginMessage.textContent = "Login successful! Redirecting...";
+    loginMessage.textContent =
+        "Login successful! Redirecting...";
 
-    window.location.href = "./index.html";
+    // GO DIRECTLY TO DASHBOARD
+
+    window.location.replace("./index.html");
 });
+
+// SHOW / HIDE PASSWORD
 
 function togglePassword(inputId, button) {
     const passwordInput = document.getElementById(inputId);
