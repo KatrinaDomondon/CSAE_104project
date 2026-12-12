@@ -261,7 +261,6 @@ document.addEventListener("click", event => {
 
 const profileName = document.getElementById("profileName");
 const profileEmail = document.getElementById("profileEmail");
-const headerAvatar = document.getElementById("headerAvatar");
 
 const profilePicture = document.getElementById("profilePicture");
 const profileEmoji = document.getElementById("profileEmoji");
@@ -287,8 +286,6 @@ function updateProfileDisplay() {
 
     profileName.textContent = name;
     profileEmail.textContent = email;
-
-    headerAvatar.textContent = avatar;
 
     settingsName.value = name;
     settingsEmail.value = email;
@@ -678,4 +675,4 @@ const totalNoticeCount = notices.reduce(
 );
 
 console.log("Total Notices:", totalNoticeCount);
-    
+        
