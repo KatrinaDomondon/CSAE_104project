@@ -188,6 +188,7 @@ body {
     padding: 30px 25px;
     border-radius: 15px;
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    border: 1px solid #f5c4d9;
 }
 
 .auth-card h1 {
@@ -299,29 +300,89 @@ body {
     font-size: 14px;
 }
 
-/* DARK MODE BACKGROUND FOR WELCOME, LOGIN AND REGISTER */
+/* DARK MODE SUPPORT */
 
-body.dark-mode .splash-page,
-body.dark-mode .auth-page {
+/* DARK BACKGROUND PHOTO */
+
+body.dark-mode.auth-page,
+body.dark-mode.splash-page {
     background: #17131b;
     color: #eeeeee;
 }
 
-/* DARKEN THE LNHS BACKGROUND PHOTO */
-
-body.dark-mode .splash-page::before,
-body.dark-mode .auth-page::before {
+body.dark-mode.auth-page::before,
+body.dark-mode.splash-page::before {
     filter: brightness(0.20);
     opacity: 1;
 }
 
-/* DARK OVERLAY */
-
-body.dark-mode .splash-page::after,
-body.dark-mode .auth-page::after {
+body.dark-mode.auth-page::after,
+body.dark-mode.splash-page::after {
     background: rgba(23, 19, 27, 0.55);
 }
 
+/* DARK LOGIN AND REGISTER CARD */
+
+body.dark-mode.auth-page .auth-card {
+    background: #292330;
+    color: #eeeeee;
+    border: 1px solid #594457;
+}
+
+body.dark-mode.auth-page .auth-card h1,
+body.dark-mode.auth-page .auth-link {
+    color: #f39ac3;
+}
+
+body.dark-mode.auth-page .auth-card p,
+body.dark-mode.auth-page .auth-form label {
+    color: #eeeeee;
+}
+
+body.dark-mode.auth-page .auth-form input {
+    background: #352c3b;
+    color: white;
+    border-color: #bd6590;
+}
+
+body.dark-mode.auth-page .auth-form input::placeholder {
+    color: #cccccc;
+}
+
+body.dark-mode.auth-page .auth-form .toggle-password {
+    color: #f39ac3;
+}
+
+body.dark-mode.auth-page .auth-form .toggle-password:hover {
+    background: #403548;
+}
+
+body.dark-mode.auth-page .auth-message {
+    color: #f39ac3;
+}
+
+/* DARK HOMEPAGE CARD */
+
+body.dark-mode.splash-page .splash-card {
+    background: #292330;
+    color: #eeeeee;
+    border-color: #594457;
+}
+
+body.dark-mode.splash-page .splash-card h1,
+body.dark-mode.splash-page .splash-card h2,
+body.dark-mode.splash-page .ready-message {
+    color: #f39ac3;
+}
+
+body.dark-mode.splash-page .splash-card p {
+    color: #eeeeee;
+}
+
+body.dark-mode.splash-page .dark-mode-btn {
+    background: #f39ac3;
+    color: #292330;
+}
 
 /* MOBILE RESPONSIVE */
 
@@ -344,4 +405,4 @@ body.dark-mode .auth-page::after {
     .auth-card {
         padding: 25px 20px;
     }
-}
+    }
