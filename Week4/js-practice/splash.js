@@ -1,37 +1,23 @@
+const darkModeBtn = document.getElementById("darkModeBtn");  function applyDarkMode() {
+const savedMode = localStorage.getItem("lnhs-dark-mode");
 
-const darkModeBtn = document.getElementById("darkModeBtn");
+document.body.classList.toggle("dark-mode", savedMode === "enabled");  
 
-function applyDarkMode() {
-    const savedMode = localStorage.getItem("lnhs-dark-mode");
+darkModeBtn.textContent =  
+    savedMode === "enabled" ? "☀️ Light Mode" : "🌙 Dark Mode";
 
-    document.body.classList.toggle("dark-mode", savedMode === "enabled");
-
-    darkModeBtn.textContent =
-        savedMode === "enabled" ? "☀️ Light Mode" : "🌙 Dark Mode";
 }
 
 applyDarkMode();
 
 darkModeBtn.addEventListener("click", function() {
-    const enabled = !document.body.classList.contains("dark-mode");
+const enabled = !document.body.classList.contains("dark-mode");
 
-    document.body.classList.toggle("dark-mode", enabled);
+document.body.classList.toggle("dark-mode", enabled);  
 
-    localStorage.setItem(
-        "lnhs-dark-mode",
-        enabled ? "enabled" : "disabled"
-    );
+localStorage.setItem("lnhs-dark-mode", enabled ? "enabled" : "disabled");  
 
-    darkModeBtn.textContent =
-        enabled ? "☀️ Light Mode" : "🌙 Dark Mode";
+darkModeBtn.textContent =  
+    enabled ? "☀️ Light Mode" : "🌙 Dark Mode";
+
 });
-
-// LOADING ANIMATION
-
-const loadingSection = document.getElementById("loadingSection");
-const splashButtons = document.getElementById("splashButtons");
-
-setTimeout(function() {
-    loadingSection.hidden = true;
-    splashButtons.hidden = false;
-}, 2000);
