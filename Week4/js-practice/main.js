@@ -54,7 +54,6 @@ const reminderList = document.getElementById("reminderList");
 const globalSearch = document.getElementById("globalSearch");
 const searchResultMessage = document.getElementById("searchResultMessage");
 
-const profileDropdown = document.getElementById("profileDropdown");
 const notificationDropdown = document.getElementById("notificationDropdown");
 
 /* SAFE TEXT */
@@ -76,7 +75,6 @@ function escapeHTML(value) {
 /* SECTION NAVIGATION */
 
 function closeDropdowns() {
-    profileDropdown.hidden = true;
     notificationDropdown.hidden = true;
 }
 
@@ -251,23 +249,6 @@ notificationBtn.addEventListener("click", () => {
     notificationDropdown.hidden = !willOpen;
 });
 
-/* PROFILE DROPDOWN */
-
-const profileMenuBtn = document.getElementById("profileMenuBtn");
-
-profileMenuBtn.addEventListener("click", () => {
-    const willOpen = profileDropdown.hidden;
-
-    closeDropdowns();
-    profileDropdown.hidden = !willOpen;
-});
-
-document.querySelectorAll("[data-profile-view]").forEach(button => {
-    button.addEventListener("click", () => {
-        showSection(button.dataset.profileView);
-    });
-});
-
 /* CLOSE DROPDOWNS WHEN CLICKING OUTSIDE */
 
 document.addEventListener("click", event => {
@@ -280,7 +261,6 @@ document.addEventListener("click", event => {
 
 const profileName = document.getElementById("profileName");
 const profileEmail = document.getElementById("profileEmail");
-const headerProfileName = document.getElementById("headerProfileName");
 const headerAvatar = document.getElementById("headerAvatar");
 
 const profilePicture = document.getElementById("profilePicture");
@@ -308,7 +288,6 @@ function updateProfileDisplay() {
     profileName.textContent = name;
     profileEmail.textContent = email;
 
-    headerProfileName.textContent = name;
     headerAvatar.textContent = avatar;
 
     settingsName.value = name;
@@ -399,11 +378,9 @@ const selectedDateTitle = document.getElementById("selectedDateTitle");
 const selectedDateEvents = document.getElementById("selectedDateEvents");
 const upcomingNotices = document.getElementById("upcomingNotices");
 
-// Get today's date from the device.
 const today = new Date();
 today.setHours(0, 0, 0, 0);
 
-// Start the calendar at the current month and year.
 let calendarDate = new Date(
     today.getFullYear(),
     today.getMonth(),
@@ -419,7 +396,6 @@ function parseNoticeDate(dateText) {
 
     const text = String(dateText).trim();
 
-    // Handle YYYY-MM-DD without timezone shifting.
     const isoMatch = text.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
 
     if (isoMatch) {
@@ -439,7 +415,6 @@ function parseNoticeDate(dateText) {
         return date;
     }
 
-    // Handle readable dates such as Dec 8, 2026.
     const parsed = new Date(text);
 
     if (Number.isNaN(parsed.getTime())) {
@@ -519,14 +494,12 @@ function renderCalendar() {
     const firstDay = new Date(year, month, 1).getDay();
     const daysInMonth = new Date(year, month + 1, 0).getDate();
 
-    // Empty spaces before the first day.
     for (let i = 0; i < firstDay; i++) {
         const emptyDay = document.createElement("div");
         emptyDay.className = "calendar-day empty";
         calendarDays.appendChild(emptyDay);
     }
 
-    // Create the days of the current month.
     for (let day = 1; day <= daysInMonth; day++) {
         const date = new Date(year, month, day);
         const button = document.createElement("button");
@@ -535,18 +508,15 @@ function renderCalendar() {
         button.className = "calendar-day";
         button.textContent = day;
 
-        // Highlight today's date.
         if (sameDate(date, today)) {
             button.classList.add("today");
             button.title = "Today";
         }
 
-        // Highlight the selected date.
         if (sameDate(date, selectedDate)) {
             button.classList.add("selected");
         }
 
-        // Add a dot to every date with a campus notice.
         if (getEventsForDate(date).length > 0) {
             button.classList.add("has-event");
             button.title = "Has campus notices or events";
@@ -673,7 +643,9 @@ campusDarkModeBtn.addEventListener("click", () => {
 
 /* LOGOUT */
 
-document.getElementById("dropdownLogoutBtn").addEventListener("click", () => {
+const profileMenuBtn = document.getElementById("profileMenuBtn");
+
+profileMenuBtn.addEventListener("click", () => {
     const confirmLogout = confirm("Are you sure you want to log out?");
 
     if (!confirmLogout) return;
@@ -706,3 +678,4 @@ const totalNoticeCount = notices.reduce(
 );
 
 console.log("Total Notices:", totalNoticeCount);
+    
