@@ -4,172 +4,18 @@ import { notices } from "./notices.js";
 console.log("MAIN JS IS RUNNING!");
 console.log("Notices loaded:", notices);
 
-// LOADING AND AUTHENTICATION
+// CHECK LOGIN STATUS
 
-const portalGate = document.getElementById("portalGate");
-const loadingScreen = document.getElementById("loadingScreen");
-const authScreen = document.getElementById("authScreen");
 const campusDashboard = document.getElementById("campusDashboard");
 
-const signupForm = document.getElementById("signupForm");
-const loginForm = document.getElementById("loginForm");
+const isLoggedIn =
+    localStorage.getItem("lnhs-logged-in") === "enabled";
 
-const showLoginBtn = document.getElementById("showLogin");
-const showSignupBtn = document.getElementById("showSignup");
-
-const authMessage = document.getElementById("authMessage");
-
-function showLoginScreen() {
-    authScreen.hidden = false;
-    signupForm.hidden = true;
-    loginForm.hidden = false;
-    authMessage.textContent = "";
-}
-
-function showSignupScreen() {
-    authScreen.hidden = false;
-    signupForm.hidden = false;
-    loginForm.hidden = true;
-    authMessage.textContent = "";
-}
-
-function enterDashboard() {
-    portalGate.hidden = true;
+if (!isLoggedIn) {
+    window.location.replace("./splash.html");
+} else {
     campusDashboard.hidden = false;
-
-    showSection("overview");
-    updateCampusTheme();
 }
-
-// SHOW LOADING SCREEN FIRST
-
-campusDashboard.hidden = true;
-portalGate.hidden = false;
-loadingScreen.hidden = false;
-authScreen.hidden = true;
-
-setTimeout(function() {
-    loadingScreen.hidden = true;
-    showLoginScreen();
-}, 1800);
-
-// SWITCH BETWEEN LOGIN AND SIGN UP
-
-showLoginBtn.addEventListener("click", showLoginScreen);
-showSignupBtn.addEventListener("click", showSignupScreen);
-
-// SHOW OR HIDE PASSWORD
-
-document.querySelectorAll(".toggle-password").forEach(button => {
-    button.addEventListener("click", function() {
-        const input = document.getElementById(this.dataset.target);
-
-        if (input.type === "password") {
-            input.type = "text";
-            this.textContent = "🙈";
-            this.setAttribute("aria-label", "Hide password");
-        } else {
-            input.type = "password";
-            this.textContent = "👁";
-            this.setAttribute("aria-label", "Show password");
-        }
-    });
-});
-
-// SIGN UP
-
-signupForm.addEventListener("submit", function(event) {
-    event.preventDefault();
-
-    const name = document.getElementById("signupName").value.trim();
-    const email = document.getElementById("signupEmail").value.trim().toLowerCase();
-    const password = document.getElementById("signupPassword").value;
-    const confirmPassword = document.getElementById("confirmPassword").value;
-
-    if (password.length < 6) {
-        authMessage.textContent =
-            "Password must have at least 6 characters.";
-        return;
-    }
-
-    if (password !== confirmPassword) {
-        authMessage.textContent = "Passwords do not match.";
-        return;
-    }
-
-    let users = [];
-
-    try {
-        users = JSON.parse(localStorage.getItem("lnhs-users") || "[]");
-
-        if (!Array.isArray(users)) {
-            users = [];
-        }
-    } catch (error) {
-        users = [];
-    }
-
-    const existingUser = users.find(user => user.email === email);
-
-    if (existingUser) {
-        authMessage.textContent =
-            "This email is already registered. Please log in.";
-        return;
-    }
-
-    users.push({
-        name: name,
-        email: email,
-        password: password
-    });
-
-    localStorage.setItem("lnhs-users", JSON.stringify(users));
-
-    signupForm.reset();
-
-    showLoginScreen();
-
-    authMessage.textContent =
-        "Account created successfully! Please log in.";
-});
-
-// LOG IN
-
-loginForm.addEventListener("submit", function(event) {
-    event.preventDefault();
-
-    const email = document.getElementById("loginEmail").value.trim().toLowerCase();
-    const password = document.getElementById("loginPassword").value;
-
-    let users = [];
-
-    try {
-        users = JSON.parse(localStorage.getItem("lnhs-users") || "[]");
-
-        if (!Array.isArray(users)) {
-            users = [];
-        }
-    } catch (error) {
-        users = [];
-    }
-
-    const matchedUser = users.find(user =>
-        user.email === email && user.password === password
-    );
-
-    if (!matchedUser) {
-        authMessage.textContent =
-            "Incorrect email or password. Please try again.";
-        return;
-    }
-
-    localStorage.setItem("lnhs-authenticated", "true");
-    localStorage.setItem("lnhs-current-user", matchedUser.name);
-
-    loginForm.reset();
-
-    enterDashboard();
-});
 
 // DASHBOARD NAVIGATION
 
@@ -188,6 +34,8 @@ function showSection(viewName) {
         );
     });
 }
+
+showSection("overview");
 
 menuLinks.forEach(link => {
     link.addEventListener("click", function(event) {
@@ -352,7 +200,8 @@ if (exploreBtn) {
 
 // DARK MODE
 
-const campusDarkModeBtn = document.getElementById("campusDarkModeBtn");
+const campusDarkModeBtn =
+    document.getElementById("campusDarkModeBtn");
 
 function updateCampusTheme() {
     const savedMode = localStorage.getItem("lnhs-dark-mode");
@@ -364,7 +213,9 @@ function updateCampusTheme() {
 
     if (campusDarkModeBtn) {
         campusDarkModeBtn.textContent =
-            savedMode === "enabled" ? "☀️ Light Mode" : "🌙 Dark Mode";
+            savedMode === "enabled"
+                ? "☀️ Light Mode"
+                : "🌙 Dark Mode";
     }
 }
 
@@ -372,7 +223,8 @@ updateCampusTheme();
 
 if (campusDarkModeBtn) {
     campusDarkModeBtn.addEventListener("click", function() {
-        const enabled = !document.body.classList.contains("dark-mode");
+        const enabled =
+            !document.body.classList.contains("dark-mode");
 
         document.body.classList.toggle("dark-mode", enabled);
 
@@ -392,24 +244,14 @@ const logoutBtn = document.getElementById("logoutBtn");
 
 if (logoutBtn) {
     logoutBtn.addEventListener("click", function() {
-        const confirmLogout = confirm("Are you sure you want to log out?");
+        const confirmLogout =
+            confirm("Are you sure you want to log out?");
 
         if (confirmLogout) {
-            localStorage.removeItem("lnhs-authenticated");
+            localStorage.removeItem("lnhs-logged-in");
             localStorage.removeItem("lnhs-current-user");
 
-            campusDashboard.hidden = true;
-            portalGate.hidden = false;
-
-            loadingScreen.hidden = false;
-            authScreen.hidden = true;
-
-            loginForm.reset();
-
-            setTimeout(function() {
-                loadingScreen.hidden = true;
-                showLoginScreen();
-            }, 1800);
+            window.location.replace("./splash.html");
         }
     });
 }
@@ -431,7 +273,11 @@ const activities = notices.filter(notice =>
 
 console.log("School Activities:", activities);
 
-const total = notices.reduce((count, notice) => count + 1, 0);
+const total = notices.reduce(
+    (count, notice) => count + 1,
+    0
+);
+
 console.log("Total Notices:", total);
 
 if (notices.length > 0) {
@@ -446,3 +292,4 @@ console.log("Number of notices:", notices.length);
 console.log("Number of activities:", totalActivities);
 console.log("Number of reminders:", totalReminders);
 console.log("All notices:", notices);
+    
