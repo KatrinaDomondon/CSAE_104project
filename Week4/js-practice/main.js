@@ -8,16 +8,45 @@ console.log("Notices loaded:", notices);
 
 const campusDashboard = document.getElementById("campusDashboard");
 
-const isLoggedIn =
-    localStorage.getItem("lnhs-logged-in") === "enabled";
-
-if (!isLoggedIn) {
+if (localStorage.getItem("lnhs-logged-in") !== "enabled") {
     window.location.replace("./splash.html");
 } else {
     campusDashboard.hidden = false;
 }
 
-// DASHBOARD NAVIGATION
+// HELPER FUNCTIONS
+
+function getCurrentUser() {
+    const rawUser = localStorage.getItem("lnhs-current-user");
+
+    if (!rawUser) return {};
+
+    try {
+        const user = JSON.parse(rawUser);
+        return typeof user === "object" && user !== null
+            ? user
+            : { name: String(user) };
+    } catch {
+        return { name: rawUser };
+    }
+}
+
+const currentUser = getCurrentUser();
+
+const studentName =
+    currentUser.name ||
+    currentUser.fullName ||
+    currentUser.username ||
+    currentUser.email ||
+    "Student";
+
+const studentEmail = currentUser.email || "Email not available";
+
+function getCategory(notice) {
+    return String(notice.category || "").trim().toLowerCase();
+}
+
+// NAVIGATION
 
 const menuLinks = document.querySelectorAll(".menu-link");
 const sections = document.querySelectorAll("[data-section]");
@@ -33,9 +62,10 @@ function showSection(viewName) {
             link.dataset.view === viewName
         );
     });
-}
 
-showSection("overview");
+    document.getElementById("profileDropdown").hidden = true;
+    document.getElementById("notificationDropdown").hidden = true;
+}
 
 menuLinks.forEach(link => {
     link.addEventListener("click", function(event) {
@@ -44,23 +74,25 @@ menuLinks.forEach(link => {
     });
 });
 
-// CREATE NOTICE CARD
+showSection("overview");
+
+// NOTICE CARDS
 
 function createNoticeCard(notice) {
     const card = document.createElement("div");
     card.className = "notice-card";
 
     const title = document.createElement("h3");
-    title.textContent = notice.title;
+    title.textContent = notice.title || "Untitled Notice";
 
     const category = document.createElement("p");
-    category.textContent = "Category: " + notice.category;
+    category.textContent = "Category: " + (notice.category || "General");
 
     const date = document.createElement("p");
-    date.textContent = "Date: " + notice.date;
+    date.textContent = "Date: " + (notice.date || "Date not specified");
 
     const description = document.createElement("p");
-    description.textContent = notice.description;
+    description.textContent = notice.description || "";
 
     card.append(title, category, date, description);
 
@@ -71,9 +103,6 @@ function createNoticeCard(notice) {
 
 function displayNotices(items) {
     const noticeList = document.getElementById("noticeList");
-
-    if (!noticeList) return;
-
     noticeList.innerHTML = "";
 
     if (items.length === 0) {
@@ -90,13 +119,10 @@ function displayNotices(items) {
 
 function displayActivities() {
     const activityList = document.getElementById("activityList");
-
-    if (!activityList) return;
-
     activityList.innerHTML = "";
 
     const activities = notices.filter(notice =>
-        notice.category.trim().toLowerCase() === "activities"
+        getCategory(notice) === "activities"
     );
 
     if (activities.length === 0) {
@@ -113,13 +139,10 @@ function displayActivities() {
 
 function displayReminders() {
     const reminderList = document.getElementById("reminderList");
-
-    if (!reminderList) return;
-
     reminderList.innerHTML = "";
 
     const reminders = notices.filter(notice =>
-        notice.category.trim().toLowerCase() === "reminders"
+        getCategory(notice) === "reminders"
     );
 
     if (reminders.length === 0) {
@@ -132,131 +155,401 @@ function displayReminders() {
     });
 }
 
-// LOAD NOTICE CONTENT
-
 displayNotices(notices);
 displayActivities();
 displayReminders();
 
 // DASHBOARD TOTALS
 
-const totalNotices = notices.length;
-
 const totalActivities = notices.filter(notice =>
-    notice.category.trim().toLowerCase() === "activities"
+    getCategory(notice) === "activities"
 ).length;
 
 const totalReminders = notices.filter(notice =>
-    notice.category.trim().toLowerCase() === "reminders"
+    getCategory(notice) === "reminders"
 ).length;
 
-const noticeCount = document.getElementById("totalNotices");
-const activityCount = document.getElementById("totalActivities");
-const reminderCount = document.getElementById("totalReminders");
+document.getElementById("totalNotices").textContent = notices.length;
+document.getElementById("totalActivities").textContent = totalActivities;
+document.getElementById("totalReminders").textContent = totalReminders;
 
-if (noticeCount) {
-    noticeCount.textContent = totalNotices;
-}
+// GLOBAL SEARCH
 
-if (activityCount) {
-    activityCount.textContent = totalActivities;
-}
+const globalSearch = document.getElementById("globalSearch");
 
-if (reminderCount) {
-    reminderCount.textContent = totalReminders;
-}
+globalSearch.addEventListener("input", function() {
+    const searchText = this.value.trim().toLowerCase();
 
-console.log("Total Notices:", totalNotices);
-console.log("Total Activities:", totalActivities);
-console.log("Total Reminders:", totalReminders);
-
-// SEARCH NOTICES
-
-const searchInput = document.getElementById("searchInput");
-
-if (searchInput) {
-    searchInput.addEventListener("input", function() {
-        const searchText = this.value.toLowerCase();
-
-        const filteredNotices = notices.filter(notice =>
-            notice.title.toLowerCase().includes(searchText) ||
-            notice.category.toLowerCase().includes(searchText) ||
-            notice.description.toLowerCase().includes(searchText)
+    const filteredNotices = notices.filter(notice => {
+        return (
+            String(notice.title || "").toLowerCase().includes(searchText) ||
+            String(notice.category || "").toLowerCase().includes(searchText) ||
+            String(notice.description || "").toLowerCase().includes(searchText) ||
+            String(notice.date || "").toLowerCase().includes(searchText)
         );
+    });
 
-        displayNotices(filteredNotices);
+    showSection("notices");
+    displayNotices(filteredNotices);
+});
+
+// EXPLORE NOTICES
+
+document.getElementById("exploreBtn").addEventListener("click", function() {
+    globalSearch.value = "";
+    displayNotices(notices);
+    showSection("notices");
+});
+
+// NOTIFICATIONS
+
+const notificationBtn = document.getElementById("notificationBtn");
+const notificationDropdown = document.getElementById("notificationDropdown");
+const notificationList = document.getElementById("notificationList");
+
+function loadNotifications() {
+    notificationList.innerHTML = "";
+
+    if (notices.length === 0) {
+        notificationList.textContent = "No new announcements.";
+        return;
+    }
+
+    notices.slice(-5).reverse().forEach(notice => {
+        const item = document.createElement("button");
+        item.type = "button";
+        item.className = "notification-item";
+
+        const title = document.createElement("strong");
+        title.textContent = notice.title || "School Announcement";
+
+        const date = document.createElement("small");
+        date.textContent = notice.date || "Date not specified";
+
+        item.append(title, date);
+
+        item.addEventListener("click", function() {
+            globalSearch.value = "";
+            displayNotices(notices);
+            showSection("notices");
+        });
+
+        notificationList.appendChild(item);
     });
 }
 
-// EXPLORE NOTICES BUTTON
+loadNotifications();
 
-const exploreBtn = document.getElementById("exploreBtn");
+notificationBtn.addEventListener("click", function() {
+    notificationDropdown.hidden = !notificationDropdown.hidden;
+    document.getElementById("profileDropdown").hidden = true;
+});
 
-if (exploreBtn) {
-    exploreBtn.addEventListener("click", function() {
-        showSection("notices");
+// PROFILE MENU
+
+const profileMenuBtn = document.getElementById("profileMenuBtn");
+const profileDropdown = document.getElementById("profileDropdown");
+
+profileMenuBtn.addEventListener("click", function() {
+    profileDropdown.hidden = !profileDropdown.hidden;
+    notificationDropdown.hidden = true;
+});
+
+document.querySelectorAll("[data-profile-view]").forEach(button => {
+    button.addEventListener("click", function() {
+        showSection(this.dataset.profileView);
+        updateProfile();
+    });
+});
+
+// CLOSE DROPDOWNS WHEN CLICKING OUTSIDE
+
+document.addEventListener("click", function(event) {
+    if (!event.target.closest(".dropdown-container")) {
+        profileDropdown.hidden = true;
+        notificationDropdown.hidden = true;
+    }
+});
+
+// PROFILE INFORMATION
+
+const profilePicture = document.getElementById("profilePicture");
+const profileName = document.getElementById("profileName");
+const profileEmail = document.getElementById("profileEmail");
+
+function getProfileStorageKey() {
+    const accountKey = currentUser.email || currentUser.username || studentName;
+    return "lnhs-profile-" + String(accountKey).toLowerCase();
+}
+
+function updateProfile() {
+    profileName.textContent = studentName;
+    profileEmail.textContent = studentEmail;
+
+    document.getElementById("settingsName").textContent = studentName;
+    document.getElementById("settingsEmail").textContent = studentEmail;
+
+    const savedProfile = localStorage.getItem(getProfileStorageKey());
+
+    if (savedProfile) {
+        profilePicture.src = savedProfile;
+    } else {
+        profilePicture.src = "data:image/svg+xml," +
+            encodeURIComponent(
+                '<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150"><rect width="100%" height="100%" fill="#f7c4da"/><text x="50%" y="55%" font-size="70" text-anchor="middle">🌸</text></svg>'
+            );
+    }
+}
+
+updateProfile();
+
+// AVATAR CHOICES
+
+document.querySelectorAll(".avatar-choice").forEach(button => {
+    button.addEventListener("click", function() {
+        const emoji = this.textContent;
+
+        const avatar = "data:image/svg+xml," +
+            encodeURIComponent(
+                `<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150"><rect width="100%" height="100%" rx="75" fill="#f7c4da"/><text x="50%" y="58%" font-size="85" text-anchor="middle">${emoji}</text></svg>`
+            );
+
+        try {
+            localStorage.setItem(getProfileStorageKey(), avatar);
+            profilePicture.src = avatar;
+        } catch {
+            alert("Unable to save this avatar. Please try again.");
+        }
+    });
+});
+
+// UPLOAD PROFILE PHOTO
+
+document.getElementById("profileUpload").addEventListener("change", function() {
+    const file = this.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        alert("Please choose an image file.");
+        this.value = "";
+        return;
+    }
+
+    if (file.size > 500 * 1024) {
+        alert("Please choose an image smaller than 500 KB.");
+        this.value = "";
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(event) {
+        try {
+            localStorage.setItem(
+                getProfileStorageKey(),
+                event.target.result
+            );
+
+            profilePicture.src = event.target.result;
+            alert("Profile photo updated!");
+        } catch {
+            alert("Unable to save the photo. Try a smaller image.");
+        }
+    };
+
+    reader.readAsDataURL(file);
+});
+
+// ACCOUNT SETTINGS BUTTON
+
+document.getElementById("settingsProfileBtn").addEventListener("click", function() {
+    showSection("profile");
+    updateProfile();
+});
+
+// CALENDAR
+
+let calendarDate = new Date();
+let selectedCalendarDate = new Date(
+    calendarDate.getFullYear(),
+    calendarDate.getMonth(),
+    calendarDate.getDate()
+);
+
+const calendarMonth = document.getElementById("calendarMonth");
+const calendarDays = document.getElementById("calendarDays");
+const selectedDateEvents = document.getElementById("selectedDateEvents");
+
+function parseNoticeDate(dateText) {
+    if (!dateText) return null;
+
+    const parsed = new Date(dateText);
+
+    if (!Number.isNaN(parsed.getTime())) {
+        return new Date(
+            parsed.getFullYear(),
+            parsed.getMonth(),
+            parsed.getDate()
+        );
+    }
+
+    return null;
+}
+
+function sameDay(first, second) {
+    return first.getFullYear() === second.getFullYear() &&
+        first.getMonth() === second.getMonth() &&
+        first.getDate() === second.getDate();
+}
+
+function displaySelectedDateEvents() {
+    selectedDateEvents.innerHTML = "";
+
+    const events = notices.filter(notice => {
+        const noticeDate = parseNoticeDate(notice.date);
+        return noticeDate && sameDay(noticeDate, selectedCalendarDate);
+    });
+
+    const heading = document.createElement("p");
+    heading.textContent = selectedCalendarDate.toLocaleDateString(
+        "en-US",
+        { month: "long", day: "numeric", year: "numeric" }
+    );
+
+    selectedDateEvents.appendChild(heading);
+
+    if (events.length === 0) {
+        const message = document.createElement("p");
+        message.textContent = "No events or notices for this date.";
+        selectedDateEvents.appendChild(message);
+        return;
+    }
+
+    events.forEach(notice => {
+        selectedDateEvents.appendChild(createNoticeCard(notice));
     });
 }
+
+function renderCalendar() {
+    calendarDays.innerHTML = "";
+
+    const year = calendarDate.getFullYear();
+    const month = calendarDate.getMonth();
+
+    calendarMonth.textContent = calendarDate.toLocaleDateString(
+        "en-US",
+        { month: "long", year: "numeric" }
+    );
+
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+    for (let i = 0; i < firstDay; i++) {
+        const blank = document.createElement("div");
+        blank.className = "calendar-day empty-day";
+        calendarDays.appendChild(blank);
+    }
+
+    for (let day = 1; day <= daysInMonth; day++) {
+        const date = new Date(year, month, day);
+        const cell = document.createElement("button");
+
+        cell.type = "button";
+        cell.className = "calendar-day";
+        cell.textContent = day;
+
+        if (sameDay(date, new Date())) {
+            cell.classList.add("today");
+        }
+
+        if (sameDay(date, selectedCalendarDate)) {
+            cell.classList.add("selected-day");
+        }
+
+        const hasEvent = notices.some(notice => {
+            const noticeDate = parseNoticeDate(notice.date);
+            return noticeDate && sameDay(noticeDate, date);
+        });
+
+        if (hasEvent) {
+            cell.classList.add("has-event");
+            cell.title = "Has a school notice or event";
+        }
+
+        cell.addEventListener("click", function() {
+            selectedCalendarDate = date;
+            renderCalendar();
+            displaySelectedDateEvents();
+        });
+
+        calendarDays.appendChild(cell);
+    }
+
+    displaySelectedDateEvents();
+}
+
+document.getElementById("prevMonth").addEventListener("click", function() {
+    calendarDate.setMonth(calendarDate.getMonth() - 1);
+    renderCalendar();
+});
+
+document.getElementById("nextMonth").addEventListener("click", function() {
+    calendarDate.setMonth(calendarDate.getMonth() + 1);
+    renderCalendar();
+});
+
+renderCalendar();
 
 // DARK MODE
 
-const campusDarkModeBtn =
-    document.getElementById("campusDarkModeBtn");
+const campusDarkModeBtn = document.getElementById("campusDarkModeBtn");
 
 function updateCampusTheme() {
-    const savedMode = localStorage.getItem("lnhs-dark-mode");
+    const enabled = localStorage.getItem("lnhs-dark-mode") === "enabled";
 
-    document.body.classList.toggle(
-        "dark-mode",
-        savedMode === "enabled"
-    );
+    document.body.classList.toggle("dark-mode", enabled);
 
-    if (campusDarkModeBtn) {
-        campusDarkModeBtn.textContent =
-            savedMode === "enabled"
-                ? "☀️ Light Mode"
-                : "🌙 Dark Mode";
-    }
+    campusDarkModeBtn.textContent = enabled
+        ? "☀️ Light Mode"
+        : "🌙 Dark Mode";
 }
 
 updateCampusTheme();
 
-if (campusDarkModeBtn) {
-    campusDarkModeBtn.addEventListener("click", function() {
-        const enabled =
-            !document.body.classList.contains("dark-mode");
+campusDarkModeBtn.addEventListener("click", function() {
+    const enabled = !document.body.classList.contains("dark-mode");
 
-        document.body.classList.toggle("dark-mode", enabled);
+    document.body.classList.toggle("dark-mode", enabled);
 
-        localStorage.setItem(
-            "lnhs-dark-mode",
-            enabled ? "enabled" : "disabled"
-        );
+    localStorage.setItem(
+        "lnhs-dark-mode",
+        enabled ? "enabled" : "disabled"
+    );
 
-        campusDarkModeBtn.textContent =
-            enabled ? "☀️ Light Mode" : "🌙 Dark Mode";
-    });
-}
+    updateCampusTheme();
+});
 
 // LOGOUT
 
-const logoutBtn = document.getElementById("logoutBtn");
-
-if (logoutBtn) {
-    logoutBtn.addEventListener("click", function() {
-        const confirmLogout =
-            confirm("Are you sure you want to log out?");
-
-        if (confirmLogout) {
-            localStorage.removeItem("lnhs-logged-in");
-            localStorage.removeItem("lnhs-current-user");
-
-            window.location.replace("./splash.html");
-        }
-    });
+function logout() {
+    if (confirm("Are you sure you want to log out?")) {
+        localStorage.removeItem("lnhs-logged-in");
+        localStorage.removeItem("lnhs-current-user");
+        window.location.replace("./splash.html");
+    }
 }
 
-// ORIGINAL CONSOLE PRACTICE
+document.getElementById("dropdownLogoutBtn").addEventListener("click", logout);
+
+// ORIGINAL LOGOUT BUTTON SUPPORT
+const oldLogoutButton = document.getElementById("logoutBtn");
+
+if (oldLogoutButton) {
+    oldLogoutButton.addEventListener("click", logout);
+}
+
+// CONSOLE PRACTICE
 
 const welcomeMessage = () => {
     console.log("Welcome to LNHS Campus Notices Board!");
@@ -268,16 +561,12 @@ const noticeTitles = notices.map(notice => notice.title);
 console.log("Notice Titles:", noticeTitles);
 
 const activities = notices.filter(notice =>
-    notice.category.trim().toLowerCase() === "activities"
+    getCategory(notice) === "activities"
 );
 
 console.log("School Activities:", activities);
 
-const total = notices.reduce(
-    (count, notice) => count + 1,
-    0
-);
-
+const total = notices.reduce(count => count + 1, 0);
 console.log("Total Notices:", total);
 
 if (notices.length > 0) {
@@ -291,5 +580,3 @@ console.log("Copied Notices:", copiedNotices);
 console.log("Number of notices:", notices.length);
 console.log("Number of activities:", totalActivities);
 console.log("Number of reminders:", totalReminders);
-console.log("All notices:", notices);
-    
