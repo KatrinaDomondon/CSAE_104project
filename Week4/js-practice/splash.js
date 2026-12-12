@@ -47,3 +47,11 @@ window.addEventListener("load", function() {
     }, 2000);
 
 });
+/* APPLY SAVED DARK MODE */
+
+function applySavedTheme() {
+    const isDark = localStorage.getItem("lnhs-dark-mode") === "enabled";
+    document.body.classList.toggle("dark-mode", isDark);
+}
+
+applySavedTheme();
