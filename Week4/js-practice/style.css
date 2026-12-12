@@ -16,6 +16,176 @@ body {
     min-height: 100vh;
 }
 
+/* LOADING AND LOGIN BACKGROUND */
+
+#portalGate {
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(255, 235, 245, 0.82), rgba(255, 235, 245, 0.82)),
+        url("./LNHS.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.gate-screen {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+}
+
+.gate-card {
+    width: 100%;
+    max-width: 480px;
+    background: rgba(255, 255, 255, 0.96);
+    border: 2px solid #f7c4da;
+    border-radius: 22px;
+    padding: 35px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(160, 70, 110, 0.18);
+}
+
+.loading-card img {
+    width: 115px;
+    height: 115px;
+    object-fit: contain;
+    margin-bottom: 25px;
+}
+
+.loading-card h2 {
+    color: #c65387;
+    font-size: 21px;
+    margin-top: 20px;
+}
+
+.loading-card p {
+    color: #bd6590;
+    margin-top: 12px;
+}
+
+.loader {
+    width: 45px;
+    height: 45px;
+    border: 5px solid #f7c4da;
+    border-top: 5px solid #d94f87;
+    border-radius: 50%;
+    margin: auto;
+    animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* SIGN UP AND LOGIN CARD */
+
+.auth-card {
+    max-width: 500px;
+    padding: 35px 40px;
+    animation: appear 0.6s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.auth-logo {
+    width: 105px;
+    height: 105px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.auth-card h1 {
+    color: #c65387;
+    font-size: 25px;
+    line-height: 1.3;
+}
+
+.auth-card > h2 {
+    color: #d77ba5;
+    font-size: 20px;
+    margin-top: 8px;
+}
+
+.auth-subtitle {
+    color: #777;
+    font-size: 14px;
+    margin: 12px 0 25px;
+}
+
+.auth-card form h3 {
+    color: #bd5687;
+    margin-bottom: 18px;
+    font-size: 19px;
+}
+
+.auth-card input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 13px;
+    border: 1px solid #efb3cd;
+    border-radius: 9px;
+    font-size: 15px;
+    outline: none;
+}
+
+.auth-card input:focus {
+    border-color: #d94f87;
+    box-shadow: 0 0 5px rgba(217, 79, 135, 0.2);
+}
+
+.auth-card button {
+    font-size: 15px;
+}
+
+.auth-primary {
+    width: 100%;
+    padding: 14px;
+    margin-top: 8px;
+    background: #d94f87;
+    color: white;
+    border-radius: 9px;
+}
+
+.auth-primary:hover {
+    background: #b93f72;
+}
+
+.auth-switch {
+    font-size: 14px;
+    margin-top: 20px;
+    color: #666;
+}
+
+.auth-switch button {
+    background: none;
+    color: #c65387;
+    padding: 5px;
+    font-weight: bold;
+}
+
+#authMessage {
+    font-size: 14px;
+    margin-bottom: 12px;
+    color: #c65387;
+}
+
+/* ORIGINAL DASHBOARD */
+
 .header {
     background: #e88bb5;
     color: white;
@@ -126,27 +296,21 @@ button {
     border-radius: 15px;
     color: white;
     margin-bottom: 30px;
-}
-.welcome {
-    position:relative;
-    overflow: hiddden;
-    isolation:isolate;
-}
-.welcome:before{
-    content:"";
-    position:absolute;
-    inset:0;
-    background-image: url("./LNHS.jpg");
-    background-repeat:no-repeat;
-    background-position:right center;
-    background-sizer:contain;
-    opacity:0.22;
-    z-index:0;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
 }
 
-.welcome > * {
-    position:relative;
-    z-index:1;
+.welcome::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("./LNHS.jpg");
+    background-repeat: no-repeat;
+    background-position: right center;
+    background-size: contain;
+    opacity: 0.22;
+    z-index: -1;
 }
 
 .welcome h1 {
@@ -247,6 +411,8 @@ footer {
     font-size: 13px;
 }
 
+/* DARK MODE */
+
 body.dark-mode {
     background: #17131b;
     color: #eeeeee;
@@ -307,7 +473,23 @@ body.dark-mode .welcome {
     background: linear-gradient(120deg, #703653, #a34e78);
 }
 
+/* MOBILE RESPONSIVE */
+
 @media (max-width: 700px) {
+
+    .gate-card {
+        padding: 28px 22px;
+    }
+
+    .auth-card h1 {
+        font-size: 22px;
+    }
+
+    .auth-logo {
+        width: 90px;
+        height: 90px;
+    }
+
     .header {
         flex-direction: column;
         align-items: flex-start;
@@ -346,4 +528,4 @@ body.dark-mode .welcome {
     .dashboard-cards {
         grid-template-columns: 1fr;
     }
-    }
+}
