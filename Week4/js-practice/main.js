@@ -4,6 +4,133 @@ import { notices } from "./notices.js";
 console.log("MAIN JS IS RUNNING!");
 console.log("Notices loaded:", notices);
 
+// LOADING AND AUTHENTICATION
+
+const loadingScreen = document.getElementById("loadingScreen");
+const authScreen = document.getElementById("authScreen");
+const campusDashboard = document.getElementById("campusDashboard");
+
+const signupForm = document.getElementById("signupForm");
+const loginForm = document.getElementById("loginForm");
+
+const showLoginBtn = document.getElementById("showLogin");
+const showSignupBtn = document.getElementById("showSignup");
+
+const authMessage = document.getElementById("authMessage");
+
+function showLoginScreen() {
+    authScreen.hidden = false;
+    signupForm.hidden = true;
+    loginForm.hidden = false;
+    authMessage.textContent = "";
+}
+
+function showSignupScreen() {
+    authScreen.hidden = false;
+    signupForm.hidden = false;
+    loginForm.hidden = true;
+    authMessage.textContent = "";
+}
+
+function enterDashboard() {
+    document.getElementById("portalGate").hidden = true;
+    campusDashboard.hidden = false;
+
+    showSection("overview");
+    updateCampusTheme();
+}
+
+// Loading appears first before authentication
+
+setTimeout(function() {
+    loadingScreen.hidden = true;
+
+    if (localStorage.getItem("lnhs-authenticated") === "true") {
+        enterDashboard();
+    } else {
+        showLoginScreen();
+    }
+
+}, 1800);
+
+// Switch between Sign Up and Log In
+
+showLoginBtn.addEventListener("click", showLoginScreen);
+showSignupBtn.addEventListener("click", showSignupScreen);
+
+// SIGN UP
+
+signupForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("signupName").value.trim();
+    const email = document.getElementById("signupEmail").value.trim().toLowerCase();
+    const password = document.getElementById("signupPassword").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    if (password.length < 6) {
+        authMessage.textContent = "Password must have at least 6 characters.";
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        authMessage.textContent = "Passwords do not match.";
+        return;
+    }
+
+    const users = JSON.parse(localStorage.getItem("lnhs-users") || "[]");
+
+    const existingUser = users.find(user => user.email === email);
+
+    if (existingUser) {
+        authMessage.textContent = "This email is already registered.";
+        return;
+    }
+
+    users.push({
+        name: name,
+        email: email,
+        password: password
+    });
+
+    localStorage.setItem("lnhs-users", JSON.stringify(users));
+
+    signupForm.reset();
+
+    showLoginScreen();
+
+    authMessage.textContent = "Account created successfully! Please log in.";
+});
+
+// LOG IN
+
+loginForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+    const password = document.getElementById("loginPassword").value;
+
+    const users = JSON.parse(localStorage.getItem("lnhs-users") || "[]");
+
+    const matchedUser = users.find(user =>
+        user.email === email && user.password === password
+    );
+
+    if (!matchedUser) {
+        authMessage.textContent = "Incorrect email or password.";
+        return;
+    }
+
+    localStorage.setItem("lnhs-authenticated", "true");
+    localStorage.setItem("lnhs-current-user", matchedUser.name);
+
+    loginForm.reset();
+
+    enterDashboard();
+});
+
+// DASHBOARD NAVIGATION
+
 const menuLinks = document.querySelectorAll(".menu-link");
 const sections = document.querySelectorAll("[data-section]");
 
@@ -24,7 +151,7 @@ menuLinks.forEach(link => {
     });
 });
 
-showSection("overview");
+// NOTICE CARDS
 
 function createNoticeCard(notice) {
     const card = document.createElement("div");
@@ -110,6 +237,8 @@ displayNotices(notices);
 displayActivities();
 displayReminders();
 
+// DASHBOARD TOTALS
+
 const totalNotices = notices.length;
 
 const totalActivities = notices.filter(notice =>
@@ -140,6 +269,8 @@ console.log("Total Notices:", totalNotices);
 console.log("Total Activities:", totalActivities);
 console.log("Total Reminders:", totalReminders);
 
+// SEARCH NOTICES
+
 const searchInput = document.getElementById("searchInput");
 
 if (searchInput) {
@@ -156,6 +287,8 @@ if (searchInput) {
     });
 }
 
+// EXPLORE NOTICES BUTTON
+
 const exploreBtn = document.getElementById("exploreBtn");
 
 if (exploreBtn) {
@@ -163,6 +296,8 @@ if (exploreBtn) {
         showSection("notices");
     });
 }
+
+// DARK MODE
 
 const campusDarkModeBtn = document.getElementById("campusDarkModeBtn");
 
@@ -195,6 +330,8 @@ if (campusDarkModeBtn) {
     });
 }
 
+// LOGOUT
+
 const logoutBtn = document.getElementById("logoutBtn");
 
 if (logoutBtn) {
@@ -202,14 +339,25 @@ if (logoutBtn) {
         const confirmLogout = confirm("Are you sure you want to log out?");
 
         if (confirmLogout) {
-            localStorage.removeItem("lnhs-logged-in");
+            localStorage.removeItem("lnhs-authenticated");
             localStorage.removeItem("lnhs-current-user");
-            sessionStorage.clear();
 
-            window.location.href = "./splash.html";
+            campusDashboard.hidden = true;
+
+            document.getElementById("portalGate").hidden = false;
+
+            loadingScreen.hidden = false;
+            authScreen.hidden = true;
+
+            setTimeout(function() {
+                loadingScreen.hidden = true;
+                showLoginScreen();
+            }, 1800);
         }
     });
 }
+
+// ORIGINAL CONSOLE PRACTICE
 
 const welcomeMessage = () => {
     console.log("Welcome to LNHS Campus Notices Board!");
@@ -223,6 +371,7 @@ console.log("Notice Titles:", noticeTitles);
 const activities = notices.filter(notice =>
     notice.category.trim().toLowerCase() === "activities"
 );
+
 console.log("School Activities:", activities);
 
 const total = notices.reduce((count, notice) => count + 1, 0);
@@ -240,3 +389,4 @@ console.log("Number of notices:", notices.length);
 console.log("Number of activities:", totalActivities);
 console.log("Number of reminders:", totalReminders);
 console.log("All notices:", notices);
+    
