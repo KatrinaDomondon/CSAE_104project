@@ -782,7 +782,10 @@ body.dark-mode .notice-card,
 body.dark-mode .calendar-card,
 body.dark-mode .profile-card,
 body.dark-mode .dropdown,
-body.dark-mode .empty-message {
+body.dark-mode .empty-message,
+body.dark-mode .reminder-guide,
+body.dark-mode .upcoming-card,
+body.dark-mode .settings-card {
     background: #292330;
     color: #eee;
 }
@@ -811,7 +814,11 @@ body.dark-mode .calendar-header h2 {
 body.dark-mode .section-description,
 body.dark-mode .section-header p,
 body.dark-mode .notice-meta,
-body.dark-mode .profile-card > p {
+body.dark-mode .profile-card > p,
+body.dark-mode .stat-card p,
+body.dark-mode .upcoming-details p,
+body.dark-mode .upcoming-details small,
+body.dark-mode .settings-note {
     color: #c4b8c7;
 }
 
@@ -831,6 +838,12 @@ body.dark-mode .profile-menu-btn {
     color: #f8c4db;
 }
 
+body.dark-mode .header-action-btn:hover,
+body.dark-mode .header-icon-btn:hover,
+body.dark-mode .profile-menu-btn:hover {
+    background: #604057;
+}
+
 body.dark-mode .profile-dropdown button,
 body.dark-mode .notification-item {
     background: #292330;
@@ -842,10 +855,22 @@ body.dark-mode .notification-item:hover {
     background: #493143;
 }
 
+body.dark-mode .notification-item strong {
+    color: #f39ac3;
+}
+
+body.dark-mode .notification-item small {
+    color: #c4b8c7;
+}
+
 body.dark-mode .calendar-day {
     background: #352c3a;
     color: white;
     border-color: #594457;
+}
+
+body.dark-mode .calendar-day:hover {
+    background: #493143;
 }
 
 body.dark-mode .calendar-day.today {
@@ -861,8 +886,13 @@ body.dark-mode .calendar-day.empty {
     background: transparent;
 }
 
+body.dark-mode .calendar-weekdays span,
 body.dark-mode .calendar-legend {
     color: #ddd;
+}
+
+body.dark-mode .calendar-day.today.has-event::after {
+    background: #f8c4db;
 }
 
 body.dark-mode .upcoming-notice {
@@ -886,15 +916,32 @@ body.dark-mode .upcoming-description {
     color: #c4b8c7;
 }
 
+body.dark-mode .settings-card label {
+    color: #f39ac3;
+}
+
 body.dark-mode .settings-card input {
     background: #352c3a;
     color: white;
     border-color: #594457;
 }
 
+body.dark-mode .settings-card input::placeholder {
+    color: #c4b8c7;
+}
+
 body.dark-mode .avatar-choice {
     background: #493143;
     border-color: #75415c;
+    color: white;
+}
+
+body.dark-mode .avatar-choice:hover {
+    background: #604057;
+}
+
+body.dark-mode .profile-avatar-area {
+    background: #493143;
 }
 
 body.dark-mode .search-result-message {
@@ -909,6 +956,15 @@ body.dark-mode .quote-box {
 
 body.dark-mode .reminder-guide li {
     border-bottom-color: #594457;
+}
+
+body.dark-mode .calendar-header button {
+    background: #493143;
+    color: #f8c4db;
+}
+
+body.dark-mode .calendar-header button:hover {
+    background: #604057;
 }
 
 /* RESPONSIVE DESIGN */
