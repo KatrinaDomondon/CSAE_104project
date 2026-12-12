@@ -35,7 +35,17 @@ loginForm.addEventListener("submit", function(event) {
     // SAVE LOGIN STATUS
 
     localStorage.setItem("lnhs-logged-in", "enabled");
-    localStorage.setItem("lnhs-current-user", matchedUser.name);
+
+    // SAVE THE STUDENT'S NAME AND EMAIL
+    // Do not include the password.
+
+    localStorage.setItem(
+        "lnhs-current-user",
+        JSON.stringify({
+            name: matchedUser.name,
+            email: matchedUser.email
+        })
+    );
 
     loginMessage.textContent =
         "Login successful! Redirecting...";
@@ -59,4 +69,4 @@ function togglePassword(inputId, button) {
         button.textContent = "👁️";
         button.setAttribute("aria-label", "Show password");
     }
-}
+            }
