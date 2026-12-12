@@ -14,6 +14,7 @@
         <p>Register for the LNHS Campus Notices Board.</p>
 
         <form id="registerForm" class="auth-form">
+
             <label for="registerName">Full Name</label>
             <input type="text" id="registerName" required>
 
@@ -21,20 +22,48 @@
             <input type="email" id="registerEmail" required>
 
             <label for="registerPassword">Password</label>
-            <input type="password" id="registerPassword" required minlength="6">
+
+            <div class="password-container">
+                <input type="password" id="registerPassword" required minlength="6">
+
+                <button
+                    type="button"
+                    class="toggle-password"
+                    onclick="togglePassword('registerPassword', this)"
+                    aria-label="Show password">
+                    👁️
+                </button>
+            </div>
 
             <label for="confirmPassword">Confirm Password</label>
-            <input type="password" id="confirmPassword" required minlength="6">
+
+            <div class="password-container">
+                <input type="password" id="confirmPassword" required minlength="6">
+
+                <button
+                    type="button"
+                    class="toggle-password"
+                    onclick="togglePassword('confirmPassword', this)"
+                    aria-label="Show password">
+                    👁️
+                </button>
+            </div>
 
             <button type="submit">Sign Up</button>
         </form>
 
         <p id="registerMessage" class="auth-message"></p>
 
-        <a href="./login.html" class="auth-link">Already have an account? Log In</a>
-        <a href="./splash.html" class="auth-link">Back to Welcome Page</a>
+        <a href="./login.html" class="auth-link">
+            Already have an account? Log In
+        </a>
+
+        <a href="./splash.html" class="auth-link">
+            Back to Welcome Page
+        </a>
     </main>
 
     <script src="./register.js"></script>
 </body>
-</html>
+    </html>
+    
