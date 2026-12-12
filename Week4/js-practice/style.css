@@ -21,12 +21,11 @@ body {
 #portalGate {
     min-height: 100vh;
     background:
-        linear-gradient(rgba(255, 235, 245, 0.82), rgba(255, 235, 245, 0.82)),
+        linear-gradient(rgba(255, 235, 245, 0.48), rgba(255, 235, 245, 0.48)),
         url("./LNHS.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    background-attachment: fixed;
 }
 
 .gate-screen {
@@ -34,30 +33,32 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 25px 15px;
+    padding: 20px 15px;
 }
 
 .gate-card {
     width: 100%;
-    max-width: 480px;
+    max-width: 360px;
     background: rgba(255, 255, 255, 0.96);
-    border: 2px solid #f7c4da;
-    border-radius: 22px;
-    padding: 35px;
+    border: 1px solid #f7c4da;
+    border-radius: 16px;
+    padding: 25px;
     text-align: center;
     box-shadow: 0 8px 30px rgba(160, 70, 110, 0.18);
 }
 
+/* LOADING CARD */
+
 .loading-card img {
-    width: 115px;
-    height: 115px;
+    width: 100px;
+    height: 100px;
     object-fit: contain;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
 }
 
 .loading-card h2 {
     color: #c65387;
-    font-size: 21px;
+    font-size: 20px;
     margin-top: 20px;
 }
 
@@ -67,8 +68,8 @@ body {
 }
 
 .loader {
-    width: 45px;
-    height: 45px;
+    width: 42px;
+    height: 42px;
     border: 5px solid #f7c4da;
     border-top: 5px solid #d94f87;
     border-radius: 50%;
@@ -82,18 +83,18 @@ body {
     }
 }
 
-/* SIGN UP AND LOGIN CARD */
+/* LOGIN AND SIGN UP CARD */
 
 .auth-card {
-    max-width: 500px;
-    padding: 35px 40px;
-    animation: appear 0.6s ease;
+    max-width: 360px;
+    padding: 25px;
+    animation: appear 0.5s ease;
 }
 
 @keyframes appear {
     from {
         opacity: 0;
-        transform: translateY(20px);
+        transform: translateY(15px);
     }
 
     to {
@@ -103,44 +104,46 @@ body {
 }
 
 .auth-logo {
-    width: 105px;
-    height: 105px;
+    width: 75px;
+    height: 75px;
     object-fit: contain;
-    margin-bottom: 15px;
+    margin-bottom: 10px;
 }
 
 .auth-card h1 {
     color: #c65387;
-    font-size: 25px;
+    font-size: 18px;
     line-height: 1.3;
 }
 
 .auth-card > h2 {
     color: #d77ba5;
-    font-size: 20px;
-    margin-top: 8px;
+    font-size: 15px;
+    margin-top: 5px;
 }
 
 .auth-subtitle {
-    color: #777;
-    font-size: 14px;
-    margin: 12px 0 25px;
+    color: #888;
+    font-size: 11px;
+    margin: 8px 0 20px;
 }
 
 .auth-card form h3 {
     color: #bd5687;
-    margin-bottom: 18px;
-    font-size: 19px;
+    margin-bottom: 15px;
+    font-size: 15px;
 }
 
 .auth-card input {
     width: 100%;
-    padding: 14px;
-    margin-bottom: 13px;
-    border: 1px solid #efb3cd;
-    border-radius: 9px;
-    font-size: 15px;
+    padding: 11px;
+    margin-bottom: 10px;
+    border: 1px solid #e8b5ca;
+    border-radius: 8px;
+    font-size: 13px;
     outline: none;
+    background: white;
+    color: #333;
 }
 
 .auth-card input:focus {
@@ -148,17 +151,36 @@ body {
     box-shadow: 0 0 5px rgba(217, 79, 135, 0.2);
 }
 
-.auth-card button {
-    font-size: 15px;
+/* PASSWORD VISIBILITY */
+
+.password-field {
+    position: relative;
+    width: 100%;
+}
+
+.password-field input {
+    padding-right: 45px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 8px;
+    top: 3px;
+    padding: 7px;
+    background: transparent;
+    color: #bd5687;
+    font-size: 16px;
+    cursor: pointer;
 }
 
 .auth-primary {
     width: 100%;
-    padding: 14px;
+    padding: 11px;
     margin-top: 8px;
     background: #d94f87;
     color: white;
-    border-radius: 9px;
+    border-radius: 8px;
+    font-size: 13px;
 }
 
 .auth-primary:hover {
@@ -166,22 +188,24 @@ body {
 }
 
 .auth-switch {
-    font-size: 14px;
-    margin-top: 20px;
+    font-size: 12px;
+    margin-top: 17px;
     color: #666;
 }
 
 .auth-switch button {
     background: none;
     color: #c65387;
-    padding: 5px;
+    padding: 4px;
     font-weight: bold;
+    font-size: 12px;
 }
 
 #authMessage {
-    font-size: 14px;
-    margin-bottom: 12px;
+    font-size: 12px;
+    margin-bottom: 10px;
     color: #c65387;
+    line-height: 1.5;
 }
 
 /* ORIGINAL DASHBOARD */
@@ -246,7 +270,7 @@ button {
     width: 220px;
     background: white;
     padding: 25px 15px;
-    box-shadow: 2px 0 10px rgba(0,0,0,0.08);
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.08);
     display: flex;
     flex-direction: column;
 }
@@ -345,7 +369,7 @@ button {
     background: white;
     padding: 22px;
     border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
 }
 
 .card h3,
@@ -357,6 +381,24 @@ button {
 
 .card p {
     font-size: 18px;
+}
+
+.content-card {
+    margin-top: 20px;
+    margin-bottom: 25px;
+    padding: 20px;
+    line-height: 1.8;
+}
+
+.content-card li {
+    margin-bottom: 12px;
+    margin-left: 20px;
+}
+
+.content-card h4 {
+    margin-top: 12px;
+    margin-bottom: 8px;
+    color: #bd5687;
 }
 
 #searchInput {
@@ -392,17 +434,6 @@ button {
     line-height: 1.5;
 }
 
-.content-card {
-    margin-top: 20px;
-    margin-bottom: 25px;
-    padding: 20px;
-    line-height: 1.8;
-}
-
-.content-card li {
-    margin-bottom: 12px;
-}
-
 footer {
     background: #e88bb5;
     color: white;
@@ -436,7 +467,8 @@ body.dark-mode .main-content h1,
 body.dark-mode .main-content h2,
 body.dark-mode .card h3,
 body.dark-mode .content-card h3,
-body.dark-mode .notice-card h3 {
+body.dark-mode .notice-card h3,
+body.dark-mode .content-card h4 {
     color: #f39ac3;
 }
 
@@ -478,16 +510,16 @@ body.dark-mode .welcome {
 @media (max-width: 700px) {
 
     .gate-card {
-        padding: 28px 22px;
+        padding: 25px 20px;
     }
 
     .auth-card h1 {
-        font-size: 22px;
+        font-size: 18px;
     }
 
     .auth-logo {
-        width: 90px;
-        height: 90px;
+        width: 75px;
+        height: 75px;
     }
 
     .header {
@@ -528,5 +560,4 @@ body.dark-mode .welcome {
     .dashboard-cards {
         grid-template-columns: 1fr;
     }
-    }
-    
+}
