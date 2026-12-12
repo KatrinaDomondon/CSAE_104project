@@ -31,7 +31,8 @@ body {
 
 /* FADED LNHS LOGO BACKGROUND */
 
-.splash-page::before {
+.splash-page::before,
+.auth-page::before {
     content: "";
     position: fixed;
     inset: 0;
@@ -43,7 +44,8 @@ body {
     z-index: -2;
 }
 
-.splash-page::after {
+.splash-page::after,
+.auth-page::after {
     content: "";
     position: fixed;
     inset: 0;
@@ -70,6 +72,8 @@ body {
 /* HOMEPAGE CARD */
 
 .splash-card {
+    position: relative;
+    z-index: 1;
     width: 100%;
     max-width: 380px;
     padding: 30px 25px;
@@ -170,9 +174,14 @@ body {
     align-items: center;
     padding: 20px;
     position: relative;
+    isolation: isolate;
+    overflow-x: hidden;
+    background: #fff0f6;
 }
 
 .auth-card {
+    position: relative;
+    z-index: 1;
     width: 100%;
     max-width: 380px;
     background: white;
@@ -191,6 +200,8 @@ body {
     text-align: center;
     margin-bottom: 20px;
 }
+
+/* AUTHENTICATION FORM */
 
 .auth-form {
     display: flex;
@@ -265,11 +276,14 @@ body {
     border-radius: 8px;
     cursor: pointer;
     margin-top: 8px;
+    width: 100%;
 }
 
 .auth-form button[type="submit"]:hover {
     background: #d94f87;
 }
+
+/* AUTHENTICATION LINKS AND MESSAGES */
 
 .auth-link {
     display: block;
@@ -285,7 +299,7 @@ body {
     font-size: 14px;
 }
 
-/* ORIGINAL DARK MODE SUPPORT */
+/* DARK MODE SUPPORT */
 
 .splash-page.dark-mode,
 .auth-page.dark-mode {
@@ -333,6 +347,10 @@ body {
     color: #eeeeee;
 }
 
+.auth-page.dark-mode .auth-form label {
+    color: #eeeeee;
+}
+
 .auth-page.dark-mode .auth-form input {
     background: #352c3b;
     color: white;
@@ -349,6 +367,10 @@ body {
 
 .auth-page.dark-mode .auth-form .toggle-password:hover {
     background: #403548;
+}
+
+.auth-page.dark-mode .auth-message {
+    color: #f39ac3;
 }
 
 /* MOBILE RESPONSIVE */
@@ -372,5 +394,4 @@ body {
     .auth-card {
         padding: 25px 20px;
     }
-    }
-    
+}
