@@ -13,13 +13,11 @@ body {
     font-family: Arial, sans-serif;
     background: #fff0f6;
     color: #444;
-    min-height: 100vh;
 }
 
-/* BACKGROUND LOGO */
+/* HOMEPAGE */
 
-.splash-page,
-.auth-page {
+.splash-page {
     min-height: 100vh;
     display: flex;
     justify-content: center;
@@ -28,10 +26,12 @@ body {
     position: relative;
     isolation: isolate;
     overflow-x: hidden;
+    background: #fff0f6;
 }
 
-.splash-page::before,
-.auth-page::before {
+/* FADED LNHS LOGO BACKGROUND */
+
+.splash-page::before {
     content: "";
     position: fixed;
     inset: 0;
@@ -39,12 +39,11 @@ body {
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    opacity: 0.17;
+    opacity: 0.18;
     z-index: -2;
 }
 
-.splash-page::after,
-.auth-page::after {
+.splash-page::after {
     content: "";
     position: fixed;
     inset: 0;
@@ -52,17 +51,33 @@ body {
     z-index: -1;
 }
 
-/* SPLASH CARD */
+/* DARK MODE BUTTON - TOP RIGHT */
+
+.dark-mode-btn {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 10;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 13px;
+    background: #e88bb5;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* HOMEPAGE CARD */
 
 .splash-card {
     width: 100%;
     max-width: 380px;
     padding: 30px 25px;
-    background: rgba(255, 255, 255, 0.96);
-    border: 1px solid #f5c4d9;
-    border-radius: 18px;
+    background: white;
+    border-radius: 15px;
     text-align: center;
-    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    border: 1px solid #f5c4d9;
 }
 
 .splash-logo {
@@ -74,30 +89,30 @@ body {
 
 .splash-card h1 {
     color: #bd5d8b;
-    font-size: 22px;
+    font-size: 21px;
     margin-bottom: 8px;
 }
 
 .splash-card h2 {
     color: #d47ba5;
-    font-size: 18px;
+    font-size: 17px;
     margin-bottom: 10px;
 }
 
 .splash-card p {
-    font-size: 14px;
+    font-size: 13px;
     margin-bottom: 12px;
 }
 
-/* LOADING */
+/* LOADING ANIMATION */
 
 .splash-loader {
-    width: 38px;
-    height: 38px;
+    width: 35px;
+    height: 35px;
     border: 4px solid #f6c5da;
     border-top: 4px solid #c65387;
     border-radius: 50%;
-    margin: 20px auto;
+    margin: 18px auto;
     animation: spin 1s linear infinite;
 }
 
@@ -116,16 +131,17 @@ body {
 .splash-buttons {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    margin-top: 20px;
+    gap: 10px;
+    margin-top: 18px;
 }
 
 .splash-buttons a {
     display: block;
+    width: 100%;
     text-decoration: none;
     text-align: center;
-    padding: 13px;
-    border-radius: 9px;
+    padding: 12px;
+    border-radius: 8px;
     font-weight: bold;
     font-size: 15px;
 }
@@ -136,8 +152,8 @@ body {
 }
 
 .login-btn {
-    background: #f7c4da;
-    color: #8e315d;
+    background: #d94f87;
+    color: white;
 }
 
 .signup-btn:hover,
@@ -145,36 +161,24 @@ body {
     opacity: 0.85;
 }
 
-/* DARK MODE BUTTON */
-
-.dark-mode-btn {
-    position: fixed;
-    top: 18px;
-    right: 18px;
-    z-index: 10;
-    border: none;
-    border-radius: 8px;
-    padding: 10px 13px;
-    background: #e88bb5;
-    color: white;
-    cursor: pointer;
-    font-weight: bold;
-}
-
 /* LOGIN AND REGISTER PAGES */
 
 .auth-page {
-    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
 }
 
 .auth-card {
     width: 100%;
-    max-width: 400px;
-    background: rgba(255, 255, 255, 0.96);
-    border: 1px solid #f5c4d9;
+    max-width: 380px;
+    background: white;
     padding: 30px 25px;
-    border-radius: 18px;
-    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.12);
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
 }
 
 .auth-card h1 {
@@ -215,6 +219,7 @@ body {
     border: none;
     border-radius: 8px;
     cursor: pointer;
+    margin-top: 8px;
 }
 
 .auth-link {
@@ -231,68 +236,67 @@ body {
     font-size: 14px;
 }
 
-/* DARK MODE */
+/* ORIGINAL DARK MODE SUPPORT */
 
-body.dark-mode {
+.splash-page.dark-mode,
+.auth-page.dark-mode {
     background: #17131b;
     color: #eeeeee;
 }
 
-body.dark-mode::after {
+.splash-page.dark-mode::after,
+.auth-page.dark-mode::after {
     background: rgba(23, 19, 27, 0.78);
 }
 
-body.dark-mode::before {
+.splash-page.dark-mode::before,
+.auth-page.dark-mode::before {
     opacity: 0.10;
 }
 
-body.dark-mode .splash-card,
-body.dark-mode .auth-card {
+.splash-page.dark-mode .splash-card,
+.auth-page.dark-mode .auth-card {
     background: #292330;
     color: #eeeeee;
-    border-color: #574052;
 }
 
-body.dark-mode .splash-card h1,
-body.dark-mode .splash-card h2,
-body.dark-mode .ready-message,
-body.dark-mode .auth-card h1,
-body.dark-mode .auth-link {
+.splash-page.dark-mode .splash-card h1,
+.splash-page.dark-mode .splash-card h2,
+.splash-page.dark-mode .ready-message {
     color: #f39ac3;
 }
 
-body.dark-mode .splash-card p,
-body.dark-mode .auth-card p,
-body.dark-mode .auth-form label {
+.splash-page.dark-mode .splash-card p {
     color: #eeeeee;
 }
 
-body.dark-mode .auth-form input {
+.splash-page.dark-mode .dark-mode-btn {
+    background: #f39ac3;
+    color: #292330;
+}
+
+.auth-page.dark-mode .auth-card h1,
+.auth-page.dark-mode .auth-link {
+    color: #f39ac3;
+}
+
+.auth-page.dark-mode .auth-form input {
     background: #352c3b;
     color: white;
     border-color: #bd6590;
 }
 
-body.dark-mode .auth-form input::placeholder {
+.auth-page.dark-mode .auth-form input::placeholder {
     color: #cccccc;
 }
 
-body.dark-mode .dark-mode-btn {
-    background: #f39ac3;
-    color: #292330;
-}
-
-/* MOBILE */
+/* MOBILE RESPONSIVE */
 
 @media (max-width: 480px) {
 
-    .splash-card,
-    .auth-card {
+    .splash-card {
+        max-width: 380px;
         padding: 25px 20px;
-    }
-
-    .splash-card h1 {
-        font-size: 20px;
     }
 
     .splash-logo {
@@ -300,4 +304,12 @@ body.dark-mode .dark-mode-btn {
         height: 75px;
     }
 
+    .splash-card h1 {
+        font-size: 20px;
     }
+
+    .auth-card {
+        padding: 25px 20px;
+    }
+
+        }
