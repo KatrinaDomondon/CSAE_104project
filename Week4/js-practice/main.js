@@ -8,7 +8,6 @@ console.log("Notices loaded:", notices);
 
 const loadingScreen = document.getElementById("loadingScreen");
 const authScreen = document.getElementById("authScreen");
-const portalGate = document.getElementById("portalGate");
 const campusDashboard = document.getElementById("campusDashboard");
 
 const signupForm = document.getElementById("signupForm");
@@ -20,38 +19,28 @@ const showSignupBtn = document.getElementById("showSignup");
 const authMessage = document.getElementById("authMessage");
 
 function showLoginScreen() {
-    loadingScreen.hidden = true;
     authScreen.hidden = false;
-
     signupForm.hidden = true;
     loginForm.hidden = false;
-
     authMessage.textContent = "";
 }
 
 function showSignupScreen() {
     authScreen.hidden = false;
-
     signupForm.hidden = false;
     loginForm.hidden = true;
-
     authMessage.textContent = "";
 }
 
 function enterDashboard() {
-    portalGate.hidden = true;
+    document.getElementById("portalGate").hidden = true;
     campusDashboard.hidden = false;
 
     showSection("overview");
     updateCampusTheme();
 }
 
-// AUTOMATIC LOADING SCREEN
-
-campusDashboard.hidden = true;
-portalGate.hidden = false;
-loadingScreen.hidden = false;
-authScreen.hidden = true;
+// Loading appears first before authentication
 
 setTimeout(function() {
     loadingScreen.hidden = true;
@@ -62,17 +51,12 @@ setTimeout(function() {
         showLoginScreen();
     }
 
-}, 2000);
+}, 1800);
 
-// SWITCH LOGIN AND SIGN UP
+// Switch between Sign Up and Log In
 
-if (showLoginBtn) {
-    showLoginBtn.addEventListener("click", showLoginScreen);
-}
-
-if (showSignupBtn) {
-    showSignupBtn.addEventListener("click", showSignupScreen);
-}
+showLoginBtn.addEventListener("click", showLoginScreen);
+showSignupBtn.addEventListener("click", showSignupScreen);
 
 // SIGN UP
 
@@ -190,8 +174,6 @@ function createNoticeCard(notice) {
     return card;
 }
 
-// DISPLAY NOTICES
-
 function displayNotices(items) {
     const noticeList = document.getElementById("noticeList");
 
@@ -208,8 +190,6 @@ function displayNotices(items) {
         noticeList.appendChild(createNoticeCard(notice));
     });
 }
-
-// DISPLAY ACTIVITIES
 
 function displayActivities() {
     const activityList = document.getElementById("activityList");
@@ -231,8 +211,6 @@ function displayActivities() {
         activityList.appendChild(createNoticeCard(activity));
     });
 }
-
-// DISPLAY REMINDERS
 
 function displayReminders() {
     const reminderList = document.getElementById("reminderList");
@@ -309,7 +287,7 @@ if (searchInput) {
     });
 }
 
-// EXPLORE NOTICES
+// EXPLORE NOTICES BUTTON
 
 const exploreBtn = document.getElementById("exploreBtn");
 
@@ -365,7 +343,8 @@ if (logoutBtn) {
             localStorage.removeItem("lnhs-current-user");
 
             campusDashboard.hidden = true;
-            portalGate.hidden = false;
+
+            document.getElementById("portalGate").hidden = false;
 
             loadingScreen.hidden = false;
             authScreen.hidden = true;
@@ -373,7 +352,7 @@ if (logoutBtn) {
             setTimeout(function() {
                 loadingScreen.hidden = true;
                 showLoginScreen();
-            }, 2000);
+            }, 1800);
         }
     });
 }
@@ -410,4 +389,4 @@ console.log("Number of notices:", notices.length);
 console.log("Number of activities:", totalActivities);
 console.log("Number of reminders:", totalReminders);
 console.log("All notices:", notices);
-    
+        
