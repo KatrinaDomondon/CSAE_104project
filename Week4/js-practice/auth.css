@@ -224,3 +224,16 @@ body {
     color: white;
     border-color: #bd6590;
 }
+
+[hidden] {
+    display: none !important;
+}
+
+.splash-buttons {
+    margin-top: 15px;
+}
+
+.splash-buttons .ready-message {
+    margin-bottom: 15px;
+}
+
