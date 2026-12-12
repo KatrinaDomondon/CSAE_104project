@@ -790,18 +790,50 @@ displayUpcomingNotices();
 
 /* DARK MODE AND LIGHT MODE */
 
-const campusDarkModeBtn = document.getElementById("campusDarkModeBtn");
+campusDarkModeBtn.addEventListener("click", () => {
+    const isDark = document.body.classList.contains("dark-mode");
 
-function applyDarkMode() {
-    const isDark = localStorage.getItem("lnhs-dark-mode") === "enabled";
+    localStorage.setItem(
+        "lnhs-dark-mode",
+        isDark ? "disabled" : "enabled"
+    );
 
-    document.body.classList.toggle("dark-mode", isDark);
+    applyDarkMode();
+});
 
-    campusDarkModeBtn.textContent = isDark
-        ? "☀️ Light Mode"
-        : "🌙 Dark Mode";
-}
+/* LOGOUT */
 
-applyDarkMode();
+const profileMenuBtn = document.getElementById("profileMenuBtn");
 
-campusDarkModeBtn.addEventListener("clic
+profileMenuBtn.addEventListener("click", () => {
+    const confirmLogout = confirm("Are you sure you want to log out?");
+
+    if (!confirmLogout) return;
+
+    localStorage.removeItem("lnhs-logged-in");
+    localStorage.removeItem("lnhs-current-user");
+
+    window.location.href = "./splash.html";
+});
+
+/* INITIAL PAGE */
+
+showSection("overview");
+
+/* JAVASCRIPT PRACTICE */
+
+console.log("Welcome to LNHS Campus Notices Board!");
+console.log("All Notices:", notices);
+
+const activityNotices = notices.filter(notice =>
+    String(notice.category || "").trim().toLowerCase() === "activities"
+);
+
+console.log("Activity Notices:", activityNotices);
+
+const totalNoticeCount = notices.reduce(
+    total => total + 1,
+    0
+);
+
+console.log("Total Notices:", totalNoticeCount);
