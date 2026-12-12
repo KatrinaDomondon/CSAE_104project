@@ -299,46 +299,25 @@ body {
     font-size: 14px;
 }
 
-/* DARK MODE SUPPORT */
+/* DARK MODE SUPPORT FOR LOGIN AND REGISTER */
 
-/* DARK MODE SUPPORT */
-
-body.dark-mode .splash-page,
 body.dark-mode .auth-page {
     background: #17131b;
     color: #eeeeee;
 }
 
-body.dark-mode .splash-page::after,
 body.dark-mode .auth-page::after {
-    background: rgba(23, 19, 27, 0.78);
+    background: rgba(23, 19, 27, 0.88);
 }
 
-body.dark-mode .splash-page::before,
 body.dark-mode .auth-page::before {
-    opacity: 0.10;
+    opacity: 0.08;
 }
 
-body.dark-mode .splash-card,
 body.dark-mode .auth-card {
     background: #292330;
     color: #eeeeee;
-    border-color: #594457;
-}
-
-body.dark-mode .splash-card h1,
-body.dark-mode .splash-card h2,
-body.dark-mode .splash-card .ready-message {
-    color: #f39ac3;
-}
-
-body.dark-mode .splash-card p {
-    color: #eeeeee;
-}
-
-body.dark-mode .dark-mode-btn {
-    background: #f39ac3;
-    color: #292330;
+    border: 1px solid #594457;
 }
 
 body.dark-mode .auth-card h1,
@@ -346,10 +325,7 @@ body.dark-mode .auth-link {
     color: #f39ac3;
 }
 
-body.dark-mode .auth-card p {
-    color: #eeeeee;
-}
-
+body.dark-mode .auth-card p,
 body.dark-mode .auth-form label {
     color: #eeeeee;
 }
@@ -366,10 +342,6 @@ body.dark-mode .auth-form input::placeholder {
 
 body.dark-mode .auth-form .toggle-password {
     color: #f39ac3;
-}
-
-body.dark-mode .auth-form .toggle-password:hover {
-    background: #403548;
 }
 
 body.dark-mode .auth-message {
