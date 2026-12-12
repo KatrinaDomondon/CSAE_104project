@@ -301,77 +301,81 @@ body {
 
 /* DARK MODE SUPPORT */
 
-.splash-page.dark-mode,
-.auth-page.dark-mode {
+/* DARK MODE SUPPORT */
+
+body.dark-mode .splash-page,
+body.dark-mode .auth-page {
     background: #17131b;
     color: #eeeeee;
 }
 
-.splash-page.dark-mode::after,
-.auth-page.dark-mode::after {
+body.dark-mode .splash-page::after,
+body.dark-mode .auth-page::after {
     background: rgba(23, 19, 27, 0.78);
 }
 
-.splash-page.dark-mode::before,
-.auth-page.dark-mode::before {
+body.dark-mode .splash-page::before,
+body.dark-mode .auth-page::before {
     opacity: 0.10;
 }
 
-.splash-page.dark-mode .splash-card,
-.auth-page.dark-mode .auth-card {
+body.dark-mode .splash-card,
+body.dark-mode .auth-card {
     background: #292330;
     color: #eeeeee;
+    border-color: #594457;
 }
 
-.splash-page.dark-mode .splash-card h1,
-.splash-page.dark-mode .splash-card h2,
-.splash-page.dark-mode .ready-message {
+body.dark-mode .splash-card h1,
+body.dark-mode .splash-card h2,
+body.dark-mode .splash-card .ready-message {
     color: #f39ac3;
 }
 
-.splash-page.dark-mode .splash-card p {
+body.dark-mode .splash-card p {
     color: #eeeeee;
 }
 
-.splash-page.dark-mode .dark-mode-btn {
+body.dark-mode .dark-mode-btn {
     background: #f39ac3;
     color: #292330;
 }
 
-.auth-page.dark-mode .auth-card h1,
-.auth-page.dark-mode .auth-link {
+body.dark-mode .auth-card h1,
+body.dark-mode .auth-link {
     color: #f39ac3;
 }
 
-.auth-page.dark-mode .auth-card p {
+body.dark-mode .auth-card p {
     color: #eeeeee;
 }
 
-.auth-page.dark-mode .auth-form label {
+body.dark-mode .auth-form label {
     color: #eeeeee;
 }
 
-.auth-page.dark-mode .auth-form input {
+body.dark-mode .auth-form input {
     background: #352c3b;
     color: white;
     border-color: #bd6590;
 }
 
-.auth-page.dark-mode .auth-form input::placeholder {
+body.dark-mode .auth-form input::placeholder {
     color: #cccccc;
 }
 
-.auth-page.dark-mode .auth-form .toggle-password {
+body.dark-mode .auth-form .toggle-password {
     color: #f39ac3;
 }
 
-.auth-page.dark-mode .auth-form .toggle-password:hover {
+body.dark-mode .auth-form .toggle-password:hover {
     background: #403548;
 }
 
-.auth-page.dark-mode .auth-message {
+body.dark-mode .auth-message {
     color: #f39ac3;
 }
+
 
 /* MOBILE RESPONSIVE */
 
