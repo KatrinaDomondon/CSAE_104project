@@ -24,29 +24,25 @@
 
         <!-- Authentication Screen -->
         <div id="authScreen" class="gate-screen" hidden>
-
             <div class="gate-card auth-card">
 
                 <img src="./LNHS.jpg" alt="LNHS Logo" class="auth-logo">
 
                 <h1>Leones National High School</h1>
                 <h2>Campus Notices Board</h2>
+                <p class="auth-subtitle">Your school information portal</p>
 
-                <p class="auth-subtitle">
-                    Your school information portal
-                </p>
-
-                <div id="authMessage"></div>
+                <div id="authMessage" role="status"></div>
 
                 <!-- Sign Up Form -->
                 <form id="signupForm" hidden>
-
                     <h3>🌸 Create Your Account</h3>
 
                     <input
                         type="text"
                         id="signupName"
                         placeholder="Full Name"
+                        autocomplete="name"
                         required
                     >
 
@@ -54,22 +50,41 @@
                         type="email"
                         id="signupEmail"
                         placeholder="Email Address"
+                        autocomplete="email"
                         required
                     >
 
-                    <input
-                        type="password"
-                        id="signupPassword"
-                        placeholder="Create Password"
-                        required
-                    >
+                    <div class="password-field">
+                        <input
+                            type="password"
+                            id="signupPassword"
+                            placeholder="Create Password"
+                            autocomplete="new-password"
+                            required
+                        >
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            data-target="signupPassword"
+                            aria-label="Show password"
+                        >👁</button>
+                    </div>
 
-                    <input
-                        type="password"
-                        id="confirmPassword"
-                        placeholder="Confirm Password"
-                        required
-                    >
+                    <div class="password-field">
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            placeholder="Confirm Password"
+                            autocomplete="new-password"
+                            required
+                        >
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            data-target="confirmPassword"
+                            aria-label="Show password"
+                        >👁</button>
+                    </div>
 
                     <button type="submit" class="auth-primary">
                         Sign Up
@@ -77,31 +92,37 @@
 
                     <p class="auth-switch">
                         Already have an account?
-                        <button type="button" id="showLogin">
-                            Log In
-                        </button>
+                        <button type="button" id="showLogin">Log In</button>
                     </p>
-
                 </form>
 
                 <!-- Login Form -->
                 <form id="loginForm" hidden>
-
                     <h3>💗 Welcome Back!</h3>
 
                     <input
                         type="email"
                         id="loginEmail"
                         placeholder="Email Address"
+                        autocomplete="username"
                         required
                     >
 
-                    <input
-                        type="password"
-                        id="loginPassword"
-                        placeholder="Password"
-                        required
-                    >
+                    <div class="password-field">
+                        <input
+                            type="password"
+                            id="loginPassword"
+                            placeholder="Password"
+                            autocomplete="current-password"
+                            required
+                        >
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            data-target="loginPassword"
+                            aria-label="Show password"
+                        >👁</button>
+                    </div>
 
                     <button type="submit" class="auth-primary">
                         Log In
@@ -109,16 +130,12 @@
 
                     <p class="auth-switch">
                         Don't have an account?
-                        <button type="button" id="showSignup">
-                            Sign Up
-                        </button>
+                        <button type="button" id="showSignup">Sign Up</button>
                     </p>
-
                 </form>
 
             </div>
         </div>
-
     </div>
 
     <!-- ORIGINAL CAMPUS DASHBOARD -->
@@ -160,6 +177,7 @@
 
             <main class="main-content">
 
+                <!-- OVERVIEW -->
                 <section data-section="overview">
                     <div class="welcome">
                         <h1>Welcome to LNHS!</h1>
@@ -187,21 +205,28 @@
                     </div>
                 </section>
 
+                <!-- NOTICES -->
                 <section data-section="notices" hidden>
                     <h1>Campus Notices</h1>
                     <p>Read the latest announcements from our school.</p>
 
-                    <input type="text" id="searchInput" placeholder="Search notices...">
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search notices..."
+                    >
 
                     <div id="noticeList"></div>
                 </section>
 
+                <!-- ACTIVITIES -->
                 <section data-section="activities" hidden>
                     <h2>📆 School Activities</h2>
                     <p>Stay updated with upcoming school activities and events.</p>
                     <div id="activityList" class="notice-list"></div>
                 </section>
 
+                <!-- REMINDERS -->
                 <section data-section="reminders" hidden>
                     <h2>📝 School Reminders</h2>
                     <p>Important reminders for all students.</p>
@@ -218,22 +243,22 @@
                     <div class="content-card">
                         <h3>👩🏻‍💼📝 Student Reminders</h3>
 
-                        <ul>
-                            <ol>🪪 Always wear your school ID inside the campus.</ol>
-                            <ol>👔 Wear the proper school uniform.</ol>
-                            <ol>🕘 Come to school on time.</ol>
-                            <ol>📚 Bring your books and necessary school materials.</ol>
-                            <ol>🧹 Keep your classrooms clean and organized.</ol>
-                            <ol>🚮 Dispose of your trash properly.</ol>
-                            <ol>🤝 Respect your teachers, classmates, and school personnel.</ol>
-                            <ol>📵 Avoid using mobile phones during class without permission.</ol>
-                            <ol>📋 Follow school rules and regulations.</ol>
-                            <ol>📢 Check school announcements regularly.</ol>
-                        </ul>
-
+                        <ol>
+                            <li>🪪 Always wear your school ID inside the campus.</li>
+                            <li>👔 Wear the proper school uniform.</li>
+                            <li>🕘 Come to school on time.</li>
+                            <li>📚 Bring your books and necessary school materials.</li>
+                            <li>🧹 Keep your classrooms clean and organized.</li>
+                            <li>🚮 Dispose of your trash properly.</li>
+                            <li>🤝 Respect your teachers, classmates, and school personnel.</li>
+                            <li>📵 Avoid using mobile phones during class without permission.</li>
+                            <li>📋 Follow school rules and regulations.</li>
+                            <li>📢 Check school announcements regularly.</li>
+                        </ol>
                     </div>
                 </section>
 
+                <!-- WHY CHOOSE LNHS -->
                 <section data-section="why-choose" hidden>
 
                     <h1>🎓 Why Choose Leones National High School?</h1>
@@ -256,27 +281,27 @@
                     <div class="content-card">
                         <h3>💡 Learning Opportunities</h3>
                         <ul>
-                            <ol>📖 Develop your knowledge and skills.</ol>
-                            <ol>🎨 Explore your interests and talents.</ol>
-                            <ol>🏆 Participate in educational and extracurricular activities.</ol>
+                            <li>📖 Develop your knowledge and skills.</li>
+                            <li>🎨 Explore your interests and talents.</li>
+                            <li>🏆 Participate in educational and extracurricular activities.</li>
                         </ul>
                     </div>
 
                     <div class="content-card">
                         <h3>🌱 Student Development</h3>
                         <ul>
-                            <ol>💪 Build confidence and leadership.</ol>
-                            <ol>🤝 Improve teamwork and communication.</ol>
-                            <ol>🚀 Prepare for future education and career opportunities.</ol>
+                            <li>💪 Build confidence and leadership.</li>
+                            <li>🤝 Improve teamwork and communication.</li>
+                            <li>🚀 Prepare for future education and career opportunities.</li>
                         </ul>
                     </div>
 
                     <div class="content-card">
                         <h3>❤️ Our School Community</h3>
                         <ul>
-                            <ol>👩‍🎓 Learn with fellow students.</ol>
-                            <ol>🫂 Build friendships.</ol>
-                            <ol>🏫 Grow in a supportive learning environment.</ol>
+                            <li>👩‍🎓 Learn with fellow students.</li>
+                            <li>🫂 Build friendships.</li>
+                            <li>🏫 Grow in a supportive learning environment.</li>
                         </ul>
                     </div>
 
@@ -306,4 +331,5 @@
     <script type="module" src="./main.js"></script>
 
 </body>
-</html>
+                </html>
+                                        
