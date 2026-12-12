@@ -9,135 +9,6 @@
 </head>
 <body>
 
-    <!-- LOADING AND LOGIN SCREEN -->
-    <div id="portalGate">
-
-        <!-- Loading Screen -->
-        <div id="loadingScreen" class="gate-screen">
-            <div class="gate-card loading-card">
-                <img src="./LNHS.jpg" alt="LNHS Logo">
-                <div class="loader"></div>
-                <h2>Preparing your school portal...</h2>
-                <p>Please wait a moment 💗</p>
-            </div>
-        </div>
-
-        <!-- Authentication Screen -->
-        <div id="authScreen" class="gate-screen" hidden>
-            <div class="gate-card auth-card">
-
-                <img src="./LNHS.jpg" alt="LNHS Logo" class="auth-logo">
-
-                <h1>Leones National High School</h1>
-                <h2>Campus Notices Board</h2>
-                <p class="auth-subtitle">Your school information portal</p>
-
-                <div id="authMessage" role="status"></div>
-
-                <!-- Sign Up Form -->
-                <form id="signupForm" hidden>
-                    <h3>🌸 Create Your Account</h3>
-
-                    <input
-                        type="text"
-                        id="signupName"
-                        placeholder="Full Name"
-                        autocomplete="name"
-                        required
-                    >
-
-                    <input
-                        type="email"
-                        id="signupEmail"
-                        placeholder="Email Address"
-                        autocomplete="email"
-                        required
-                    >
-
-                    <div class="password-field">
-                        <input
-                            type="password"
-                            id="signupPassword"
-                            placeholder="Create Password"
-                            autocomplete="new-password"
-                            required
-                        >
-                        <button
-                            type="button"
-                            class="toggle-password"
-                            data-target="signupPassword"
-                            aria-label="Show password"
-                        >👁</button>
-                    </div>
-
-                    <div class="password-field">
-                        <input
-                            type="password"
-                            id="confirmPassword"
-                            placeholder="Confirm Password"
-                            autocomplete="new-password"
-                            required
-                        >
-                        <button
-                            type="button"
-                            class="toggle-password"
-                            data-target="confirmPassword"
-                            aria-label="Show password"
-                        >👁</button>
-                    </div>
-
-                    <button type="submit" class="auth-primary">
-                        Sign Up
-                    </button>
-
-                    <p class="auth-switch">
-                        Already have an account?
-                        <button type="button" id="showLogin">Log In</button>
-                    </p>
-                </form>
-
-                <!-- Login Form -->
-                <form id="loginForm" hidden>
-                    <h3>💗 Welcome Back!</h3>
-
-                    <input
-                        type="email"
-                        id="loginEmail"
-                        placeholder="Email Address"
-                        autocomplete="username"
-                        required
-                    >
-
-                    <div class="password-field">
-                        <input
-                            type="password"
-                            id="loginPassword"
-                            placeholder="Password"
-                            autocomplete="current-password"
-                            required
-                        >
-                        <button
-                            type="button"
-                            class="toggle-password"
-                            data-target="loginPassword"
-                            aria-label="Show password"
-                        >👁</button>
-                    </div>
-
-                    <button type="submit" class="auth-primary">
-                        Log In
-                    </button>
-
-                    <p class="auth-switch">
-                        Don't have an account?
-                        <button type="button" id="showSignup">Sign Up</button>
-                    </p>
-                </form>
-
-            </div>
-        </div>
-    </div>
-
     <!-- ORIGINAL CAMPUS DASHBOARD -->
     <div id="campusDashboard" hidden>
 
@@ -159,6 +30,7 @@
 
         <div class="dashboard-container">
 
+            <!-- SIDEBAR -->
             <aside class="sidebar">
                 <h3>MENU</h3>
 
@@ -175,6 +47,7 @@
                 </div>
             </aside>
 
+            <!-- MAIN CONTENT -->
             <main class="main-content">
 
                 <!-- OVERVIEW -->
@@ -223,6 +96,7 @@
                 <section data-section="activities" hidden>
                     <h2>📆 School Activities</h2>
                     <p>Stay updated with upcoming school activities and events.</p>
+
                     <div id="activityList" class="notice-list"></div>
                 </section>
 
@@ -322,6 +196,7 @@
             </main>
         </div>
 
+        <!-- FOOTER -->
         <footer>
             <p>© 2026 Leones National High School | Campus Notices Board</p>
         </footer>
@@ -331,5 +206,4 @@
     <script type="module" src="./main.js"></script>
 
 </body>
-                </html>
-                                        
+</html>
