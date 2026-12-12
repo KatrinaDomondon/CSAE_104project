@@ -788,18 +788,40 @@ renderCalendar();
 showSelectedDateEvents(today);
 displayUpcomingNotices();
 
+
 /* DARK MODE AND LIGHT MODE */
 
-campusDarkModeBtn.addEventListener("click", () => {
-    const isDark = document.body.classList.contains("dark-mode");
+const campusDarkModeBtn = document.getElementById("campusDarkModeBtn");
 
-    localStorage.setItem(
-        "lnhs-dark-mode",
-        isDark ? "disabled" : "enabled"
-    );
+function applyDarkMode() {
+    const isDark = localStorage.getItem("lnhs-dark-mode") === "enabled";
 
-    applyDarkMode();
-});
+    document.body.classList.toggle("dark-mode", isDark);
+
+    if (campusDarkModeBtn) {
+        campusDarkModeBtn.textContent = isDark
+            ? "☀️ Light Mode"
+            : "🌙 Dark Mode";
+    }
+}
+
+// Load the saved theme
+applyDarkMode();
+
+// Button click
+if (campusDarkModeBtn) {
+    campusDarkModeBtn.addEventListener("click", function() {
+        const isDark = document.body.classList.contains("dark-mode");
+
+        localStorage.setItem(
+            "lnhs-dark-mode",
+            isDark ? "disabled" : "enabled"
+        );
+
+        applyDarkMode();
+    });
+}
+
 
 /* LOGOUT */
 
