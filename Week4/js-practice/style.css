@@ -16,7 +16,7 @@ body {
     min-height: 100vh;
 }
 
-/* LOADING AND LOGIN BACKGROUND */
+/* LOADING AND LOGIN */
 
 #portalGate {
     min-height: 100vh;
@@ -46,8 +46,6 @@ body {
     text-align: center;
     box-shadow: 0 8px 30px rgba(160, 70, 110, 0.18);
 }
-
-/* LOADING CARD */
 
 .loading-card img {
     width: 100px;
@@ -83,8 +81,6 @@ body {
     }
 }
 
-/* LOGIN AND SIGN UP CARD */
-
 .auth-card {
     max-width: 360px;
     padding: 25px;
@@ -96,7 +92,6 @@ body {
         opacity: 0;
         transform: translateY(15px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
@@ -150,8 +145,6 @@ body {
     border-color: #d94f87;
     box-shadow: 0 0 5px rgba(217, 79, 135, 0.2);
 }
-
-/* PASSWORD VISIBILITY */
 
 .password-field {
     position: relative;
@@ -208,7 +201,7 @@ body {
     line-height: 1.5;
 }
 
-/* ORIGINAL DASHBOARD */
+/* DASHBOARD HEADER */
 
 .header {
     background: #e88bb5;
@@ -218,6 +211,7 @@ body {
     justify-content: space-between;
     align-items: center;
     gap: 15px;
+    flex-wrap: wrap;
 }
 
 .school-header {
@@ -245,7 +239,10 @@ body {
 
 .header-buttons {
     display: flex;
+    align-items: center;
+    justify-content: flex-end;
     gap: 8px;
+    flex-wrap: wrap;
 }
 
 button {
@@ -254,12 +251,80 @@ button {
     border-radius: 8px;
     cursor: pointer;
     font-weight: bold;
+    font-family: inherit;
 }
 
-.header-buttons button {
+.header-buttons > button,
+.header-buttons .dropdown-container > button {
     background: white;
     color: #b94f80;
 }
+
+#globalSearch {
+    width: 210px;
+    padding: 10px 12px;
+    border: 1px solid #f5c4d9;
+    border-radius: 8px;
+    outline: none;
+    font-size: 13px;
+    background: white;
+    color: #333;
+}
+
+/* DROPDOWN MENUS */
+
+.dropdown-container {
+    position: relative;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 250px;
+    background: white;
+    color: #444;
+    border-radius: 10px;
+    padding: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.18);
+    z-index: 100;
+}
+
+.dropdown-menu h3 {
+    color: #c65387;
+    margin-bottom: 10px;
+}
+
+.dropdown-menu button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    color: #555;
+    padding: 10px;
+    margin-top: 5px;
+}
+
+.dropdown-menu button:hover {
+    background: #fce3ed;
+}
+
+.notification-item {
+    border-bottom: 1px solid #f2d5e1;
+}
+
+.notification-item strong,
+.notification-item small {
+    display: block;
+}
+
+.notification-item small {
+    margin-top: 5px;
+    color: #888;
+    font-weight: normal;
+}
+
+/* DASHBOARD LAYOUT */
 
 .dashboard-container {
     display: flex;
@@ -268,6 +333,7 @@ button {
 
 .sidebar {
     width: 220px;
+    flex-shrink: 0;
     background: white;
     padding: 25px 15px;
     box-shadow: 2px 0 10px rgba(0, 0, 0, 0.08);
@@ -339,6 +405,7 @@ button {
 
 .welcome h1 {
     margin-bottom: 10px;
+    color: white;
 }
 
 .welcome p {
@@ -356,6 +423,12 @@ button {
     margin-bottom: 15px;
 }
 
+.main-content > section > p {
+    line-height: 1.6;
+}
+
+/* DASHBOARD CARDS */
+
 .dashboard-cards {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -365,7 +438,9 @@ button {
 
 .card,
 .content-card,
-.notice-card {
+.notice-card,
+.calendar-card,
+.profile-card {
     background: white;
     padding: 22px;
     border-radius: 12px;
@@ -401,20 +476,9 @@ button {
     color: #bd5687;
 }
 
-#searchInput {
-    width: 100%;
-    max-width: 500px;
-    padding: 12px;
-    margin: 15px 0 20px;
-    border: 1px solid #e5a1bf;
-    border-radius: 8px;
-    font-size: 15px;
-}
+/* NOTICE LISTS */
 
-#noticeList,
-#activityList,
-#reminderList,
-#studentReminderList {
+.notice-list {
     display: grid;
     gap: 15px;
     margin-top: 20px;
@@ -433,6 +497,168 @@ button {
     margin-top: 8px;
     line-height: 1.5;
 }
+
+/* CALENDAR */
+
+.calendar-card {
+    margin-top: 20px;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.calendar-header h2 {
+    margin: 0;
+    text-align: center;
+}
+
+.calendar-header button {
+    background: #e88bb5;
+    color: white;
+    min-width: 40px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.calendar-weekdays div {
+    text-align: center;
+    font-weight: bold;
+    color: #c65387;
+    padding: 10px 2px;
+}
+
+.calendar-day {
+    min-height: 48px;
+    background: #fff0f6;
+    color: #444;
+    border: 1px solid #f4d0df;
+    border-radius: 8px;
+    padding: 8px 2px;
+}
+
+.calendar-day:hover {
+    background: #f7c4da;
+}
+
+.calendar-day.today {
+    border: 2px solid #d94f87;
+    font-weight: bold;
+}
+
+.calendar-day.selected-day {
+    background: #d94f87;
+    color: white;
+}
+
+.calendar-day.has-event::after {
+    content: "•";
+    display: block;
+    color: #c65387;
+    font-size: 17px;
+    line-height: 10px;
+}
+
+.calendar-day.selected-day.has-event::after {
+    color: white;
+}
+
+.empty-day {
+    visibility: hidden;
+}
+
+#selectedDateEvents {
+    display: grid;
+    gap: 12px;
+}
+
+/* PROFILE */
+
+.profile-card {
+    max-width: 650px;
+    margin-top: 20px;
+}
+
+.profile-picture-area {
+    text-align: center;
+    padding: 15px;
+}
+
+#profilePicture {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #f7c4da;
+    background: #f7c4da;
+    margin-bottom: 12px;
+}
+
+.profile-picture-area h2 {
+    margin-bottom: 5px;
+}
+
+.profile-picture-area p {
+    color: #888;
+}
+
+.avatar-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 15px 0 20px;
+}
+
+.avatar-choice {
+    width: 48px;
+    height: 48px;
+    padding: 5px;
+    font-size: 24px;
+    background: #fff0f6;
+    border: 1px solid #f3c1d7;
+}
+
+.avatar-choice:hover {
+    background: #f7c4da;
+}
+
+.upload-label {
+    display: inline-block;
+    background: #d94f87;
+    color: white;
+    padding: 11px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#profileUpload {
+    display: block;
+    margin-top: 12px;
+    max-width: 100%;
+}
+
+.small-note {
+    color: #888;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+.pink-button {
+    background: #d94f87;
+    color: white;
+    margin-top: 15px;
+}
+
+/* FOOTER */
 
 footer {
     background: #e88bb5;
@@ -457,7 +683,10 @@ body.dark-mode footer {
 body.dark-mode .sidebar,
 body.dark-mode .card,
 body.dark-mode .content-card,
-body.dark-mode .notice-card {
+body.dark-mode .notice-card,
+body.dark-mode .calendar-card,
+body.dark-mode .profile-card,
+body.dark-mode .dropdown-menu {
     background: #292330;
     color: #eeeeee;
 }
@@ -468,7 +697,8 @@ body.dark-mode .main-content h2,
 body.dark-mode .card h3,
 body.dark-mode .content-card h3,
 body.dark-mode .notice-card h3,
-body.dark-mode .content-card h4 {
+body.dark-mode .content-card h4,
+body.dark-mode .dropdown-menu h3 {
     color: #f39ac3;
 }
 
@@ -505,10 +735,39 @@ body.dark-mode .welcome {
     background: linear-gradient(120deg, #703653, #a34e78);
 }
 
+body.dark-mode .calendar-day {
+    background: #352c3b;
+    color: white;
+    border-color: #68445a;
+}
+
+body.dark-mode .calendar-day.selected-day {
+    background: #c65387;
+}
+
+body.dark-mode .calendar-day.today {
+    border-color: #f39ac3;
+}
+
+body.dark-mode .calendar-weekdays div {
+    color: #f39ac3;
+}
+
+body.dark-mode .notification-item {
+    border-color: #68445a;
+}
+
+body.dark-mode .dropdown-menu button {
+    color: white;
+}
+
+body.dark-mode .dropdown-menu button:hover {
+    background: #493345;
+}
+
 /* MOBILE RESPONSIVE */
 
 @media (max-width: 700px) {
-
     .gate-card {
         padding: 25px 20px;
     }
@@ -524,15 +783,34 @@ body.dark-mode .welcome {
 
     .header {
         flex-direction: column;
-        align-items: flex-start;
+        align-items: stretch;
+    }
+
+    .school-header {
+        align-items: center;
+    }
+
+    .school-title h2 {
+        font-size: 16px;
     }
 
     .header-buttons {
         width: 100%;
+        justify-content: stretch;
     }
 
-    .header-buttons button {
+    #globalSearch {
+        width: 100%;
+        flex-basis: 100%;
+    }
+
+    .header-buttons > button,
+    .header-buttons .dropdown-container {
         flex: 1;
+    }
+
+    .header-buttons .dropdown-container > button {
+        width: 100%;
     }
 
     .dashboard-container {
@@ -547,6 +825,12 @@ body.dark-mode .welcome {
     .sidebar nav {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .menu-link {
+        font-size: 13px;
+        padding: 10px;
     }
 
     .sidebar-footer {
@@ -560,4 +844,27 @@ body.dark-mode .welcome {
     .dashboard-cards {
         grid-template-columns: 1fr;
     }
-}
+
+    .welcome {
+        padding: 22px;
+    }
+
+    .calendar-grid {
+        gap: 3px;
+    }
+
+    .calendar-day {
+        min-height: 40px;
+        font-size: 12px;
+    }
+
+    .calendar-weekdays div {
+        font-size: 12px;
+    }
+
+    .dropdown-menu {
+        right: 0;
+        max-width: 90vw;
+    }
+    }
+        
