@@ -9,9 +9,12 @@
 </head>
 <body class="splash-page">
 
-    <button id="darkModeBtn" class="dark-mode-btn">🌙 Dark Mode</button>
+    <button id="darkModeBtn" class="dark-mode-btn">
+        🌙 Dark Mode
+    </button>
 
     <main class="splash-card">
+
         <img src="./LNHS.jpg" alt="LNHS Logo" class="splash-logo">
 
         <h1>Leones National High School</h1>
@@ -19,17 +22,30 @@
 
         <p>Your school information portal</p>
 
-        <div class="splash-loader"></div>
-
-        <p class="ready-message">Your school portal is ready!</p>
-
-        <div class="splash-buttons">
-            <a href="./register.html" class="signup-btn">Sign Up</a>
-            <a href="./login.html" class="login-btn">Log In</a>
-            <a href="./index.html" class="continue-btn">Continue to Campus Notices</a>
+        <!-- LOADING SECTION -->
+        <div id="loadingSection">
+            <div class="splash-loader"></div>
+            <p class="ready-message">Preparing your school portal...</p>
         </div>
+
+        <!-- SIGN UP AND LOG IN -->
+        <div class="splash-buttons" id="splashButtons" hidden>
+
+            <p class="ready-message">Your school portal is ready! 💗</p>
+
+            <a href="./register.html" class="signup-btn">
+                Sign Up
+            </a>
+
+            <a href="./login.html" class="login-btn">
+                Log In
+            </a>
+
+        </div>
+
     </main>
 
     <script src="./splash.js"></script>
+
 </body>
 </html>
