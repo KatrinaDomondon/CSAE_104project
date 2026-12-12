@@ -27,7 +27,7 @@ function getUserName() {
     return currentUser.fullName ||
         currentUser.name ||
         currentUser.username ||
-        "Leonesians Profile";
+        "LNHS Student";
 }
 
 function getUserEmail() {
