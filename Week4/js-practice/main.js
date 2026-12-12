@@ -375,8 +375,17 @@ const selectedDateTitle = document.getElementById("selectedDateTitle");
 const selectedDateEvents = document.getElementById("selectedDateEvents");
 const upcomingNotices = document.getElementById("upcomingNotices");
 
-const today = new Date();
-today.setHours(0, 0, 0, 0);
+/* GET ACTUAL DEVICE DATE */
+
+function getToday() {
+    const date = new Date();
+
+    date.setHours(0, 0, 0, 0);
+
+    return date;
+}
+
+let today = getToday();
 
 let calendarDate = new Date(
     today.getFullYear(),
@@ -388,17 +397,26 @@ let selectedDate = new Date(today);
 
 /* READ NOTICE DATES */
 
+/* Exact dates: December 8, 2026 */
+
 function parseNoticeDate(dateText) {
     if (!dateText) return null;
 
     const text = String(dateText).trim();
 
+    // Do not treat month-only dates as January 1, etc.
+    if (/^[A-Za-z]+\s+\d{4}$/.test(text)) {
+        return null;
+    }
+
+    // Handle ISO dates
     const isoMatch = text.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
 
     if (isoMatch) {
         const year = Number(isoMatch[1]);
         const month = Number(isoMatch[2]) - 1;
         const day = Number(isoMatch[3]);
+
         const date = new Date(year, month, day);
 
         if (
@@ -425,6 +443,32 @@ function parseNoticeDate(dateText) {
     );
 }
 
+/* Month-only dates: January 2027 */
+
+function parseNoticeMonth(dateText) {
+    if (!dateText) return null;
+
+    const match = String(dateText)
+        .trim()
+        .match(/^([A-Za-z]+)\s+(\d{4})$/);
+
+    if (!match) return null;
+
+    const parsed = new Date(`${match[1]} 1, ${match[2]}`);
+
+    if (Number.isNaN(parsed.getTime())) {
+        return null;
+    }
+
+    return new Date(
+        parsed.getFullYear(),
+        parsed.getMonth(),
+        1
+    );
+}
+
+/* DATE COMPARISON */
+
 function sameDate(first, second) {
     return first.getFullYear() === second.getFullYear() &&
         first.getMonth() === second.getMonth() &&
@@ -439,10 +483,28 @@ function formatDate(date) {
     });
 }
 
+/* GET NOTICES FOR A CALENDAR DATE */
+
 function getEventsForDate(date) {
     return notices.filter(notice => {
         const noticeDate = parseNoticeDate(notice.date);
-        return noticeDate && sameDate(noticeDate, date);
+        const noticeMonth = parseNoticeMonth(notice.date);
+
+        // Exact-date notices
+        if (noticeDate && sameDate(noticeDate, date)) {
+            return true;
+        }
+
+        // Month-long notices
+        if (
+            noticeMonth &&
+            noticeMonth.getFullYear() === date.getFullYear() &&
+            noticeMonth.getMonth() === date.getMonth()
+        ) {
+            return true;
+        }
+
+        return false;
     });
 }
 
@@ -455,7 +517,8 @@ function showSelectedDateEvents(date) {
         date.getDate()
     );
 
-    selectedDateTitle.textContent = formatDate(selectedDate) + " Notices";
+    selectedDateTitle.textContent =
+        formatDate(selectedDate) + " Notices";
 
     const events = getEventsForDate(selectedDate);
 
@@ -488,37 +551,61 @@ function renderCalendar() {
 
     calendarDays.innerHTML = "";
 
+    // Find the weekday of the first day of the month
     const firstDay = new Date(year, month, 1).getDay();
+
+    // Get the total number of days in the month
     const daysInMonth = new Date(year, month + 1, 0).getDate();
 
+    // Empty spaces before the first day
     for (let i = 0; i < firstDay; i++) {
         const emptyDay = document.createElement("div");
+
         emptyDay.className = "calendar-day empty";
+
         calendarDays.appendChild(emptyDay);
     }
 
+    // Display all dates
     for (let day = 1; day <= daysInMonth; day++) {
         const date = new Date(year, month, day);
+
         const button = document.createElement("button");
 
         button.type = "button";
         button.className = "calendar-day";
         button.textContent = day;
 
+        const dayEvents = getEventsForDate(date);
+
+        // Highlight today's date
         if (sameDate(date, today)) {
             button.classList.add("today");
-            button.title = "Today";
         }
 
+        // Highlight selected date
         if (sameDate(date, selectedDate)) {
             button.classList.add("selected");
         }
 
-        if (getEventsForDate(date).length > 0) {
+        // Highlight dates with campus notices
+        if (dayEvents.length > 0) {
             button.classList.add("has-event");
-            button.title = "Has campus notices or events";
         }
 
+        const labels = [];
+
+        if (sameDate(date, today)) {
+            labels.push("Today");
+        }
+
+        if (dayEvents.length > 0) {
+            labels.push("Has campus notices or events");
+        }
+
+        button.title = labels.join(" - ");
+
+        // Display notices when a date is clicked
         button.addEventListener("click", () => {
             showSelectedDateEvents(date);
             renderCalendar();
@@ -536,14 +623,32 @@ function displayUpcomingNotices() {
     const upcoming = notices
         .map(notice => ({
             ...notice,
-            parsedDate: parseNoticeDate(notice.date)
+            parsedDate: parseNoticeDate(notice.date),
+            parsedMonth: parseNoticeMonth(notice.date)
         }))
-        .filter(notice =>
-            notice.parsedDate && notice.parsedDate >= today
-        )
-        .sort((a, b) =>
-            a.parsedDate - b.parsedDate
-        );
+        .filter(notice => {
+            if (notice.parsedDate) {
+                return notice.parsedDate >= today;
+            }
+
+            if (notice.parsedMonth) {
+                const monthEnd = new Date(
+                    notice.parsedMonth.getFullYear(),
+                    notice.parsedMonth.getMonth() + 1,
+                    0
+                );
+
+                return monthEnd >= today;
+            }
+
+            return false;
+        })
+        .sort((a, b) => {
+            const dateA = a.parsedDate || a.parsedMonth;
+            const dateB = b.parsedDate || b.parsedMonth;
+
+            return dateA - dateB;
+        });
 
     if (upcoming.length === 0) {
         upcomingNotices.innerHTML = `
@@ -556,34 +661,50 @@ function displayUpcomingNotices() {
 
     upcoming.forEach(notice => {
         const item = document.createElement("div");
+
         item.className = "upcoming-notice";
+
+        const isMonthNotice = !notice.parsedDate;
+        const displayDate = notice.parsedDate || notice.parsedMonth;
 
         item.innerHTML = `
             <div class="upcoming-date">
                 <strong>${escapeHTML(
-                    notice.parsedDate.toLocaleDateString("en-US", {
+                    displayDate.toLocaleDateString("en-US", {
                         month: "short"
                     })
                 )}</strong>
-                <span>${notice.parsedDate.getDate()}</span>
+
+                <span>${isMonthNotice
+                    ? displayDate.getFullYear()
+                    : displayDate.getDate()
+                }</span>
             </div>
 
             <div class="upcoming-details">
                 <h4>${escapeHTML(notice.title)}</h4>
+
                 <p>${escapeHTML(notice.category)}</p>
-                <small>${escapeHTML(formatDate(notice.parsedDate))}</small>
+
+                <small>${isMonthNotice
+                    ? escapeHTML(notice.date) + " (Month-long notice)"
+                    : escapeHTML(formatDate(displayDate))
+                }</small>
+
                 <p>${escapeHTML(notice.description)}</p>
             </div>
         `;
 
         item.addEventListener("click", () => {
             calendarDate = new Date(
-                notice.parsedDate.getFullYear(),
-                notice.parsedDate.getMonth(),
+                displayDate.getFullYear(),
+                displayDate.getMonth(),
                 1
             );
 
-            showSelectedDateEvents(notice.parsedDate);
+            const selectedNoticeDate = notice.parsedDate || displayDate;
+
+            showSelectedDateEvents(selectedNoticeDate);
             renderCalendar();
 
             document.querySelector('[data-view="calendar"]').click();
@@ -596,14 +717,70 @@ function displayUpcomingNotices() {
 /* CALENDAR MONTH NAVIGATION */
 
 document.getElementById("prevMonth").addEventListener("click", () => {
-    calendarDate.setMonth(calendarDate.getMonth() - 1);
+    calendarDate = new Date(
+        calendarDate.getFullYear(),
+        calendarDate.getMonth() - 1,
+        1
+    );
+
     renderCalendar();
 });
 
 document.getElementById("nextMonth").addEventListener("click", () => {
-    calendarDate.setMonth(calendarDate.getMonth() + 1);
+    calendarDate = new Date(
+        calendarDate.getFullYear(),
+        calendarDate.getMonth() + 1,
+        1
+    );
+
     renderCalendar();
 });
+
+/* UPDATE DATE WHEN THE DAY CHANGES */
+
+function refreshCalendarDate() {
+    const newToday = getToday();
+
+    if (!sameDate(newToday, today)) {
+        const oldToday = new Date(today);
+
+        const wasViewingCurrentMonth =
+            calendarDate.getFullYear() === oldToday.getFullYear() &&
+            calendarDate.getMonth() === oldToday.getMonth();
+
+        const wasSelectedToday = sameDate(selectedDate, oldToday);
+
+        today = newToday;
+
+        // Follow the new month if the calendar was showing today's month
+        if (wasViewingCurrentMonth) {
+            calendarDate = new Date(
+                today.getFullYear(),
+                today.getMonth(),
+                1
+            );
+        }
+
+        // Update the selected date if it was previously today
+        if (wasSelectedToday) {
+            selectedDate = new Date(today);
+            showSelectedDateEvents(today);
+        }
+
+        renderCalendar();
+        displayUpcomingNotices();
+    }
+}
+
+// Update when the student returns to the page
+document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) {
+        refreshCalendarDate();
+    }
+});
+
+// Also update when the browser window becomes active
+window.addEventListener("focus", refreshCalendarDate);
 
 /* INITIALIZE CALENDAR */
 
@@ -627,52 +804,4 @@ function applyDarkMode() {
 
 applyDarkMode();
 
-campusDarkModeBtn.addEventListener("click", () => {
-    const isDark = document.body.classList.contains("dark-mode");
-
-    localStorage.setItem(
-        "lnhs-dark-mode",
-        isDark ? "disabled" : "enabled"
-    );
-
-    applyDarkMode();
-});
-
-/* LOGOUT */
-
-const profileMenuBtn = document.getElementById("profileMenuBtn");
-
-profileMenuBtn.addEventListener("click", () => {
-    const confirmLogout = confirm("Are you sure you want to log out?");
-
-    if (!confirmLogout) return;
-
-    localStorage.removeItem("lnhs-logged-in");
-    localStorage.removeItem("lnhs-current-user");
-
-    window.location.href = "./splash.html";
-});
-
-/* INITIAL PAGE */
-
-showSection("overview");
-
-/* JAVASCRIPT PRACTICE */
-
-console.log("Welcome to LNHS Campus Notices Board!");
-
-console.log("All Notices:", notices);
-
-const activityNotices = notices.filter(notice =>
-    String(notice.category || "").trim().toLowerCase() === "activities"
-);
-
-console.log("Activity Notices:", activityNotices);
-
-const totalNoticeCount = notices.reduce(
-    total => total + 1,
-    0
-);
-
-console.log("Total Notices:", totalNoticeCount);
-        
+campusDarkModeBtn.addEventListener("clic
