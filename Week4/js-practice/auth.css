@@ -299,53 +299,27 @@ body {
     font-size: 14px;
 }
 
-/* DARK MODE SUPPORT FOR LOGIN AND REGISTER */
+/* DARK MODE BACKGROUND FOR WELCOME, LOGIN AND REGISTER */
 
+body.dark-mode .splash-page,
 body.dark-mode .auth-page {
     background: #17131b;
     color: #eeeeee;
 }
 
-body.dark-mode .auth-page::after {
-    background: rgba(23, 19, 27, 0.88);
-}
+/* DARKEN THE LNHS BACKGROUND PHOTO */
 
+body.dark-mode .splash-page::before,
 body.dark-mode .auth-page::before {
-    opacity: 0.08;
+    filter: brightness(0.20);
+    opacity: 1;
 }
 
-body.dark-mode .auth-card {
-    background: #292330;
-    color: #eeeeee;
-    border: 1px solid #594457;
-}
+/* DARK OVERLAY */
 
-body.dark-mode .auth-card h1,
-body.dark-mode .auth-link {
-    color: #f39ac3;
-}
-
-body.dark-mode .auth-card p,
-body.dark-mode .auth-form label {
-    color: #eeeeee;
-}
-
-body.dark-mode .auth-form input {
-    background: #352c3b;
-    color: white;
-    border-color: #bd6590;
-}
-
-body.dark-mode .auth-form input::placeholder {
-    color: #cccccc;
-}
-
-body.dark-mode .auth-form .toggle-password {
-    color: #f39ac3;
-}
-
-body.dark-mode .auth-message {
-    color: #f39ac3;
+body.dark-mode .splash-page::after,
+body.dark-mode .auth-page::after {
+    background: rgba(23, 19, 27, 0.55);
 }
 
 
