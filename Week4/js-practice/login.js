@@ -7,7 +7,10 @@ const loginMessage = document.getElementById("loginMessage");
 loginForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
-    const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+    const email = document.getElementById("loginEmail").value
+        .trim()
+        .toLowerCase();
+
     const password = document.getElementById("loginPassword").value;
 
     let users = [];
@@ -18,12 +21,13 @@ loginForm.addEventListener("submit", function(event) {
         if (!Array.isArray(users)) {
             users = [];
         }
-    } catch (error) {
+    } catch {
         users = [];
     }
 
     const matchedUser = users.find(user =>
-        user.email === email && user.password === password
+        String(user.email || "").trim().toLowerCase() === email &&
+        user.password === password
     );
 
     if (!matchedUser) {
@@ -36,21 +40,20 @@ loginForm.addEventListener("submit", function(event) {
 
     localStorage.setItem("lnhs-logged-in", "enabled");
 
-    // SAVE THE STUDENT'S NAME AND EMAIL
-    // Do not include the password.
+    // SAVE CURRENT STUDENT INFORMATION
 
     localStorage.setItem(
         "lnhs-current-user",
         JSON.stringify({
-            name: matchedUser.name,
-            email: matchedUser.email
+            name: matchedUser.name || matchedUser.fullName || "",
+            email: matchedUser.email || email
         })
     );
 
     loginMessage.textContent =
         "Login successful! Redirecting...";
 
-    // GO DIRECTLY TO DASHBOARD
+    // OPEN DASHBOARD
 
     window.location.replace("./index.html");
 });
@@ -59,6 +62,8 @@ loginForm.addEventListener("submit", function(event) {
 
 function togglePassword(inputId, button) {
     const passwordInput = document.getElementById(inputId);
+
+    if (!passwordInput) return;
 
     if (passwordInput.type === "password") {
         passwordInput.type = "text";
@@ -69,4 +74,4 @@ function togglePassword(inputId, button) {
         button.textContent = "👁️";
         button.setAttribute("aria-label", "Show password");
     }
-            }
+}
