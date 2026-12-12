@@ -17,8 +17,21 @@ darkModeBtn.addEventListener("click", function() {
 
     document.body.classList.toggle("dark-mode", enabled);
 
-    localStorage.setItem("lnhs-dark-mode", enabled ? "enabled" : "disabled");
+    localStorage.setItem(
+        "lnhs-dark-mode",
+        enabled ? "enabled" : "disabled"
+    );
 
     darkModeBtn.textContent =
         enabled ? "☀️ Light Mode" : "🌙 Dark Mode";
 });
+
+// LOADING ANIMATION
+
+const loadingSection = document.getElementById("loadingSection");
+const splashButtons = document.getElementById("splashButtons");
+
+setTimeout(function() {
+    loadingSection.hidden = true;
+    splashButtons.hidden = false;
+}, 2000);
